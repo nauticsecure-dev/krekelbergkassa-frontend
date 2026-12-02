@@ -17,12 +17,13 @@ export function validateTranslations(response: unknown, targets: string[]): Reco
 }
 
 /** Translation failure permits a source-only save; save failure always rejects. */
-export async function saveTextDraft({ values, base, source, locales, autoTranslate, translate, save, onTranslated }: {
+export async function saveTextDraft({ values, base, source, locales, autoTranslate, targetLocales, translate, save, onTranslated }: {
   values: Values;
   base: Values;
   source: string;
   locales: readonly string[];
   autoTranslate: boolean;
+  targetLocales?: readonly string[];
   translate: (payload: { text: string; source_locale: string; target_locales: string[] }) => Promise<unknown>;
   save: (values: Values) => Promise<void>;
   onTranslated: (values: Values) => void;
@@ -30,7 +31,7 @@ export async function saveTextDraft({ values, base, source, locales, autoTransla
   let draft = { ...values };
   let outcome: 'saved' | 'translated' | 'translationFailed' = 'saved';
   // Preserve explicitly entered translations; update every remaining language.
-  const targets = locales.filter((tag) => tag !== source && draft[tag] === base[tag]);
+  const targets = locales.filter((tag) => tag !== source && draft[tag] === base[tag] && (!targetLocales || targetLocales.includes(tag)));
   if (autoTranslate && draft[source]?.trim() && targets.length) {
     try {
       const result = validateTranslations(await translate({

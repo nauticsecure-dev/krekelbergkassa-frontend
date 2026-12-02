@@ -84,7 +84,7 @@ export function ServicePage({
 
   const p = cmsPage ?? '';
   const canonicalCopy = (field: 'title' | 'tagline' | 'desc', fallback: string) => service?.id ? (
-    <EditableText blockKey={`catalog.product.${service.id}.${field}`} page={`diensten/${catalogSlug}`} section="service">
+    <EditableText blockKey={`catalog.product.${service.id}.${field}`} page={`diensten/${catalogSlug}`} section="service" type={field === 'desc' ? 'long_text' : 'short_text'}>
       {fallback}
     </EditableText>
   ) : fallback;
@@ -129,13 +129,13 @@ export function ServicePage({
               </EditableText>
             ) : service?.slug === catalogSlug ? canonicalCopy('title', title) : title)}
           </h1>
-          <p className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
+          <div className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
             {editableDescription ?? (p ? (
               <EditableText blockKey={`${p}.hero.subtitle`} page={p} section="hero" type="paragraph">
                 {subtitle}
               </EditableText>
             ) : canonicalCopy('tagline', subtitle))}
-          </p>
+          </div>
           <div className="pointer-events-none mt-8 flex w-fit flex-wrap gap-3">
             {p ? (
               <EditableHeroCta
@@ -184,13 +184,13 @@ export function ServicePage({
             <Badge tone="gold" className="mb-3">
               <TranslatedText textKey={'servicePage.whatItIs'} />
             </Badge>
-            <p className="text-lg leading-relaxed text-navy-700">
+            <div className="text-lg leading-relaxed text-navy-700">
               {p ? (
                 <EditableText blockKey={`${p}.body`} page={p} section="body" type="long_text">
                   {description}
                 </EditableText>
               ) : canonicalCopy('desc', description)}
-            </p>
+            </div>
           </div>
           {inlineImage || p ? (
             p ? (
@@ -224,13 +224,13 @@ export function ServicePage({
                   </EditableText>
                 ) : f.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-navy-500">
+              <div className="mt-1.5 text-sm leading-relaxed text-navy-500">
                 {p ? (
                   <EditableText blockKey={`${p}.feature.${i}.desc`} page={p} section="features" type="paragraph">
                     {f.desc}
                   </EditableText>
                 ) : f.desc}
-              </p>
+              </div>
             </Card>
           ))}
         </div>
@@ -289,13 +289,13 @@ export function ServicePage({
             </div>
           )}
           {priceFootnote ? (
-            <p className="mt-4 text-xs text-navy-400">
+            <div className="mt-4 text-xs text-navy-400">
               {p ? (
                 <EditableText blockKey={`${p}.price.footnote`} page={p} section="prices" type="paragraph">
                   {priceFootnote}
                 </EditableText>
               ) : priceFootnote}
-            </p>
+            </div>
           ) : null}
         </div>
       </section>
@@ -328,13 +328,13 @@ export function ServicePage({
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-sm leading-relaxed text-navy-500">
+              <div className="mt-3 text-sm leading-relaxed text-navy-500">
                 {p ? (
                   <EditableText blockKey={`${p}.faq.${i}.a`} page={p} section="faq" type="paragraph">
                     {f.a}
                   </EditableText>
                 ) : f.a}
-              </p>
+              </div>
             </details>
           ))}
         </div>
@@ -352,13 +352,13 @@ export function ServicePage({
                   </EditableText>
                 ) : <TranslatedText textKey={'servicePage.ctaTitle'} />}
               </h3>
-              <p className="mt-2 max-w-xl text-sm text-sand-100/80">
+              <div className="mt-2 max-w-xl text-sm text-sand-100/80">
                 {p ? (
                   <EditableText blockKey={`${p}.cta.desc`} page={p} section="cta" type="paragraph">
                     {t('servicePage.ctaDesc')}
                   </EditableText>
                 ) : <TranslatedText textKey={'servicePage.ctaDesc'} />}
-              </p>
+              </div>
             </div>
             <div className="flex flex-wrap gap-3 lg:justify-end">
               <EditSafeLink

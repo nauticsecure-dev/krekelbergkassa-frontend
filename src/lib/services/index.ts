@@ -2921,6 +2921,9 @@ export const cmsService = {
       body: payload,
     });
   },
+  improve(payload: { text: string; locale: string; action: string; rich_text: boolean }) {
+    return api<{ text: string; warnings: string[] }>('/v1/admin/cms/improve', { method: 'POST', body: payload });
+  },
   translate(payload: { text: string; source_locale: string; target_locales: string[] }) {
     return api<{ translations: Record<string, string> }>('/v1/admin/cms/translate', {
       method: 'POST',

@@ -7,6 +7,7 @@ import { useIntl } from '@/i18n/IntlProvider';
 import { useCms, useCmsEditorOpen } from './CmsProvider';
 import { TextEditModal } from './CmsModals';
 import { fieldSource } from './field-source';
+import { hasRichText, isRichField, safeRichHtml } from './rich-text';
 
 type AsTag = keyof React.JSX.IntrinsicElements;
 
@@ -95,16 +96,18 @@ export function EditableText({
   const fallbackText = React.useMemo(() => childrenToText(children), [children]);
   const stored = getContentBlock(blockKey)?.value;
   const source = fieldSource(blockKey, localeTag, getContentBlock(blockKey), canEdit);
-  const Tag = (as ?? 'span') as AsTag;
-  const block = usesBlockWrapper(as, className);
+  const rich = isRichField(type, blockKey) && stored != null && hasRichText(stored);
+  const Tag = (rich ? 'div' : as ?? 'span') as AsTag;
+  const block = rich || usesBlockWrapper(as, className);
   const Wrap = block ? 'div' : 'span';
 
   // Render the stored value when present, otherwise the hardcoded children so
   // the public site is unchanged until a first edit upserts the key.
   const content: React.ReactNode = stored ?? children;
+  const rendered = rich ? <div className="cms-rich-text" dangerouslySetInnerHTML={{ __html: safeRichHtml(stored!) }} /> : content;
 
   if (!isCmsEditing && !retainCmsDrafts) {
-    return <Tag {...source} className={className}>{content}</Tag>;
+    return <Tag {...source} className={className}>{rendered}</Tag>;
   }
 
   const stopNav = (event: React.SyntheticEvent) => {
@@ -132,7 +135,7 @@ export function EditableText({
         onClick={openEditor}
       >
         <Tag className={cn('outline-dashed outline-1 outline-gold-400/60', className)}>
-          {content}
+          {rendered}
         </Tag>
         {nested ? <span data-cms-edit aria-hidden="true" className="ml-1 inline-flex text-gold-500"><Pencil className="h-3.5 w-3.5" /></span> : <button
           type="button"

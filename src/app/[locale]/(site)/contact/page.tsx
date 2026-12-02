@@ -78,11 +78,11 @@ export default function ContactPage() {
               {t("contactPage.title")}
             </EditableText>
           </h1>
-          <p className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
+          <div className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
             <EditableText blockKey="contact.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
               {t("contactPage.subtitle")}
             </EditableText>
-          </p>
+          </div>
           <div className="pointer-events-none mt-8 flex w-fit flex-wrap gap-3">
             <EditSafeLink href={phoneHref} className={buttonClassName({ variant: 'gold', size: 'lg', className: 'pointer-events-auto' })}><Phone className="h-4 w-4" /><EditableText blockKey="contact.hero.cta_primary.label" page={CMS_PAGE}>{t('contactPage.ctaCall')}</EditableText></EditSafeLink>
             <EditSafeLink href={emailHref} className={buttonClassName({ variant: 'outline', size: 'lg', className: 'pointer-events-auto border-white/30 bg-white/5 text-white hover:bg-white/10' })}><Mail className="h-4 w-4" /><EditableText blockKey="contact.hero.cta_secondary.label" page={CMS_PAGE}>{t('contactPage.ctaMail')}</EditableText></EditSafeLink>
@@ -222,11 +222,11 @@ export default function ContactPage() {
                     {t("contactPage.directions")}
                   </EditableText>
                 </div>
-                <p className="mt-1 text-navy-500">
+                <div className="mt-1 text-navy-500">
                   <EditableText blockKey="contact.directions.road.desc" page={CMS_PAGE} section="directions" type="paragraph">
                     {t("contactPage.directionsRoad")}
                   </EditableText>
-                </p>
+                </div>
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -239,11 +239,11 @@ export default function ContactPage() {
                     {t("contactPage.directions")}
                   </EditableText>
                 </div>
-                <p className="mt-1 text-navy-500">
+                <div className="mt-1 text-navy-500">
                   <EditableText blockKey="contact.directions.water.desc" page={CMS_PAGE} section="directions" type="paragraph">
                     {t("contactPage.directionsWater")}
                   </EditableText>
-                </p>
+                </div>
               </div>
             </li>
           </ul>
