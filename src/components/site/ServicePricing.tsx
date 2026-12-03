@@ -490,7 +490,7 @@ export function ServiceTariffTable({ tariffs, cm = 0, ruleId, loading, editProdu
   editProductCode?: string;
   metres?: boolean;
 }) {
-  const { t, locale } = useIntl();
+  const { locale } = useIntl();
   const matching = tariffs.find((rule) => (!ruleId || rule.id === ruleId) && cm > 0 && cm >= rule.range_from_cm && cm <= rule.range_to_cm);
   if (!tariffs.length) return <p role="status" className="p-4 text-sm"><TranslatedText textKey={loading ? 'adminNew.common.loading' : 'servicePage.pricingUnavailable'} /></p>;
 
