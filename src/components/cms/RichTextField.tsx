@@ -4,8 +4,8 @@ import * as React from 'react';
 import { hasRichText, safeLink, safeRichHtml } from './rich-text';
 
 /** Small native editing surface inside the existing CMS modal. */
-export function RichTextField({ value, onChange, disabled, label }: {
-  value: string; onChange: (value: string) => void; disabled?: boolean; label: string;
+export function RichTextField({ value, onChange, disabled, label, id, fieldKey }: {
+  value: string; onChange: (value: string) => void; disabled?: boolean; label: string; id?: string; fieldKey?: string;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [linkOpen, setLinkOpen] = React.useState(false);
@@ -37,7 +37,7 @@ export function RichTextField({ value, onChange, disabled, label }: {
     aria-label={label} disabled={disabled} className="rounded px-2 py-1.5 hover:bg-navy-100 disabled:opacity-40"
     onPointerDown={event => event.preventDefault()} onMouseDown={event => event.preventDefault()} onClick={() => command(name, argument)}>{label}</button>;
   return <div className="rounded-lg border border-navy-200 bg-white">
-    <div role="toolbar" aria-label="Tekstopmaak" className="flex flex-wrap items-center gap-1 border-b border-navy-100 p-2 text-sm text-navy-900">
+    <div role="toolbar" aria-label="Tekstopmaak" className="sticky top-0 z-10 flex flex-wrap items-center gap-1 rounded-t-lg border-b border-navy-100 bg-white p-2 text-sm text-navy-900">
       {button('Alinea', 'formatBlock', 'p')}
       {button('H2', 'formatBlock', 'h2')}{button('H3', 'formatBlock', 'h3')}{button('H4', 'formatBlock', 'h4')}
       {button('Vet', 'bold')}{button('Cursief', 'italic')}
@@ -65,9 +65,9 @@ export function RichTextField({ value, onChange, disabled, label }: {
       <button type="button" onClick={() => setLinkOpen(false)}>Annuleren</button>
       {error && <p role="alert" className="w-full text-sm text-red-700">{error}</p>}
     </div>}
-    <div ref={ref} role="textbox" aria-label={label} aria-multiline="true" aria-disabled={disabled}
+    <div ref={ref} id={id} data-cms-text-input={fieldKey} role="textbox" aria-label={label} aria-multiline="true" aria-disabled={disabled}
       data-cms-input contentEditable={!disabled} suppressContentEditableWarning
-      className="cms-rich-text min-h-[230px] p-4 outline-none focus:ring-2 focus:ring-inset focus:ring-navy-200"
+      className="cms-rich-text max-h-[45vh] min-h-[230px] overflow-y-auto p-4 outline-none focus:ring-2 focus:ring-inset focus:ring-navy-200"
       onInput={emit} onPaste={event => {
         event.preventDefault();
         // Paste text only: office/browser markup cannot introduce unsafe attributes.

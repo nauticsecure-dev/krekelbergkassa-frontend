@@ -2814,7 +2814,7 @@ export const cmsService = {
     return api<{ message_id: string }>('/v1/admin/cms/crane-email/test', { method: 'POST', body, queueWhenOffline: false });
   },
   contentBlock(key: string) {
-    return api<{ key: string; cms_revision: string | null; value_by_locale: Record<string, string>; publication_state: string;
+    return api<{ key: string; type?: string; cms_revision: string | null; value_by_locale: Record<string, string>; publication_state: string;
       versions?: { id: string; version: number | null; created_at: string; value_by_locale: Record<string, string> }[];
     }>(
       `/v1/admin/cms/content-blocks/${encodeURIComponent(key)}`);

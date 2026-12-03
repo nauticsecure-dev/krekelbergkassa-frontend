@@ -17,6 +17,11 @@ test('short labels and subtitles stay plain while prose supports formatting', ()
   expect(isRichField('long_text', 'home.hero.subtitle')).toBe(false);
   expect(isRichField('short_text', 'home.hero.title')).toBe(false);
   expect(isRichField('rich_text', 'i18n.email.subject')).toBe(false);
+  expect(isRichField('short_text', 'i18n.home.werf.p1')).toBe(true);
+  expect(isRichField('short_text', 'i18n.globalUx.serviceDetails.winterstalling.description')).toBe(true);
+  expect(isRichField('short_text', 'i18n.over.hiswaDesc')).toBe(true);
+  expect(isRichField('rich_text', 'home.hero.title')).toBe(false);
+  expect(isRichField('short_text', 'i18n.adminNew.invoiceDetail.columns.description')).toBe(false);
 });
 
 test('only explicitly selected unedited translations can be replaced', async () => {

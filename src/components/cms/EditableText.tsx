@@ -96,7 +96,9 @@ export function EditableText({
   const fallbackText = React.useMemo(() => childrenToText(children), [children]);
   const stored = getContentBlock(blockKey)?.value;
   const source = fieldSource(blockKey, localeTag, getContentBlock(blockKey), canEdit);
-  const rich = isRichField(type, blockKey) && stored != null && hasRichText(stored);
+  // Catalogue translations can reach this field through its translated fallback.
+  const richValue = stored ?? (typeof children === 'string' ? children : '');
+  const rich = isRichField(type, blockKey) && hasRichText(richValue);
   const Tag = (rich ? 'div' : as ?? 'span') as AsTag;
   const block = rich || usesBlockWrapper(as, className);
   const Wrap = block ? 'div' : 'span';
@@ -104,7 +106,7 @@ export function EditableText({
   // Render the stored value when present, otherwise the hardcoded children so
   // the public site is unchanged until a first edit upserts the key.
   const content: React.ReactNode = stored ?? children;
-  const rendered = rich ? <div className="cms-rich-text" dangerouslySetInnerHTML={{ __html: safeRichHtml(stored!) }} /> : content;
+  const rendered = rich ? <div className="cms-rich-text" dangerouslySetInnerHTML={{ __html: safeRichHtml(richValue) }} /> : content;
 
   if (!isCmsEditing && !retainCmsDrafts) {
     return <Tag {...source} className={className}>{rendered}</Tag>;

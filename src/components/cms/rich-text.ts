@@ -1,6 +1,10 @@
-export const isRichField = (type: string, key: string) =>
-  ['rich_text', 'long_text', 'paragraph', 'textarea'].includes(type)
-  && !/(?:subtitle|short_description|^i18n\.emails?\.)/.test(key);
+export const isRichField = (type: string, key: string) => {
+  if (/(?:subtitle|tagline|short_description|^(?:i18n\.)?emails?\.)/i.test(key)) return false;
+  if (/\.(?:title|heading|label|q|question|button|placeholder|caption)$/i.test(key)) return false;
+  const publicCopy = /^(?:i18n\.)?(?:home|over(?:-ons)?|verkoop|diensten(?:\/[^.]+)?|contact|kraanafspraak|faq|globalUx\.serviceDetails)\./.test(key);
+  const prose = /(?:\.(?:body|intro|description|desc|answer|a|p\d+)(?:\.\d+)?$|(?:Desc|Description|Body|Intro|Answer|Text)$)/.test(key);
+  return ['rich_text', 'long_text', 'paragraph', 'textarea'].includes(type) || (publicCopy && prose);
+};
 
 export const safeLink = (url: string) => !/[\s\x00-\x1f\x7f\\<>"']/.test(url)
   && /^(?:https?:\/\/[^/]+|\/(?!\/)|#)/i.test(url);

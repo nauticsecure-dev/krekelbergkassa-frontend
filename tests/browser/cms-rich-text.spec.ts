@@ -4,6 +4,29 @@ import { fixture } from '../helpers/cms-text-fixture';
 const original = '<h2>Boot kranen</h2><p>Tot <strong>30 ton</strong> voor {name}.</p><ul><li>Veilig</li></ul><p><a href="/contact">Contact</a></p>';
 const proposed = '<h2>Boot veilig kranen</h2><p>Tot <strong>30 ton</strong> voor {name}.</p><ul><li>Veilig</li></ul><p><a href="/contact">Contact</a></p>';
 
+test('ordinary typing preserves the caret through spaces, symbols and formatting', async ({ page }) => {
+  await fixture(page);
+  await page.goto('/nl');
+  await page.locator('[data-cms-toggle]').click();
+  await page.locator('[data-cms-block="home.werf.p1"] [data-cms-edit]').click();
+  const dialog = page.getByRole('dialog');
+  const input = dialog.getByRole('textbox', { name: 'Tekst bewerken NL', exact: true });
+  await input.fill('');
+  await input.pressSequentially('Boot  & water > test');
+  await expect.poll(async () => (await input.innerText()).replace(/\u00a0/g, ' ')).toBe('Boot  & water > test');
+  await input.press('Home');
+  await input.pressSequentially('Onze ');
+  await expect.poll(async () => (await input.innerText()).replace(/\u00a0/g, ' ')).toBe('Onze Boot  & water > test');
+  await input.press('End');
+  await dialog.getByRole('button', { name: 'Vet', exact: true }).click();
+  await input.pressSequentially(' veilig');
+  await expect(input.locator('b, strong')).toHaveText(' veilig');
+  await dialog.getByRole('button', { name: 'Voorbeeld', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Bewerken', exact: true }).click();
+  await dialog.getByRole('button', { name: '↶', exact: true }).click();
+  await expect(input.locator('b, strong')).toHaveCount(0);
+});
+
 for (const mobile of [false, true]) {
   test(`rich editor review, preview and persistence (${mobile ? 'mobile' : 'desktop'})`, async ({ page }, info) => {
     test.setTimeout(180000);

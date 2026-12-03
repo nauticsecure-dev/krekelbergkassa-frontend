@@ -1,6 +1,7 @@
 "use client";
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { FaqContentEditor } from '@/components/cms/FaqContentEditor';
+import { safeRichHtml } from '@/components/cms/rich-text';
 
 import * as React from "react";
 import { EditSafeLink } from '@/components/cms/EditSafeLink';
@@ -260,9 +261,8 @@ export default function FaqPage() {
                   />
                 </button>
                 {isOpen ? (
-                  <div className="border-t border-navy-100 bg-sand-50/50 px-5 py-4 pl-[3.5rem] text-sm leading-relaxed text-navy-600">
-                    {item.a}
-                  </div>
+                  <div className="cms-rich-text border-t border-navy-100 bg-sand-50/50 px-5 py-4 pl-[3.5rem] text-sm leading-relaxed text-navy-600"
+                    dangerouslySetInnerHTML={{ __html: safeRichHtml(item.a) }} />
                 ) : null}
               </Card>
             );

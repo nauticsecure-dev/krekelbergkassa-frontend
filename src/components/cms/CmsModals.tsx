@@ -166,6 +166,7 @@ export function TextEditModal({
   const [aiPending, setAiPending] = React.useState(false);
   const [selectedLocales, setSelectedLocales] = React.useState<LocaleTag[]>([]);
   const [translationPrompt, setTranslationPrompt] = React.useState(false);
+  const [fieldType, setFieldType] = React.useState(type);
 
   React.useLayoutEffect(() => {
     if (!open) return;
@@ -175,6 +176,7 @@ export function TextEditModal({
     setBase(seeded);
     setActive(initialEditorLocale(localeTag, editorLocales));
     setAutoTranslate(false);
+    setFieldType(type);
     setPreview(false); setAiPending(false); setSelectedLocales([]); setTranslationPrompt(false);
     let cancelled = false;
     setLoadingLocales(true);
@@ -183,6 +185,7 @@ export function TextEditModal({
     void cmsService.contentBlock(blockKey).then((response) => {
       if (cancelled) return;
       setRevision(response.cms_revision);
+      setFieldType(response.type ?? type);
       setTextVersions(response.versions ?? []);
       const loaded = Object.fromEntries(editorLocales.map(tag => [tag, response.value_by_locale[tag] ?? seeded[tag] ?? '']));
       setValues(loaded); setBase(loaded);
@@ -193,7 +196,7 @@ export function TextEditModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, blockKey, page, localeTag]);
 
-  const isLong = isRichField(type, blockKey);
+  const isLong = isRichField(fieldType, blockKey);
 
   // All locale tabs except the one currently being edited
   const otherLocales = editorLocales.filter((tag) => tag !== active);
@@ -209,11 +212,11 @@ export function TextEditModal({
           try { return await cmsService.translate(payload); }
           finally { setTranslating(false); }
         },
-        save: (value_by_locale) => saveText(blockKey, { page, section, type, value_by_locale, expected_revision: revision, publication }),
+        save: (value_by_locale) => saveText(blockKey, { page, section, type: isLong ? 'rich_text' : fieldType, value_by_locale, expected_revision: revision, publication }),
         onTranslated: setValues,
       });
       if (outcome === 'unchanged' && publication === 'publish' && revision) {
-        await saveText(blockKey, { page, section, type, value_by_locale: {}, expected_revision: revision, publication, publish_locales: [active] });
+        await saveText(blockKey, { page, section, type: isLong ? 'rich_text' : fieldType, value_by_locale: {}, expected_revision: revision, publication, publish_locales: [active] });
       }
       if (outcome !== 'unchanged') {
         push({
@@ -260,8 +263,11 @@ export function TextEditModal({
           <button type="button" aria-pressed={!preview} className={cn('rounded px-3 py-1 text-sm', !preview && 'bg-navy-100')} onClick={() => setPreview(false)}>Bewerken</button>
           <button type="button" aria-pressed={preview} className={cn('rounded px-3 py-1 text-sm', preview && 'bg-navy-100')} onClick={() => setPreview(true)}>Voorbeeld</button>
         </div>
-        {preview ? (isLong ? <div data-cms-preview className="cms-rich-text min-h-[230px] rounded-lg border p-4" dangerouslySetInnerHTML={{ __html: safeRichHtml(values[active] ?? '') }} />
-          : <p data-cms-preview className="whitespace-pre-wrap rounded-lg border p-4">{values[active] ?? ''}</p>) : isLong ? <RichTextField key={`${blockKey}:${active}`} value={values[active] ?? ''} disabled={busy}
+        {preview && (isLong ? <div data-cms-preview className="cms-rich-text min-h-[230px] rounded-lg border p-4" dangerouslySetInnerHTML={{ __html: safeRichHtml(values[active] ?? '') }} />
+          : <p data-cms-preview className="whitespace-pre-wrap rounded-lg border p-4">{values[active] ?? ''}</p>)}
+        {/* Keep the editing DOM alive so preview does not discard native undo history. */}
+        <div hidden={preview}>
+        {isLong ? <RichTextField key={`${blockKey}:${active}`} value={values[active] ?? ''} disabled={busy}
           label={`${t('cms.editText')} ${TAG_LABEL[active]}`} onChange={text => setValues(v => ({ ...v, [active]: text }))} /> : <textarea
           key={active}
           data-cms-input
@@ -273,6 +279,7 @@ export function TextEditModal({
           placeholder={t('cms.textPlaceholder')}
           aria-label={`${t('cms.editText')} ${TAG_LABEL[active]}`}
         />}
+        </div>
         <WritingAssistant key={`assistant:${blockKey}:${active}`} value={values[active] ?? ''} locale={active} rich={isLong} disabled={busy}
           onPendingChange={setAiPending} onApply={text => { setValues(v => ({ ...v, [active]: text })); if (active === 'nl-NL') setTranslationPrompt(true); }} />
         {translationPrompt && <p className="text-sm font-semibold">Ook vertalen naar andere talen? Selecteer hieronder de gewenste talen.</p>}
