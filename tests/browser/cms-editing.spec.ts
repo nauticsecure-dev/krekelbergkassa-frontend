@@ -13,6 +13,9 @@ async function editorSession(page: Page) {
       id: 'cms-editor', name: 'Editor', email: 'editor@example.test', role: 'super_admin', permissions: ['cms.manage'],
     } });
     if (url.pathname.endsWith('/cms/page-content')) return route.fulfill({ json: { content_blocks: [], media_blocks: [] } });
+    if (url.pathname.includes('/cms/content-blocks/') && route.request().method() === 'GET') {
+      return route.fulfill({ json: { value_by_locale: {}, cms_revision: null } });
+    }
     return route.fulfill({ json: { data: [], settings: {}, items: [] } });
   });
 }
@@ -50,6 +53,12 @@ test('linked text can be typed into, saved and previewed; CTA surface opens its 
     if (route.request().method() === 'GET') return route.fulfill({ json: { key: 'home.werf.cta', cms_revision: null, value_by_locale: {} } });
     saved = route.request().postDataJSON();
     await route.fulfill({ json: {} });
+  });
+  // CTA labels use the existing atomic label/link save endpoint.
+  await page.route('**/admin/cms/content-blocks', async route => {
+    const blocks = route.request().postDataJSON().blocks as Array<Record<string, unknown>>;
+    saved = blocks.find(block => block.key === 'home.werf.cta');
+    await route.fulfill({ json: { data: blocks } });
   });
   await page.goto('/en');
   await page.getByRole('button', { name: messages.enterEdit, exact: true }).click();

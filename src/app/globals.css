@@ -40,6 +40,16 @@
 }
 
 @layer components {
+  .cms-rich-text { @apply whitespace-pre-wrap break-words text-base leading-relaxed; }
+  .cms-rich-text p, .cms-rich-text ul, .cms-rich-text ol { @apply mb-4; }
+  .cms-rich-text h2 { @apply mb-3 mt-6 font-display text-3xl leading-tight; }
+  .cms-rich-text h3 { @apply mb-3 mt-5 font-display text-2xl leading-tight; }
+  .cms-rich-text h4 { @apply mb-2 mt-4 font-display text-xl leading-tight; }
+  .cms-rich-text ul { @apply list-disc pl-6; }
+  .cms-rich-text ol { @apply list-decimal pl-6; }
+  .cms-rich-text a { @apply text-marine-700 underline; }
+  .cms-rich-text > :first-child { @apply mt-0; }
+  .cms-rich-text > :last-child { @apply mb-0; }
   .container-tight {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }

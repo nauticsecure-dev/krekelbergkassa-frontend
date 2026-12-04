@@ -101,11 +101,11 @@ export default function HomePage() {
               {t("home.heroTitle")}
             </EditableText>
           </h1>
-          <p className="pointer-events-auto mt-4 max-w-xl text-base leading-relaxed text-sand-100/85">
+          <div className="pointer-events-auto mt-4 max-w-xl text-base leading-relaxed text-sand-100/85">
             <EditableText blockKey="home.hero.subtitle" page={CMS_PAGE} section="hero" type="long_text">
               {t("home.heroSubtitle")}
             </EditableText>
-          </p>
+          </div>
           <div className="pointer-events-none mt-8 flex w-fit flex-wrap gap-3">
             <EditableHeroCta
               page={CMS_PAGE}
@@ -171,11 +171,11 @@ export default function HomePage() {
                 {t("home.servicesTitle")}
               </EditableText>
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-navy-500">
+            <div className="mt-2 max-w-xl text-sm text-navy-500">
               <EditableText blockKey="home.services.subtitle" page={CMS_PAGE} section="services" type="long_text">
                 {t("home.servicesSubtitle")}
               </EditableText>
-            </p>
+            </div>
           </div>
           <EditableHeroCta
             page={CMS_PAGE}
@@ -282,16 +282,16 @@ export default function HomePage() {
                 {t("home.werf.title")}
               </EditableText>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-navy-600">
+            <div className="mt-4 text-base leading-relaxed text-navy-600">
               <EditableText blockKey="home.werf.p1" page={CMS_PAGE} section="werf" type="long_text">
                 {t("home.werf.p1")}
               </EditableText>
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-navy-600">
+            </div>
+            <div className="mt-3 text-base leading-relaxed text-navy-600">
               <EditableText blockKey="home.werf.p2" page={CMS_PAGE} section="werf" type="long_text">
                 {t("home.werf.p2")}
               </EditableText>
-            </p>
+            </div>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {(["lift", "wash", "storage", "diy"] as const).map((k) => (
                 <li
@@ -373,11 +373,11 @@ export default function HomePage() {
                   {t("home.sale.title")}
                 </EditableText>
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-navy-600">
+              <div className="mt-3 text-base leading-relaxed text-navy-600">
                 <EditableText blockKey="home.sale.body" page={CMS_PAGE} section="sale" type="long_text">
                   {t("home.sale.body")}
                 </EditableText>
-              </p>
+              </div>
               <div className="mt-6 grid grid-cols-3 gap-3">
                 <Mini big="60+" label={t("home.sale.statShips")} />
                 <Mini big="3-6 mnd" label={t("home.sale.statTime")} />
@@ -490,11 +490,11 @@ export default function HomePage() {
                   {t("home.cta.title")}
                 </EditableText>
               </h3>
-              <p className="pointer-events-auto mt-2 max-w-xl text-sm text-sand-100/80">
+              <div className="pointer-events-auto mt-2 max-w-xl text-sm text-sand-100/80">
                 <EditableText blockKey="home.cta.subtitle" page={CMS_PAGE} section="cta" type="long_text">
                   {t("home.cta.subtitle")}
                 </EditableText>
-              </p>
+              </div>
             </div>
             <div className="pointer-events-none flex flex-wrap gap-3 lg:justify-end">
               <EditableHeroCta

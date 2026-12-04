@@ -934,11 +934,11 @@ export default function KraanAfspraakPage() {
                   {t('crane.title')}
                 </EditableText>
               </h1>
-              <p className="mt-2 max-w-2xl text-navy-500">
+              <div className="mt-2 max-w-2xl text-navy-500">
                 <EditableText blockKey="kraanafspraak.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
                   {t('crane.subtitle')}
                 </EditableText>
-              </p>
+              </div>
             </div>
 
             <Card className="p-6 sm:p-8">
