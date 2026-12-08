@@ -6,6 +6,7 @@ export interface PendingChange {
   payload: unknown;
   status: 'pending' | 'failed';
   error?: string;
+  ownerId?: string;
 }
 
 const DB_NAME = 'krek-offline';
@@ -41,7 +42,7 @@ async function withStore<T>(mode: IDBTransactionMode, fn: (store: IDBObjectStore
   });
 }
 
-export async function queueOfflineChange(item: Omit<PendingChange, 'id' | 'createdAt' | 'status'>) {
+export async function queueOfflineChange(item: Omit<PendingChange, 'id' | 'createdAt' | 'status'> & { id?: string }) {
   const payload: PendingChange = {
     id: uid(),
     createdAt: new Date().toISOString(),
@@ -54,6 +55,39 @@ export async function queueOfflineChange(item: Omit<PendingChange, 'id' | 'creat
   });
 
   return payload;
+}
+
+// Employee actions retain their original version and confirmation. Reconnection
+// never substitutes a newer version or another employee's session.
+export async function queueYardChange(ownerId: string, endpoint: string, payload: { task_id: string; version: number; operation: string } & Record<string, unknown>) {
+  return queueOfflineChange({ id: `yard:${ownerId}:${payload.task_id}:${payload.version}:${payload.operation}`,
+    ownerId, endpoint, method: 'PATCH', payload });
+}
+
+let yardSync: Promise<void> | undefined;
+export function syncYardChanges(ownerId: string, isCurrentOwner: () => boolean = () => true): Promise<void> {
+  if (yardSync) return yardSync;
+  yardSync = (async () => {
+    const { api } = await import('./api');
+    const changes = (await listOfflineChanges()).reverse();
+    for (const item of changes) {
+      if (!isCurrentOwner()) break;
+      if (item.ownerId !== ownerId || !item.id.startsWith('yard:') || item.status !== 'pending') continue;
+      try {
+        await api(item.endpoint, { method: 'PATCH', body: item.payload, queueWhenOffline: false });
+        await removeOfflineChange(item.id);
+      } catch (error) {
+        const status = (error as { status?: number }).status ?? 0;
+        // Permission revocations and version conflicts require explicit review.
+        // Network/server failures remain pending for a later reconnect.
+        if (status >= 400 && status < 500) {
+          const { getApiErrorMessage } = await import('./api-error');
+          await markOfflineFailed(item.id, getApiErrorMessage(error));
+        } else break;
+      }
+    }
+  })().finally(() => { yardSync = undefined; });
+  return yardSync;
 }
 
 export async function listOfflineChanges(): Promise<PendingChange[]> {

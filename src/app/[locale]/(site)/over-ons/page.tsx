@@ -76,7 +76,7 @@ export default function OverOnsPage() {
             blockKey="over-ons.hero.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/jachthaven.webp"
-            alt="Over ons hero"
+            alt={t("mediaAlt.contact")}
             className="h-full w-full"
           />
         </div>
@@ -92,11 +92,11 @@ export default function OverOnsPage() {
               {t("over.heroTitle")}
             </EditableText>
           </h1>
-          <p className="pointer-events-auto mt-4 max-w-xl text-sand-100/85">
+          <div className="pointer-events-auto mt-4 max-w-xl text-sand-100/85">
             <EditableText blockKey="over-ons.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
               {t("over.heroSubtitle")}
             </EditableText>
-          </p>
+          </div>
           <div className="pointer-events-none mt-8 flex w-fit flex-wrap gap-3">
             <EditableHeroCta
               page={CMS_PAGE}
@@ -147,7 +147,7 @@ export default function OverOnsPage() {
             blockKey="over-ons.story.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/werf-hero.webp"
-            alt="Krekelberg werf"
+            alt={t("mediaAlt.about")}
             className="aspect-[5/4] w-full overflow-hidden rounded-2xl object-cover shadow-card"
           />
           <div>
@@ -161,16 +161,16 @@ export default function OverOnsPage() {
                 {t("over.storyTitle")}
               </EditableText>
             </h2>
-            <p className="mt-4 leading-relaxed text-navy-600">
+            <div className="mt-4 leading-relaxed text-navy-600">
               <EditableText blockKey="over-ons.story.p1" page={CMS_PAGE} section="story" type="paragraph">
                 {t("over.story1")}
               </EditableText>
-            </p>
-            <p className="mt-3 leading-relaxed text-navy-600">
+            </div>
+            <div className="mt-3 leading-relaxed text-navy-600">
               <EditableText blockKey="over-ons.story.p2" page={CMS_PAGE} section="story" type="paragraph">
                 {t("over.story2")}
               </EditableText>
-            </p>
+            </div>
             <EditableHiswaCard />
           </div>
         </div>
@@ -189,16 +189,16 @@ export default function OverOnsPage() {
               {t("over.craftTitle")}
             </EditableText>
           </h2>
-          <p className="mt-4 leading-relaxed text-navy-600">
+          <div className="mt-4 leading-relaxed text-navy-600">
             <EditableText blockKey="over-ons.craft.p1" page={CMS_PAGE} section="craft" type="paragraph">
               {t("over.craft1")}
             </EditableText>
-          </p>
-          <p className="mt-3 leading-relaxed text-navy-600">
+          </div>
+          <div className="mt-3 leading-relaxed text-navy-600">
             <EditableText blockKey="over-ons.craft.p2" page={CMS_PAGE} section="craft" type="paragraph">
               {t("over.craft2")}
             </EditableText>
-          </p>
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <EditSafeLink
               href={`/${locale}/diensten`}
@@ -219,7 +219,7 @@ export default function OverOnsPage() {
           blockKey="over-ons.craft.image"
           page={CMS_PAGE}
           fallbackSrc="/img/krek/boot-kranen.webp"
-          alt="Krekelberg ambacht"
+          alt={t("mediaAlt.craftsmanship")}
           className="order-1 aspect-[5/4] w-full overflow-hidden rounded-2xl object-cover shadow-card lg:order-2"
         />
       </section>
@@ -255,11 +255,11 @@ export default function OverOnsPage() {
                       {t(`over.values.${v.key}.title`)}
                     </EditableText>
                   </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-navy-500">
+                  <div className="mt-1.5 text-sm leading-relaxed text-navy-500">
                     <EditableText blockKey={`over-ons.value.${v.key}.desc`} page={CMS_PAGE} section="values" type="paragraph">
                       {t(`over.values.${v.key}.desc`)}
                     </EditableText>
-                  </p>
+                  </div>
                 </div>
               );
             })}
@@ -298,11 +298,11 @@ export default function OverOnsPage() {
                   {t(`over.timeline.${t1.key}.title`)}
                 </EditableText>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-navy-500">
+              <div className="mt-1 text-xs leading-relaxed text-navy-500">
                 <EditableText blockKey={`over-ons.timeline.${t1.key}.desc`} page={CMS_PAGE} section="timeline" type="paragraph">
                   {t(`over.timeline.${t1.key}.desc`)}
                 </EditableText>
-              </p>
+              </div>
             </li>
           ))}
         </ol>
@@ -322,11 +322,11 @@ export default function OverOnsPage() {
                 {t("over.teamTitle")}
               </EditableText>
             </h2>
-            <p className="mt-2 text-sm text-navy-500">
+            <div className="mt-2 text-sm text-navy-500">
               <EditableText blockKey="over-ons.team.subtitle" page={CMS_PAGE} section="team" type="paragraph">
                 {t("over.teamSubtitle")}
               </EditableText>
-            </p>
+            </div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {TEAM.map((m, i) => (
@@ -372,11 +372,11 @@ export default function OverOnsPage() {
               {t("over.visitTitle")}
             </EditableText>
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-navy-600">
+          <div className="mt-2 text-sm leading-relaxed text-navy-600">
             <EditableText blockKey="over-ons.visit.body" page={CMS_PAGE} section="visit" type="paragraph">
               {t("over.visitBody")}
             </EditableText>
-          </p>
+          </div>
           <ul className="mt-5 space-y-3 text-sm text-navy-700">
             <li className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-marine-700" />

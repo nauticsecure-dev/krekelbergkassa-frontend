@@ -1,4 +1,5 @@
 'use client';
+import { api } from '@/lib/api';
 
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { tEnum } from '@/i18n/admin-enums';
@@ -202,6 +203,11 @@ export default function CalculatorPage() {
   // Trello #68: create an offerte/factuur directly from a records row.
   const createFromRecord = async (id: string, mode: 'quote' | 'invoice') => {
     try {
+      if (mode === 'quote') {
+        const document = await api<{ id: string }>(`/v1/pricing/calculator-records/${id}/quotation`, { method: 'POST', body: {} });
+        window.location.href = `/${locale}/admin/facturen/${document.id}`;
+        return;
+      }
       const rec = await pricingService.calculatorRecord(id);
       const payload = (rec.payload ?? rec) as Record<string, unknown>;
       const result = (rec.result ?? rec) as Record<string, unknown>;

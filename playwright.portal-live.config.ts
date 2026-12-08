@@ -9,10 +9,10 @@ if (!runtime || !baseURL || new URL(baseURL).hostname !== '127.0.0.1') {
 
 export default defineConfig({
   testDir: './tests/browser',
-  testMatch: 'customer-portal-live.spec.ts',
+  testMatch: process.env.PORTAL_VIDEO04 ? 'video04-magic-link.spec.ts' : 'customer-portal-live.spec.ts',
   timeout: 150_000,
   expect: { timeout: 30_000 },
   workers: 1,
   outputDir: join(runtime, 'test-results'),
-  use: { ...devices['Desktop Chrome'], baseURL, serviceWorkers: 'block' },
+  use: { ...devices['Desktop Chrome'], baseURL, serviceWorkers: 'block', video: process.env.PORTAL_VIDEO04 ? 'on' : 'off' },
 });

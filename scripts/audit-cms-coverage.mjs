@@ -5,6 +5,7 @@ import ts from 'typescript';
 import { fileURLToPath } from 'node:url';
 import { buildRegistry } from './build-cms-registry.mjs';
 import { serviceFaqStates } from './lib/cms-scenarios.mjs';
+import { routeRecords } from './lib/cms-route-fixtures.mjs';
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const slash = value => value.replaceAll('\\', '/');
@@ -129,7 +130,7 @@ export function scanSource(file, source) {
   return { fields, references, findings, catalog };
 }
 
-export function audit(root = process.cwd(), catalogProducts = []) {
+export function audit(root = process.cwd(), catalogProducts = [], routeFixtures = {}) {
   const sources = files(path.join(root, 'src')).filter(file => /\.(tsx|ts|json)$/.test(file));
   const config = fs.readFileSync(path.join(root, 'src/i18n/config.ts'), 'utf8');
   const locales = [...config.match(/export const locales = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
@@ -140,6 +141,7 @@ export function audit(root = process.cwd(), catalogProducts = []) {
   const sourceHash = crypto.createHash('sha256');
   sourceHash.update(fs.readFileSync(fileURLToPath(import.meta.url)));
   if (catalogProducts.length) sourceHash.update(JSON.stringify(catalogProducts));
+  if (Object.keys(routeFixtures).length) sourceHash.update(JSON.stringify(routeFixtures));
   for (const file of sources) {
     const relative = slash(path.relative(root, file)), source = fs.readFileSync(file, 'utf8');
     sourceHash.update(relative + '\0' + source);
@@ -195,7 +197,8 @@ export function audit(root = process.cwd(), catalogProducts = []) {
   const routeMatrix = routes.flatMap(route => {
     const routeStates = [...states, ...route.modal_candidates.map(id => `modal:${id}`)];
     if (route.route === '/[locale]/diensten') routeStates.push(...serviceFaqStates(registered));
-    const fixtures = route.route === '/[locale]/diensten/[slug]' && dynamicServices.length
+    const explicitRecords = routeRecords(route.route, routeFixtures);
+    const fixtures = explicitRecords.length ? explicitRecords : route.route === '/[locale]/diensten/[slug]' && dynamicServices.length
       ? dynamicServices.map(product => ({
         fixture_url: '/[locale]/diensten/' + encodeURIComponent(product.slug), fixture_record_id: product.id,
       })) : [{}];
@@ -204,6 +207,7 @@ export function audit(root = process.cwd(), catalogProducts = []) {
       return {
         id: hash(`${route.file}\0${locale}\0${role}\0${state}` + (fixture.fixture_url ? '\0' + fixture.fixture_url : '')),
         route: route.route, file: route.file, locale, role, state, ...fixture,
+        ...(state.startsWith('modal:') ? { state_candidate: stateCandidates.find(candidate => candidate.id === state.slice(6)) } : {}),
         status: unresolved ? 'BLOCKED' : 'UNTESTED',
         reason: unresolved ? 'Needs an authorized record fixture.' : 'Needs a browser scenario or a reviewed not-applicable exclusion.',
       };
@@ -297,7 +301,9 @@ export function audit(root = process.cwd(), catalogProducts = []) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const report = audit(process.cwd(), process.argv.includes('--catalog-stdin') ? JSON.parse(fs.readFileSync(0, 'utf8')) : []);
+  const fixtureFlag = process.argv.indexOf('--route-fixtures');
+  const routeFixtures = fixtureFlag < 0 ? {} : JSON.parse(fs.readFileSync(process.argv[fixtureFlag + 1], 'utf8'));
+  const report = audit(process.cwd(), process.argv.includes('--catalog-stdin') ? JSON.parse(fs.readFileSync(0, 'utf8')) : [], routeFixtures);
   const output = process.argv.indexOf('--output');
   if (output >= 0) {
     const file = process.argv[output + 1];

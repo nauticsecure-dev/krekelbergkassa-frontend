@@ -504,7 +504,7 @@ function getPublicPageForAdminPath(
   const productPath = productMatch && productMatch[1] !== 'nieuw' ? publicProductPath : null;
   const publicPath = boatPath
     ?? productPath
-    ?? (adminPath === '/instellingen' && hash === '#contact_subjects'
+    ?? (adminPath === '/instellingen' && ['#contact_subjects', '#company'].includes(hash)
       ? '/contact'
       : adminPath === '/diensten'
       ? '/diensten'

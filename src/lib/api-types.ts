@@ -201,6 +201,7 @@ export interface Reminder {
 }
 
 export interface Invoice {
+  quotation_status?: string | null;
   id: string;
   invoice_number: string;
   source: 'kassa' | 'stalling' | 'manual' | 'calculator' | 'appointment' | 'brokerage' | 'import' | string;
@@ -555,6 +556,7 @@ export interface AppSettings {
 }
 
 export interface PortalCustomer {
+  billing_address?: { street: string | null; house_number: string | null; postal_code: string | null; city: string | null; country: string | null } | null;
   has_password?: boolean;
   id: string;
   customer_number: string;
@@ -613,6 +615,8 @@ export interface PortalMe {
 }
 
 export interface PortalContract {
+  signed_at?: string | null;
+  has_signed_pdf?: boolean;
   id: string;
   contract_number: string;
   type: string;
@@ -626,6 +630,10 @@ export interface PortalContract {
 }
 
 export interface PortalBoat {
+  brand?: string | null;
+  model?: string | null;
+  build_year?: number | null;
+  draft_cm?: number | string | null;
   id: string;
   name: string;
   type: string;
@@ -645,7 +653,7 @@ export interface Appointment {
   boat_id: string;
   location_id: string | null;
   service_codes: string[];
-  price_snapshot: unknown[] | null;
+  price_snapshot: { quotation_id?: string; [key: string]: unknown } | null;
   appointment_date: string;
   start_time: string;
   end_time: string;

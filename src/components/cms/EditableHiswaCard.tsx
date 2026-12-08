@@ -9,6 +9,9 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useCms, useCmsEditorOpen, type LocaleTag } from './CmsProvider';
 import { fieldSource } from './field-source';
+import { CmsProseField } from './LazyCmsProseField';
+import { safeRichHtml } from './rich-text';
+import { useDraftUnloadProtection } from './useDraftUnloadProtection';
 
 const PAGE = 'over-ons';
 const FIELDS = [
@@ -29,7 +32,7 @@ export function EditableHiswaCard() {
         <Award aria-hidden className="h-5 w-5 shrink-0 text-gold-600" />
         <div className="min-w-0 flex-1">
           <div {...fieldSource(FIELDS[0].key, localeTag, getContentBlock(FIELDS[0].key), canEdit)} className="text-sm font-semibold text-navy-900">{getText(FIELDS[0].key, t('over.hiswaTitle'))}</div>
-          <div {...fieldSource(FIELDS[1].key, localeTag, getContentBlock(FIELDS[1].key), canEdit)} className="text-xs text-navy-500">{getText(FIELDS[1].key, t('over.hiswaDesc'))}</div>
+          <div {...fieldSource(FIELDS[1].key, localeTag, getContentBlock(FIELDS[1].key), canEdit)} className="cms-rich-text text-xs text-navy-500" dangerouslySetInnerHTML={{ __html: safeRichHtml(getText(FIELDS[1].key, t('over.hiswaDesc'))) }} />
         </div>
         {isCmsEditing ? (
           <button ref={trigger} type="button" data-cms-edit aria-label={t('cms.editHiswa')} title={t('cms.editHiswa')}
@@ -56,6 +59,8 @@ function HiswaEditor({ onClose }: { onClose: () => void }) {
   const [loading, setLoading] = React.useState(true);
   const [failed, setFailed] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
+  const [aiPending, setAiPending] = React.useState(false);
+  useDraftUnloadProtection(aiPending || JSON.stringify(values) !== JSON.stringify(base));
   const fieldId = React.useId();
   const firstInput = React.useRef<HTMLInputElement>(null);
 
@@ -90,7 +95,7 @@ function HiswaEditor({ onClose }: { onClose: () => void }) {
   React.useEffect(() => { if (!loading && !failed) firstInput.current?.focus(); }, [loading, failed]);
 
   const save = async () => {
-    if (loading || failed || saving) return;
+    if (loading || failed || saving || aiPending) return;
     setSaving(true);
     try {
       const blocks = FIELDS.map((field) => {
@@ -112,12 +117,17 @@ function HiswaEditor({ onClose }: { onClose: () => void }) {
   };
 
   const busy = loading || saving;
+  const closeEditor = () => {
+    if (saving) return;
+    if ((aiPending || JSON.stringify(values) !== JSON.stringify(base)) && !window.confirm('Niet-opgeslagen wijzigingen weggooien?')) return;
+    onClose();
+  };
   return (
-    <Modal open onClose={() => { if (!saving) onClose(); }} size="lg">
+    <Modal open onClose={closeEditor} size="lg">
       <div className="border-b border-navy-100 px-6 py-5"><h2 className="text-lg font-semibold text-navy-900">{t('cms.editHiswa')}</h2></div>
       <div className="space-y-4 overflow-y-auto px-6 py-5">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Locale">
-          {editorLocales.map((tag) => <button key={tag} type="button" disabled={busy || failed} data-cms-editor-locale={tag} aria-pressed={active === tag} onClick={() => setActive(tag)}
+          {editorLocales.map((tag) => <button key={tag} type="button" disabled={busy || failed || aiPending} data-cms-editor-locale={tag} aria-pressed={active === tag} onClick={() => setActive(tag)}
             className={`min-h-11 rounded-lg px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${active === tag ? 'bg-navy-900 text-white' : 'bg-navy-50 text-navy-600'}`}>
             {tag.split('-')[0].toUpperCase()}
           </button>)}
@@ -128,13 +138,13 @@ function HiswaEditor({ onClose }: { onClose: () => void }) {
           <label className="block" htmlFor={`${fieldId}-${index}`}>{t(field.label)}</label>
           {index === 0 ? <input data-cms-text-input={field.key} id={`${fieldId}-${index}`} ref={firstInput} className={fieldClass} disabled={busy || failed} value={values[active]?.[field.key] ?? ''}
             onChange={(event) => setValues((previous) => ({ ...previous, [active]: { ...previous[active], [field.key]: event.target.value } }))} />
-            : <textarea data-cms-text-input={field.key} id={`${fieldId}-${index}`} rows={4} className={fieldClass} disabled={busy || failed} value={values[active]?.[field.key] ?? ''}
-              onChange={(event) => setValues((previous) => ({ ...previous, [active]: { ...previous[active], [field.key]: event.target.value } }))} />}
+            : <CmsProseField key={active} id={`${fieldId}-${index}`} fieldKey={field.key} label={t(field.label)} locale={active} disabled={busy || failed} value={values[active]?.[field.key] ?? ''}
+              onPendingChange={setAiPending} onChange={value => setValues(previous => ({ ...previous, [active]: { ...previous[active], [field.key]: value } }))} />}
         </div>)}
       </div>
       <div className="flex justify-end gap-2 border-t border-navy-100 px-6 py-4">
-        <Button variant="ghost" disabled={saving} onClick={onClose}>{t('cms.cancel')}</Button>
-        <Button data-cms-publish variant="primary" disabled={busy || failed} onClick={save}>{t('cms.publish')}</Button>
+        <Button variant="ghost" disabled={saving} onClick={closeEditor}>{t('cms.cancel')}</Button>
+        <Button data-cms-publish variant="primary" disabled={busy || failed || aiPending} onClick={save}>{t('cms.publish')}</Button>
       </div>
     </Modal>
   );

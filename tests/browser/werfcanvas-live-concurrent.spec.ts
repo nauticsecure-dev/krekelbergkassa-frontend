@@ -74,6 +74,10 @@ test('two live clients race to plan the same placement in a 250-boat yard', asyn
         searchMs, planningMs, saves: results.map(({ status, elapsedMs }) => ({ status, elapsedMs })) }, null, 2),
       contentType: 'application/json',
     });
+    await test.info().attach('werfcanvas-live-concurrent-responses.json', {
+      body: JSON.stringify(results.map(({ index, status, body }) => ({ index, status, body })), null, 2),
+      contentType: 'application/json',
+    });
     expect(results.map(result => result.status).sort()).toEqual([200, 409]);
     const success = results.find(result => result.status === 200)!;
     const conflict = results.find(result => result.status === 409)!;

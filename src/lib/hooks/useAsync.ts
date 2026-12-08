@@ -7,7 +7,7 @@ import { trackEvent } from '@/lib/track-event';
 export function useQuery<T>(
   deps: React.DependencyList,
   fn: () => Promise<T>,
-  options?: { immediate?: boolean }
+  options?: { immediate?: boolean; transition?: boolean }
 ) {
   const [data, setData] = React.useState<T | null>(null);
   const [loading, setLoading] = React.useState<boolean>(options?.immediate !== false);
@@ -23,7 +23,8 @@ export function useQuery<T>(
     try {
       const res = await fn();
       if (generationRef.current === generation) {
-        setData(res);
+        if (options?.transition) React.startTransition(() => setData(res));
+        else setData(res);
       }
       return res;
     } catch (err) {
@@ -34,10 +35,11 @@ export function useQuery<T>(
       throw err;
     } finally {
       if (generationRef.current === generation) {
-        setLoading(false);
+        if (options?.transition) React.startTransition(() => setLoading(false));
+        else setLoading(false);
       }
     }
-  }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [...deps, options?.transition]); // eslint-disable-line react-hooks/exhaustive-deps
 
   React.useEffect(() => {
     if (options?.immediate === false) return;

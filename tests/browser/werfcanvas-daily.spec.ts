@@ -14,6 +14,52 @@ const mapLabel = 'Interactieve werfkaart';
 const boatName = 'Synthetic Aurora';
 const position = { x: 60, y: 45, scale: 1, rotation: 0 };
 const placement = { actual: position, planned: null, previous: null, presence: 'arrived', version: 1 };
+
+test('service board drag uses guarded transitions and retains cards after a rejected drop', async ({ page }) => {
+  await workspace(page, () => ({ ...yard(), can_execute: true }));
+  const columns = ['open', 'in_progress', 'done', 'cancelled'].map((state, index) => ({
+    id: state, state, label: ['Te doen', 'Bezig', 'Gereed', 'Geannuleerd'][index], archived: false,
+  }));
+  let status = 'open', version = 0, reject = true;
+  const writes: object[] = [];
+  await page.route('**/api/v1/admin/yard-canvas/service-board**', async route => {
+    if (route.request().method() === 'PATCH') {
+      const payload = route.request().postDataJSON(); writes.push(payload);
+      if (reject) return route.fulfill({ status: 409, json: { message: 'De taak is gewijzigd. Vernieuw het bord.' } });
+      status = payload.column_id; version++;
+      return route.fulfill({ json: { id: 'wash-task', status, version } });
+    }
+    return route.fulfill({ json: { config: { version: 0, columns }, can_configure: false, can_transition: true,
+      services: [], cards: { current_page: 1, last_page: 1, total: 2, data: [
+        { id: 'wash-task', boat_id: 'boat-1', boat_name: boatName, title: 'Wash Aurora', status,
+          column_id: status, service_code: 'afspuiten', version, ready: true, entity_type: 'boat',
+          can_execute: true, priority: 'normal', assigned_to: 'Worker', due_at: null, actual: null, planned: null },
+        { id: 'move-task', boat_id: 'boat-1', boat_name: boatName, title: 'Physical move', status: 'open',
+          column_id: 'open', service_code: null, version: 0, ready: true, entity_type: 'yard_move',
+          can_execute: true, priority: 'normal', assigned_to: 'Worker', due_at: null, actual: null, planned: null },
+      ] } } });
+  });
+  await openCanvas(page);
+  await page.getByRole('button', { name: 'Dienstenbord', exact: true }).click();
+  const board = page.getByRole('region', { name: 'Dienstenbord', exact: true });
+  const card = board.locator('article').filter({ hasText: 'Wash Aurora' });
+  const doing = board.getByRole('region', { name: 'Bezig', exact: true });
+  await expect(card).toHaveAttribute('draggable', 'true');
+  await expect(board.locator('article').filter({ hasText: 'Physical move' })).toHaveAttribute('draggable', 'false');
+  await card.dragTo(doing);
+  await expect(board.getByRole('alert')).toContainText('De taak is gewijzigd');
+  await expect(board.getByRole('region', { name: 'Te doen', exact: true }).locator('article')).toHaveCount(2);
+  reject = false;
+  await card.dragTo(doing);
+  await expect(doing.locator('article')).toHaveCount(1);
+  expect(writes).toEqual([
+    { version: 0, expected_status: 'open', column_id: 'in_progress' },
+    { version: 0, expected_status: 'open', column_id: 'in_progress' },
+  ]);
+  await page.reload();
+  await page.getByRole('button', { name: 'Dienstenbord', exact: true }).click();
+  await expect(doing.locator('article')).toHaveCount(1);
+});
 const sampleBoat = {
   id: 'boat-1', name: boatName, registration_number: 'WC-001', length_cm: 900, width_cm: 300,
   statuses: {}, placement,
@@ -1018,7 +1064,17 @@ test('250-boat photographic map meets load, zoom, search and concurrent planning
   });
   expect([...pages]).toEqual([1, 2, 3]);
   await expect(map.locator('image[data-yard-photo-mode="overview"][href^="blob:"]')).toHaveCount(50);
-  await expect(map.locator('..').locator('[data-yard-boat-label]')).toHaveCount(250);
+  const labels = page.locator('[data-yard-boat-label]');
+  await expect(labels.first()).toBeVisible();
+  expect(await labels.count()).toBeLessThan(250);
+  const labelBoxes = await labels.evaluateAll(nodes => nodes.map(node => {
+    const box = node.getBoundingClientRect();
+    return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+  }));
+  for (const [index, box] of labelBoxes.entries()) for (const other of labelBoxes.slice(index + 1)) {
+    expect(box.right <= other.left || other.right <= box.left || box.bottom <= other.top || other.bottom <= box.top,
+      'overview yacht identification must not overlap').toBe(true);
+  }
   await expect(map.locator('line[marker-end="url(#yard-arrow)"]')).toHaveCount(25);
 
   await page.bringToFront();

@@ -70,7 +70,7 @@ export function getApiValidationErrors(err: unknown): Record<string, string[]> {
         if (typeof item === 'string' && item.trim()) messages.push(item.trim());
       }
     }
-    if (messages.length) mapped[key] = messages;
+    if (messages.length) mapped[key] = messages.map(message => isTechnicalMessage(message) ? customerErrorFallback() : message);
   }
   return mapped;
 }
@@ -80,9 +80,21 @@ export function getApiValidationMessages(err: unknown): string[] {
   return Object.values(getApiValidationErrors(err)).flat();
 }
 
-export function getApiErrorMessage(err: unknown, fallback = 'Unexpected error'): string {
+function customerErrorFallback(): string {
+  const locale = typeof document === 'undefined' ? 'en' : document.documentElement.lang.slice(0, 2);
+  return ({ nl: 'Dit is niet gelukt. Probeer het opnieuw.', en: 'This could not be completed. Please try again.', de: 'Das hat nicht funktioniert. Bitte versuchen Sie es erneut.', fr: 'Cette opération a échoué. Veuillez réessayer.' } as Record<string, string>)[locale] ?? 'This could not be completed. Please try again.';
+}
+
+function isTechnicalMessage(message: string): boolean {
+  return /SQLSTATE|PDOException|Stack trace|Traceback|(?:[A-Z]:\\|\/var\/www\/)|Internal Server Error|Request timed out|Failed to fetch|ECONN(?:RESET|REFUSED)|\b(?:api[_ -]?key|authorization|password|token)\s*[=:]/i.test(message);
+}
+
+export function getApiErrorMessage(err: unknown, fallback = customerErrorFallback()): string {
   const requestId = getApiRequestId(err);
-  const withRef = (msg: string) => (requestId ? `${msg} (ref: ${requestId})` : msg);
+  const withRef = (msg: string) => {
+    const safe = isTechnicalMessage(msg) || (isApiError(err) && err.status >= 500) ? fallback : msg;
+    return requestId ? `${safe} (ref: ${requestId})` : safe;
+  };
 
   const validation = getApiValidationMessages(err);
   if (validation.length) return withRef(validation.join(' '));
@@ -95,12 +107,12 @@ export function getApiErrorMessage(err: unknown, fallback = 'Unexpected error'):
   }
 
   if (err instanceof Error && err.message.trim()) {
-    return err.message.trim();
+    return withRef(err.message.trim());
   }
 
   if (err && typeof err === 'object') {
     const fromPayload = extractMessageFromPayload(err);
-    if (fromPayload) return fromPayload;
+    if (fromPayload) return withRef(fromPayload);
   }
 
   return fallback;

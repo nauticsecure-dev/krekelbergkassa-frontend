@@ -22,18 +22,18 @@ export default function ServiceRequestPage() {
     setToken(value);
     void serviceCatalogService.bookingSelection(value).then((data) => {
       if (cancelled) return;
-      if (data.journey !== 'storage-request') { setError(t('smartServices.invalidSelection')); return; }
+      if (!['storage-request', 'quote-request'].includes(data.journey ?? '')) { setError(t('smartServices.invalidSelection')); return; }
       setSelection(data);
     }).catch(() => { if (!cancelled) setError(t('smartServices.invalidSelection')); });
     return () => { cancelled = true; };
   }, [t]);
   return <main className="container-wide max-w-3xl py-16">
-    <h1 className="heading-display text-4xl"><TranslatedText textKey="smartServices.requestTitle" /></h1>
+    <h1 className="heading-display text-4xl"><TranslatedText textKey={selection?.journey === 'quote-request' ? 'quotation.requestTitle' : 'smartServices.requestTitle'} /></h1>
     {reference ? <p role="status" className="mt-6 rounded-xl bg-emerald-50 p-5"><TranslatedText textKey="smartServices.requestReceived" /><span className="block">{reference}</span></p> : <>
       {selection && <div className="my-6 rounded-xl border bg-sand-50 p-5">
         <p>{selection.service_codes.join(' + ')} · {selection.length_cm} <TranslatedText textKey="siteCopy.a8b4674a927ba5c7" fallbackText={" cm"} /></p>
         <p>{selection.options?.period_from} — {selection.options?.period_to}</p>
-        <strong>{formatCurrency(selection.total_incl_vat / 100, intlLocale(locale))}</strong>
+        <strong>{selection.journey === 'quote-request' ? t('yardPricing.priceOnRequest') : formatCurrency(selection.total_incl_vat / 100, intlLocale(locale))}</strong>
       </div>}
       {error && <p role="alert" className="my-4 text-red-700">{error}</p>}
       {selection && <form className="space-y-4" onSubmit={async (event) => {

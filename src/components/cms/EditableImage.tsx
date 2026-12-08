@@ -5,7 +5,7 @@ import { Pencil } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms, useCmsEditorOpen, type ImageStyle } from './CmsProvider';
-import { ImageEditModal } from './CmsModals';
+import { ImageEditModal } from './LazyCmsModals';
 import { CmsImage } from './CmsImage';
 
 interface EditableImageProps {
@@ -87,6 +87,7 @@ export function EditableImage({
           // eslint-disable-next-line @next/next/no-img-element
           <CmsImage
             src={src}
+            optimizeStatic={!block?.image_url && !stickyCmsSrc.current}
             sizes={sizes ?? (blockKey.includes('.hero.') ? '100vw' : '(max-width: 767px) 100vw, 50vw')} priority={priority ?? blockKey.includes('.hero.')}
             rotation={block?.rotation} mobileRotation={block?.mobile_rotation}
             adjustmentsBaked={block?.adjustments_baked} mobileAdjustmentsBaked={block?.mobile_adjustments_baked}
@@ -126,7 +127,7 @@ export function EditableImage({
           </>
         ) : null}
       </span>
-      {editable || retainCmsDrafts ? (
+      {isCmsEditing || retainCmsDrafts ? (
         <ImageEditModal
           open={open}
           onClose={() => setOpen(false)}

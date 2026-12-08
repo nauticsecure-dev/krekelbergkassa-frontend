@@ -70,6 +70,7 @@ export function YardServiceBoard({ locale, boatId, taskId, refreshRevision, onCh
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [planningBoat, setPlanningBoat] = useState<string>();
+  const [draggedCard, setDraggedCard] = useState<string>();
   const [scheduleSettings, setScheduleSettings] = useState(false);
   const [editingFinance, setEditingFinance] = useState<{ taskId: string; line?: FinanceLine }>();
   const refreshFinance = () => { setEditingFinance(undefined); setRevision(value => value + 1); onChange(); };
@@ -84,6 +85,8 @@ export function YardServiceBoard({ locale, boatId, taskId, refreshRevision, onCh
   }, [service, date, page, revision, refreshRevision, taskId]);
 
   async function transition(card: Card, column: string) {
+    if (busy || card.column_id === column || card.entity_type === 'yard_move'
+      || board?.can_transition === false || card.can_execute === false) return;
     setBusy(true); setError('');
     try {
       await api(`${yardEndpoint}/service-board/tasks/${card.id}`, { method: 'PATCH', body: { version: card.version, expected_status: card.status, column_id: column } });
@@ -140,10 +143,24 @@ export function YardServiceBoard({ locale, boatId, taskId, refreshRevision, onCh
     <div className="flex min-w-0 gap-3 overflow-x-auto pb-3">
       {board?.config.columns.filter((c) => !c.archived).map((column) => {
         const cards = board.cards.data.filter((card) => card.column_id === column.id).sort((a, b) => Number(b.ready) - Number(a.ready));
-        return <section key={column.id} aria-label={column.label} className="w-72 shrink-0 space-y-2 rounded-lg bg-slate-800 p-2">
+        return <section key={column.id} aria-label={column.label} className="w-72 shrink-0 space-y-2 rounded-lg bg-slate-800 p-2"
+          onDragOver={(event) => { if (draggedCard && !busy) event.preventDefault(); }}
+          onDrop={(event) => {
+            event.preventDefault();
+            const card = board.cards.data.find(item => item.id === draggedCard);
+            setDraggedCard(undefined);
+            if (card) void transition(card, column.id);
+          }}>
           <h3 className="font-semibold">{column.label} ({cards.length})</h3>
-          {cards.map((card) => <article key={card.id} className="space-y-2 rounded border border-slate-600 bg-slate-900 p-3 text-sm">
-            <h4>{card.title}</h4><Link className="text-blue-300 underline" href={`/${locale}/admin/boten/${card.boat_id}`}>{card.boat_name}</Link>
+          {cards.map((card) => <article key={card.id} className="space-y-2 rounded border border-slate-600 bg-slate-900 p-3 text-sm"
+            draggable={!busy && board.can_transition !== false && card.can_execute !== false && card.entity_type !== 'yard_move'}
+            onDragStart={(event) => {
+              setDraggedCard(card.id);
+              event.dataTransfer.effectAllowed = 'move';
+              event.dataTransfer.setData('text/plain', card.id);
+            }}
+            onDragEnd={() => setDraggedCard(undefined)}>
+            <h4 className={card.entity_type !== 'yard_move' && card.can_execute !== false && board.can_transition !== false ? 'cursor-grab' : undefined}>{card.title}</h4><Link className="text-blue-300 underline" href={`/${locale}/admin/boten/${card.boat_id}`}>{card.boat_name}</Link>
             <p>{board.services.find((service) => service.service_code === card.service_code)?.name ?? card.service_code ?? 'Algemene taak'} · {priorityLabels[card.priority] ?? card.priority} · {card.assigned_to ?? 'Niet toegewezen'}</p>
             {card.due_at && <time>{new Date(card.due_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' })}</time>}
             <p>{card.status === 'done' ? 'Afgerond' : card.status === 'cancelled' ? 'Geannuleerd' : card.status === 'in_progress' ? 'In uitvoering' : card.ready ? 'Gereed voor uitvoering' : 'Wacht op voorgaande taken of afspraak'}</p>

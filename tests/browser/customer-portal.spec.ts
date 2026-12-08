@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import en from '../../src/i18n/messages/en.json';
 
 const customer = { id: 'customer-one', name: 'Portal Customer', email: 'portal@example.test', preferred_locale: 'en', customer_number: 'C-ONE', phone: '', has_password: false };
 const appointment = { id: 'appointment-one', boat_id: 'boat-one', appointment_date: '2027-01-12', start_time: '09:00', status: 'requested', duration_minutes: 45, service_codes: ['crane-out'], approval_type: 'manual' };
@@ -37,6 +38,7 @@ async function fixture(page: Page, session = false) {
       return route.fulfill({ contentType: 'image/svg+xml', body: `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="${path.includes('boat-two') ? '#187487' : '#17334d'}"/><text x="40" y="180" fill="white" font-size="32">${path.includes('boat-two') ? 'Boat two' : 'Boat one'} · ${path.includes('replaced') ? 'Replaced photo' : 'Original photo'}</text></svg>` });
     }
     if (path.endsWith('/portal/boats')) return route.fulfill({ json: boats() });
+    if (/\/portal\/boats\/[^/]+\/documents$/.test(path)) return route.fulfill({ json: { documents: [] } });
     if (path.endsWith('/portal/appointments')) return route.fulfill({ json: { data: [appointment], total: 1, has_more: false } });
     if (path.endsWith('/portal/timeline')) return route.fulfill({ json: { items: ['one', 'two'].map(suffix => ({ id: `event-${suffix}`, title: `Event ${suffix}`, type: 'photo', boat: { id: `boat-${suffix}`, name: `Boat ${suffix}` }, created_at: new Date().toISOString() })), pagination: { unread_count: 0 } } });
     if (path.endsWith('/portal/notifications')) return route.fulfill({ json: { latest: [], unread_count: 0 } });
@@ -200,7 +202,8 @@ test('CP23 replacement refreshes card detail and subsequent Feed', async ({ page
   const state = await fixture(page, true);
   await page.goto('/en/dashboard/boten');
   await page.getByRole('button', { name: /Boat one/ }).click();
-  await page.locator('input[type=file]').setInputFiles({ name: 'replacement.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('dialog').getByLabel(en.login.boatPhoto, { exact: true }).setInputFiles({ name: 'replacement.png', mimeType: 'image/png', buffer: png });
   await expect.poll(() => state.photos.some(path => path.includes('/photo-replaced'))).toBe(true);
   await expect(page.getByRole('dialog').locator('img[alt="Boat one"]')).toHaveAttribute('src', /^blob:/);
   await expect.poll(() => page.getByRole('dialog').locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -208,6 +211,25 @@ test('CP23 replacement refreshes card detail and subsequent Feed', async ({ page
   await page.goto('/en/feed');
   await expect(page.locator('img[alt="Boat one"]').first()).toHaveAttribute('src', /^blob:/);
   expect(state.photo).toBe('photo-replaced');
+});
+
+test('a malformed document response keeps boat photos usable and recovers on retry', async ({ page }) => {
+  await fixture(page, true);
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  let malformed = true;
+  await page.route('**/portal/boats/boat-one/documents', route => route.fulfill({ json: malformed ? { data: [] } : { documents: [] } }));
+  await page.goto('/en/dashboard/boten');
+  await page.getByRole('button', { name: /Boat one/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  await expect(dialog.getByRole('alert')).not.toContainText('Invalid boat document response');
+  await expect(dialog.getByLabel(en.login.boatPhoto, { exact: true })).toBeEnabled();
+  malformed = false;
+  await dialog.getByRole('button', { name: en.adminNew.states.retry, exact: true }).click();
+  await expect(dialog.getByRole('alert')).toHaveCount(0);
+  await expect(dialog.getByText(en.portalAccount.noDocuments, { exact: true })).toBeVisible();
+  expect(pageErrors).toEqual([]);
 });
 
 test('CP24 settings supports first password then requires current password', async ({ page }) => {

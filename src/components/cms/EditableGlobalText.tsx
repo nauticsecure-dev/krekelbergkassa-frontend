@@ -2,7 +2,7 @@
 import { Pencil } from 'lucide-react';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms, useCmsEditorOpen } from './CmsProvider';
-import { GlobalSettingsModal } from './CmsModals';
+import { GlobalSettingsModal } from './LazyCmsModals';
 
 export function EditableGlobalText({ settingKey, fallback }: { settingKey: string; fallback: string }) {
   const { t } = useIntl();

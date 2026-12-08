@@ -1,11 +1,12 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '../helpers/browser-test';
+import type { Page } from '@playwright/test';
 import fs from 'node:fs';
 
 async function fixture(page: Page, editorLocales = ['nl-NL', 'en-GB', 'de-DE', 'fr-FR']) {
   const origin = String(test.info().project.use.baseURL ?? process.env.CMS_TEST_BASE_URL ?? 'http://localhost:3030');
   const globals: Record<string, unknown> = {};
   const media: Record<string, any> = {};
-  const content: Record<string, { page: string; values: Record<string, string> }> = {};
+  const content: Record<string, { page: string; type: string; revision: string; values: Record<string, string> }> = {};
   let uploads = 0;
   await page.context().addCookies([{ name: 'krek_session', value: 'cms-fixture', url: origin }]);
   await page.route('**/*', async (route) => {
@@ -19,15 +20,25 @@ async function fixture(page: Page, editorLocales = ['nl-NL', 'en-GB', 'de-DE', '
     if (url.pathname.endsWith('/cms/page-content')) return route.fulfill({ json: {
       editor_locales: editorLocales,
       content_blocks: Object.entries(content).filter(([, block]) => block.page === url.searchParams.get('page'))
-        .map(([key, block]) => ({ key, type: 'short_text', value: block.values[url.searchParams.get('locale') ?? 'en-GB'] ?? '' })),
+        .map(([key, block]) => ({ key, type: block.type, value: block.values[url.searchParams.get('locale') ?? 'en-GB'] ?? '' })),
       media_blocks: Object.values(media), global_settings: Object.fromEntries(Object.entries(globals).map(([key, value]) =>
         [key, typeof value === 'object' && value ? (value as Record<string, string>)[url.searchParams.get('locale') ?? 'en-GB'] : value])),
     } });
+    if (url.pathname.endsWith('/admin/cms/content-blocks') && route.request().method() === 'PATCH') {
+      const { blocks } = route.request().postDataJSON();
+      for (const block of blocks) {
+        expect(block.expected_revision).toBe(content[block.key]?.revision ?? null);
+        content[block.key] = { page: block.page, type: block.type ?? 'short_text', revision: `${content[block.key]?.revision ?? ''}v`,
+          values: { ...content[block.key]?.values, ...block.value_by_locale } };
+      }
+      return route.fulfill({ json: { data: blocks.map((block: { key: string }) => ({ key: block.key,
+        cms_revision: content[block.key].revision, value_by_locale: content[block.key].values })) } });
+    }
     if (url.pathname.includes('/content-blocks/')) {
       const key = decodeURIComponent(url.pathname.split('/').at(-1)!);
-      if (route.request().method() === 'GET') return route.fulfill({ json: { key, cms_revision: null, value_by_locale: content[key]?.values ?? {} } });
+      if (route.request().method() === 'GET') return route.fulfill({ json: { key, cms_revision: content[key]?.revision ?? null, value_by_locale: content[key]?.values ?? {} } });
       const payload = route.request().postDataJSON();
-      content[key] = { page: payload.page, values: { ...content[key]?.values, ...payload.value_by_locale } };
+      content[key] = { page: payload.page, type: payload.type ?? 'short_text', revision: `${content[key]?.revision ?? ''}v`, values: { ...content[key]?.values, ...payload.value_by_locale } };
       return route.fulfill({ json: { key } });
     }
     if (url.pathname.includes('/global-settings')) {
@@ -80,6 +91,9 @@ for (const mobile of [false, true]) {
     await expect(dialog).toHaveCount(0);
     expect(page.url()).toBe(url);
     expect(state.globals['header.cta.path']).toBe('diensten/winterstalling');
+    expect(state.globals['header.cta.label']).toEqual({
+      'nl-NL': 'Stalling', 'en-GB': 'Storage', 'de-DE': 'Lagerung', 'fr-FR': 'Hivernage',
+    });
     if (mobile) await page.locator('header button').filter({ has: page.locator('svg.lucide-x') }).click();
     const image = page.locator('[data-cms-block="home.hero.image"]');
     await image.getByRole('button', { name: messages.editImage, exact: true }).click();
@@ -142,8 +156,9 @@ for (const mobile of [false, true]) {
         await page.locator('header button').filter({ has: page.locator('svg.lucide-menu') }).click();
         await expect(page.locator('header svg.lucide-x')).toBeVisible();
       }
-      const link = page.locator('header').getByRole('link', { name: label, exact: true });
+      const link = page.locator('header a[data-cms-key="header.cta.path"]').filter({ visible: true });
       await expect(link).toBeVisible();
+      await expect(link).toHaveText(label);
       await expect(link).toHaveAttribute('href', `/${locale}/diensten/winterstalling`);
     }
   });

@@ -22,8 +22,19 @@ async function fixture(page: Page, blocks: Record<string, string>) {
     const url = new URL(route.request().url());
     if (url.pathname.endsWith('/auth/me')) return route.fulfill({ json: { id: 'editor', name: 'Editor', email: 'editor@example.test', role: 'super_admin', permissions: ['cms.manage'] } });
     if (url.pathname.endsWith('/cms/page-content')) return route.fulfill({ json: { content_blocks: Object.entries(blocks).map(([key, value]) => ({ key, value, type: 'short_text' })), media_blocks: [] } });
+    if (url.pathname.endsWith('/admin/cms/content-blocks') && route.request().method() === 'PATCH') {
+      const { blocks: updates } = route.request().postDataJSON();
+      for (const block of updates) {
+        writes.push({ key: block.key, payload: block });
+        blocks[block.key] = Object.values(block.value_by_locale)[0] as string;
+      }
+      return route.fulfill({ json: { data: updates } });
+    }
     if (url.pathname.includes('/admin/cms/content-blocks/')) {
       const key = decodeURIComponent(url.pathname.split('/').at(-1)!);
+      if (route.request().method() === 'GET') return route.fulfill({ json: {
+        key, cms_revision: null, value_by_locale: Object.fromEntries(Object.values(locales).map(tag => [tag, blocks[key] ?? ''])),
+      } });
       const payload = route.request().postDataJSON();
       writes.push({ key, payload });
       blocks[key] = Object.values(payload.value_by_locale)[0] as string;
@@ -64,7 +75,7 @@ for (const locale of Object.keys(locales)) {
     await page.goto(`/${locale}`);
     const cms = catalog[locale].cms;
     await page.getByRole('button', { name: cms.enterEdit, exact: true }).click();
-    for (const [key, labelKey, section] of ctas) {
+    for (const [key, labelKey, section, originalRoute] of ctas) {
       const surface = page.locator(`[data-cms-block="${key}"]`);
       await expect(surface).toContainText(`Saved ${labelKey}`);
       await surface.locator('button[data-cms-edit]').click();
@@ -78,10 +89,10 @@ for (const locale of Object.keys(locales)) {
         await dialog.locator('label').filter({ hasText: cms.ctaRoute }).getByRole('button').click();
         await page.getByRole('option', { name: 'verkoop', exact: true }).click();
       }
-      await dialog.getByRole('button', { name: cms.save, exact: true }).click();
+      await dialog.getByRole('button', { name: cms.publish, exact: true }).click();
       await expect(dialog).toHaveCount(0);
       expect(writes.some(write => write.key === labelKey && write.payload.page === 'home' && write.payload.section === section)).toBe(true);
-      expect(writes.some(write => write.key === `${key}.link`)).toBe(true);
+      expect(writes.some(write => write.key === `${key}.link`)).toBe(key !== 'home.sale.cta' && originalRoute !== 'verkoop');
     }
     await page.getByRole('button', { name: cms.exitEdit, exact: true }).click();
     for (const [key, labelKey, , route] of ctas) {

@@ -3,7 +3,7 @@ import * as React from 'react';
 import { Modal } from '@/components/ui/Modal';
 import { useIntl } from '@/i18n/IntlProvider';
 import { messageEntries } from '@/i18n/messageEntries';
-import { TextEditModal } from './CmsModals';
+import { TextEditModal } from './LazyCmsModals';
 import copyFallbacks from '@/i18n/cms-copy.json';
 import { Button } from '@/components/ui/Button';
 import { useToast } from '@/components/ui/ToastProvider';

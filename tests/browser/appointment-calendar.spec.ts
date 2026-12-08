@@ -30,6 +30,9 @@ async function session(page: Page, permissions = ['planning.view', 'planning.man
     if (path.endsWith('/customers')) return route.fulfill({ json: { data: [{ id: 'customer', name: 'Calendar customer' }] } });
     if (path.endsWith('/boats')) return route.fulfill({ json: { data: [{ id: 'boat', name: 'Calendar boat', customer_id: 'customer' }] } });
     if (path.endsWith('/appointments/check-conflicts')) return route.fulfill({ json: { has_conflicts: false, conflicts: [] } });
+    if (path.endsWith('/schedule-plan')) return route.fulfill({ json: {
+      hash: 'a'.repeat(64), tasks: [], work_orders: [],
+    } });
     if (path.endsWith('/schedule') || (path.endsWith('/appointments') && route.request().method() === 'POST')) {
       const body = route.request().postDataJSON();
       mutations.push({ path, body });
@@ -162,7 +165,10 @@ test('drag rejection reverts the event, and resizing sends the changed duration'
   await page.mouse.move(resizeX, box.y + box.height / 2 + slot.height * 2, { steps: 15 });
   await page.mouse.up();
   await expect.poll(() => fixture.mutations.length).toBe(1);
-  expect(fixture.mutations[0].body).toMatchObject({ date: '2026-06-08', start_time: '09:00', duration_minutes: 120 });
+  expect(fixture.mutations[0].body).toMatchObject({
+    date: '2026-06-08', start_time: '09:00', duration_minutes: 120,
+    linked_schedule_hash: 'a'.repeat(64),
+  });
   fixture.reject();
   await event.scrollIntoViewIfNeeded();
   const moved = (await event.boundingBox())!;

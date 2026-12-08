@@ -34,7 +34,7 @@ export default function VerkoopPage() {
             blockKey="verkoop.hero.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/verkoop-schip.webp"
-            alt="Verkoop hero"
+            alt={t("mediaAlt.sales")}
             className="h-full w-full"
           />
         </div>
@@ -49,11 +49,11 @@ export default function VerkoopPage() {
               {t("verkoopPage.title")}
             </EditableText>
           </h1>
-          <p className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
+          <div className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
             <EditableText blockKey="verkoop.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
               {t("verkoopPage.subtitle")}
             </EditableText>
-          </p>
+          </div>
           <div className="pointer-events-none mt-8 flex w-fit flex-wrap items-center gap-3">
             <EditableHeroCta
               page={CMS_PAGE}
@@ -120,16 +120,16 @@ export default function VerkoopPage() {
                   {t("verkoopPage.browseTitle")}
                 </EditableText>
               </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-navy-600">
+              <div className="mt-3 max-w-md text-sm leading-relaxed text-navy-600">
                 <EditableText blockKey="verkoop.browse.desc" page={CMS_PAGE} section="browse" type="paragraph">
                   {t("verkoopPage.browseDesc")}
                 </EditableText>
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-navy-600">
+              </div>
+              <div className="mt-3 text-sm leading-relaxed text-navy-600">
                 <EditableText blockKey="verkoop.browse.body" page={CMS_PAGE} section="browse" type="paragraph">
                   {t("verkoopPage.highlightDesc")}
                 </EditableText>
-              </p>
+              </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <EditableHeroCta
                   page={CMS_PAGE}
@@ -153,7 +153,7 @@ export default function VerkoopPage() {
               blockKey="verkoop.browse.image"
               page={CMS_PAGE}
               fallbackSrc="/img/krek/jachtmakelaar.webp"
-              alt="Jachtmakelaar Krekelberg"
+              alt={t("mediaAlt.broker")}
               className="relative min-h-[260px] lg:min-h-0"
             />
           </div>
@@ -170,7 +170,7 @@ export default function VerkoopPage() {
                   blockKey="verkoop.sell.image"
                   page={CMS_PAGE}
                   fallbackSrc="/img/krek/jachthaven.webp"
-                  alt="Uw boot verkopen"
+                  alt={t("mediaAlt.sellBoat")}
                   className="h-full w-full"
                 />
               </div>
@@ -186,11 +186,11 @@ export default function VerkoopPage() {
                     {t("verkoopPage.sellTitle")}
                   </EditableText>
                 </h2>
-                <p className="pointer-events-auto mt-3 max-w-md text-sm leading-relaxed text-sand-100/80">
+                <div className="pointer-events-auto mt-3 max-w-md text-sm leading-relaxed text-sand-100/80">
                   <EditableText blockKey="verkoop.sell.desc" page={CMS_PAGE} section="sell" type="paragraph">
                     {t("verkoopPage.sellDesc")}
                   </EditableText>
-                </p>
+                </div>
                 <div className="pointer-events-none mt-6 flex w-fit flex-wrap gap-3">
                   <EditableHeroCta
                     page={CMS_PAGE}

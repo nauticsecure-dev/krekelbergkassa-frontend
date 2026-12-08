@@ -195,15 +195,15 @@ for (const event of ['focus', 'company-contact-changed']) {
   });
 }
 
-test('API failure uses the corrected fallback email for values and destinations', async ({ page }) => {
+test('API failure leaves contact destinations unavailable until verified settings return', async ({ page }) => {
   await fixture(page, false);
   await page.route('**/content/contact', route => route.fulfill({ status: 503, json: { message: 'Unavailable' } }));
   for (const path of ['/nl/contact', '/de/faq']) {
     const response = page.waitForResponse(res => res.url().endsWith('/content/contact'));
     await page.goto(path);
     await response;
-    await expect(page.locator('footer a[href="mailto:roermond@schepenkring.nl"]')).toHaveText('roermond@schepenkring.nl');
-    await expect(page.locator('main [data-contact-value=email]').first()).toHaveText('roermond@schepenkring.nl');
+    await expect(page.locator('footer a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.locator('main [data-contact-value=email]').first()).toHaveText('');
     await expect(page.locator('a[href="mailto:marketing@answer24.nl"]')).toHaveCount(0);
   }
 });

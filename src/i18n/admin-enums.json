@@ -515,5 +515,12 @@
     "emailReceipt": "adminNew.kassa.pos.emailReceipt",
     "emailQueued": "adminNew.kassa.pos.emailQueued",
     "receiptPending": "adminNew.kassa.pos.receiptPending"
+  },
+  "quotationStatuses": {
+    "draft": "quotation.status.draft",
+    "sent": "quotation.status.sent",
+    "accepted": "quotation.status.accepted",
+    "rejected": "quotation.status.rejected",
+    "converted": "quotation.status.converted"
   }
 }

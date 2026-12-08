@@ -142,5 +142,15 @@ artifacts/admin-audit/snapshot/
 .next-cms-media*/
 
 /.next-cms-text-live/
+/.next-inline-cms-live/
+/.next-inline-cms-build/
+/.npm-cache/
+/artifacts/inline-cms-20261203/*.webm
 # Browser executables must survive test-result directory cleanup.
 /.playwright-browsers/
+/.next-services-focused-20261206/
+/.next-services-focused-final-20261206/
+/artifacts/website-acceptance/browser/
+/artifacts/website-acceptance/tools/
+/artifacts/website-acceptance/npm-cache/
+/artifacts/website-acceptance/*/

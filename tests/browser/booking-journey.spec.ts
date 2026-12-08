@@ -282,6 +282,7 @@ test('T25 local customer journey joins booking photos login appointment boats re
       return route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360" fill="#17334d"/></svg>' });
     }
     if (path.endsWith('/portal/boats')) return route.fulfill({ json: [boat()] });
+    if (path.endsWith('/journey-boat/documents')) return route.fulfill({ json: { documents: [] } });
     if (path.endsWith('/portal/timeline')) return route.fulfill({ json: { items: [{ id: 'journey-event', type: 'appointment_requested',
       title: 'Journey booking received', boat: { id: 'journey-boat', name: 'Journey Aquila' },
       related_type: 'appointment', related_id: 'appointment-fixture', created_at: new Date().toISOString() }], pagination: {} } });
@@ -294,13 +295,15 @@ test('T25 local customer journey joins booking photos login appointment boats re
   await page.locator('form button[type=submit]').click();
   await sent;
   // The mailbox action is simulated; backend tests verify the real email URL and token contract.
-  await page.goto('/nl/portal/verify?token=journey-link&returnTo=' + encodeURIComponent(destination));
+  await page.goto('/nl/portal/verify?token=journey-link&returnTo=' + encodeURIComponent(destination), { waitUntil: 'commit' });
+  await expect(page).toHaveURL(new URL(destination, origin).href);
   await expect(page.getByRole('dialog')).toContainText('Journey appointment');
   await page.goto('/nl/dashboard/boten');
   await expect(page.getByRole('img', { name: 'Journey Aquila' })).toHaveJSProperty('naturalWidth', 640);
   expect(imageReads.some(path => path.endsWith('/booking-photo'))).toBe(true);
   await page.getByRole('button', { name: /Journey Aquila/ }).click();
-  await page.locator('input[type=file]').setInputFiles({ name: 'replacement.png', mimeType: 'image/png',
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('dialog').getByLabel(nl.login.boatPhoto, { exact: true }).setInputFiles({ name: 'replacement.png', mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64') });
   await expect.poll(() => imageReads.some(path => path.endsWith('/replacement-photo'))).toBe(true);
   await page.goto('/nl/feed');
@@ -388,7 +391,9 @@ test('failed availability is visible and correlated before a customer can submit
   const fixture = await bookingFixture(page, 201, { slotsFail: true });
   await page.getByPlaceholder('890', { exact: true }).fill('890');
   await page.locator('button.aspect-square:enabled').first().click();
-  await expect(page.getByRole('alert').filter({ hasText: 'Availability fixture unavailable' })).toBeVisible();
+  const availabilityError = page.getByRole('alert').filter({ hasText: nl.crane.slotsLoadFailed });
+  await expect(availabilityError).toBeVisible();
+  await expect(availabilityError).not.toContainText('Availability fixture unavailable');
   await expect.poll(() => fixture.events.some((event) => event.event === 'api_failed' && event.http_status === 503)).toBe(true);
   const failed = fixture.events.find((event) => event.event === 'api_failed' && event.http_status === 503)!;
   expect(fixture.events).toContainEqual(expect.objectContaining({ event: 'frontend_error_shown', request_id: failed.request_id }));

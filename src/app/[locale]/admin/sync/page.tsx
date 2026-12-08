@@ -24,6 +24,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { useSyncStatus } from '@/lib/hooks/useSyncStatus';
+import { useAuth } from '@/lib/auth-context';
 import {
   clearOfflineChanges,
   listOfflineChanges,
@@ -40,6 +41,7 @@ import { AdminConfirmModal } from '@/components/admin/AdminConfirmModal';
 
 export default function SyncStatusPage() {
   const { t, locale } = useIntl();
+  const { user } = useAuth();
   const { push } = useToast();
   const status = useSyncStatus();
   const refreshStatus = status.refresh;
@@ -58,16 +60,17 @@ export default function SyncStatusPage() {
       listOfflineChanges().catch(() => []),
       syncService.devices().catch(() => []),
     ]);
-    setItems(queued);
+    setItems(queued.filter(item => !item.ownerId || item.ownerId === user?.id));
     setSyncDevices(devices as Array<{ device_id?: string; device_name?: string; last_sync_at?: string }>);
     await refreshStatus();
-  }, [refreshStatus]);
+  }, [refreshStatus, user?.id]);
 
   React.useEffect(() => {
     void load();
   }, [load]);
 
   const retryItem = async (item: PendingChange) => {
+    if (item.ownerId && item.ownerId !== user?.id) return;
     try {
       await api(item.endpoint, { method: item.method, body: item.payload });
       await removeOfflineChange(item.id);

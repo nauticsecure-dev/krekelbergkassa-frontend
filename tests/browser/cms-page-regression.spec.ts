@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '../helpers/browser-test';
+import type { Page } from '@playwright/test';
 import fs from 'node:fs';
 
 const routes = ['', '/diensten', '/diensten/winterstalling', '/diensten/afspuiten', '/diensten/weekje-op-wal', '/diensten/zelf-werken', '/over-ons', '/contact', '/verkoop', '/faq', '/kraanafspraak', '/privacy', '/voorwaarden', '/cookies'];
@@ -27,19 +28,43 @@ async function fixture(page: Page) {
         media_blocks: Object.values(media).filter(b => b.page === slug).map(b => ({ ...b, alt: b.alt_by_locale?.[tag] ?? '', seo_title: b.seo_title_by_locale?.[tag] ?? '' })),
       } });
     }
-    const match = url.pathname.match(/\/admin\/cms\/(content-blocks|media-blocks)\/([^/]+)(\/upload)?$/);
+    if (url.pathname.endsWith('/admin/cms/content-blocks') && request.method() === 'PATCH') {
+      const { blocks } = request.postDataJSON();
+      for (const block of blocks) {
+        const previous = content[block.key];
+        expect(block.expected_revision).toBe(previous?.cms_revision ?? null);
+        content[block.key] = { ...previous, ...block, type: block.type ?? 'short_text',
+          cms_revision: `revision-${(previous?.version ?? 0) + 1}`, version: (previous?.version ?? 0) + 1,
+          value_by_locale: { ...previous?.value_by_locale, ...block.value_by_locale } };
+      }
+      return route.fulfill({ json: { data: blocks.map((block: { key: string }) => content[block.key]) } });
+    }
+    const match = url.pathname.match(/\/admin\/cms\/(content-blocks|media-blocks)\/([^/]+)(\/process)?$/);
+    if (match && request.method() === 'GET' && match[1] === 'media-blocks') {
+      const key = decodeURIComponent(match[2]);
+      return route.fulfill({ status: media[key] ? 200 : 404, json: media[key] ?? { message: 'Not found' } });
+    }
     if (match && request.method() === 'GET' && match[1] === 'content-blocks') {
       const key = decodeURIComponent(match[2]);
-      return route.fulfill({ json: { key, cms_revision: null, value_by_locale: content[key]?.value_by_locale ?? {} } });
+      return route.fulfill({ json: { key, cms_revision: content[key]?.cms_revision ?? null, value_by_locale: content[key]?.value_by_locale ?? {} } });
     }
     if (match && request.method() !== 'GET') {
       const key = decodeURIComponent(match[2]);
       if (match[3]) {
         const body = request.postDataBuffer()!.toString();
+        const metadata = body.match(/name="metadata"\r\n\r\n([\s\S]*?)\r\n--/);
+        expect(metadata).not.toBeNull();
+        const data = JSON.parse(metadata![1]);
         const slug = key.startsWith('over-ons.') ? 'over-ons' : 'verkoop';
-        expect(body).toContain(`name="page"\r\n\r\n${slug}\r\n`);
+        expect(data.page).toBe(slug);
+        expect(data.expected_revision).toBe(media[key]?.revision ?? 0);
+        expect(body).toContain('name="image"');
         uploads.push(key);
-        media[key] = { ...media[key], key, page: slug, image_url: '/img/krek/jachtmakelaar.webp', focal_point: { x: 50, y: 50 }, overlay: 0 };
+        const previous = media[key];
+        media[key] = { ...previous, ...data, key, page: slug, image_url: '/img/krek/jachtmakelaar.webp', revision: (previous?.revision ?? 0) + 1, adjustments_baked: true };
+        for (const field of ['alt_by_locale', 'seo_title_by_locale']) {
+          media[key][field] = { ...previous?.[field], ...data[field] };
+        }
         return route.fulfill({ status: 201, json: media[key] });
       }
       const body = request.postDataJSON();
@@ -172,6 +197,8 @@ for (const [locale, tag] of Object.entries(tags)) {
     await dialog.getByRole('button', { name: messages.publish, exact: true }).click();
     await expect(dialog).toHaveCount(0);
     // Remove all optimistic browser state before reloading.
+    expect(state.content['verkoop.sell.cta_primary'].value_by_locale[tag]).toBe(`Contact ${locale}`);
+    expect(JSON.parse(state.content['verkoop.sell.cta_primary.link'].value_by_locale[tag]).route).toBe('over-ons');
     await page.evaluate(() => sessionStorage.clear());
     await page.reload();
     await expect(page.locator('[data-cms-block="verkoop.sell.image"] img')).toHaveAttribute('src', '/img/krek/jachtmakelaar.webp');

@@ -2,6 +2,7 @@
 
 
 import { TranslatedText } from '@/components/cms/TranslatedText';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useIntl } from '@/i18n/IntlProvider';
 import { AlertTriangle, Inbox } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
@@ -130,11 +131,11 @@ export function ErrorState({
 }) {
   const { t } = useIntl();
   return (
-    <div className="flex min-h-[220px] items-center justify-center px-4 text-center">
+      <div role="alert" className="flex min-h-[220px] items-center justify-center px-4 text-center">
       <div>
         <AlertTriangle className="mx-auto h-8 w-8 text-rose-500" />
         <div className="mt-2 text-base font-semibold text-navy-900">{title ?? t('adminNew.states.errorTitle')}</div>
-        {message ? <div className="mt-1 text-sm text-navy-500">{message}</div> : null}
+          {message ? <div className="mt-1 text-sm text-navy-500">{getApiErrorMessage(new Error(message), t('adminNew.states.errorTitle'))}</div> : null}
         {onRetry ? (
           <Button onClick={onRetry} variant="outline" size="sm" className="mt-4">
             {<TranslatedText textKey={'adminNew.states.retry'} />}

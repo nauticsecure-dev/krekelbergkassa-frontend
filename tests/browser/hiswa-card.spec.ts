@@ -70,13 +70,13 @@ for (const [locale, tag] of Object.entries(tags)) {
     const title = dialog.getByLabel(messages.hiswaTitle, { exact: true });
     const description = dialog.getByLabel(messages.hiswaDescription, { exact: true });
     await expect(title).toHaveValue(`Title ${tag}`);
-    await expect(description).toHaveValue(`Description ${tag}`);
+    await expect(description).toHaveText(`Description ${tag}`);
     await expect(title).toBeFocused();
     // Each tab must load its own content, without leaking drafts into other locales.
     for (const [otherLocale, otherTag] of Object.entries(tags)) {
       await dialog.getByRole('button', { name: otherLocale.toUpperCase(), exact: true }).click();
       await expect(title).toHaveValue(`Title ${otherTag}`);
-      await expect(description).toHaveValue(`Description ${otherTag}`);
+      await expect(description).toHaveText(`Description ${otherTag}`);
     }
     await dialog.getByRole('button', { name: locale.toUpperCase(), exact: true }).click();
     await title.fill(`Updated title ${tag}`);
@@ -87,8 +87,8 @@ for (const [locale, tag] of Object.entries(tags)) {
     await expect(card).toContainText(`Updated title ${tag}`);
     await expect(card).toContainText(`Updated description ${tag}`);
     expect(state.writes).toEqual([
-      { key: titleKey, body: { page: 'over-ons', section: 'story', type: 'short_text', expected_revision: 'revision-1', value_by_locale: { [tag]: `Updated title ${tag}` } } },
-      { key: descKey, body: { page: 'over-ons', section: 'story', type: 'paragraph', expected_revision: 'revision-1', value_by_locale: { [tag]: `Updated description ${tag}` } } },
+      { key: titleKey, body: { page: 'over-ons', section: 'story', type: 'short_text', expected_revision: 'revision-1', publication: 'publish', publish_locales: [tag], value_by_locale: { [tag]: `Updated title ${tag}` } } },
+      { key: descKey, body: { page: 'over-ons', section: 'story', type: 'paragraph', expected_revision: 'revision-1', publication: 'publish', publish_locales: [tag], value_by_locale: { [tag]: `<p>Updated description ${tag}</p>` } } },
     ]);
     await page.reload();
     await expect(card).toContainText(`Updated title ${tag}`);
@@ -111,7 +111,7 @@ test('HISWA editor retains both drafts after a failed atomic save', async ({ pag
   state.failDescription();
   await dialog.getByRole('button', { name: messages.publish, exact: true }).click();
   await expect(dialog.getByRole('button', { name: messages.publish, exact: true })).toBeEnabled();
-  await expect(description).toHaveValue('Changed description');
+  await expect(description).toHaveText('Changed description');
   expect(state.store['en-GB'][titleKey]).toBe('Title en-GB');
   expect(state.store['en-GB'][descKey]).toBe('Description en-GB');
   state.recover();

@@ -22,6 +22,7 @@ import { createYardCamera, yardImageGeometry, yardProjection, yardViewportPoint,
 import { YardViewport, YardZoomButton, YardZoomLevel } from './YardViewportCamera';
 import { YardMapPhoto } from './YardMapPhoto';
 import { YardSceneRaster } from './YardSceneRaster';
+import { YardBoatLabels } from './YardBoatLabels';
 
 type Point = { x: number; y: number };
 type Position = Point & { rotation: number; scale: number; location_code?: string | null };
@@ -1201,21 +1202,15 @@ export default function YardCanvas({ locale }: { locale: string }) {
             </g>
           </svg>
           {projection.ready && <YardSceneRaster scene={svg} camera={cameraState} projection={projection} />}
-          {labels && <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            {visible.map(boat => {
+          </YardViewport>
+          {labels && <YardBoatLabels scene={svg} camera={cameraState} projection={projection} candidates={visible.flatMap(boat => {
               const draftPosition = draft?.id === boat.id ? draft.position : groupDestinations.find(member => member.id === boat.id)?.position;
               const position = boat.placement.actual ?? draftPosition;
-              if (!position || (positionMode === 'planned' && !draftPosition)) return null;
+              if (!position || (positionMode === 'planned' && !draftPosition)) return [];
               const width = (boat.width_cm || 250) / 100 * position.scale;
-              const halo = projection.pixelsPerMeter * .25;
-              return <span key={boat.id} data-yard-boat-label className="absolute whitespace-nowrap leading-none text-white"
-                style={{ left: position.x * projection.pixelsPerMeter + projection.x,
-                  top: (position.y + width / 2 + 3) * projection.pixelsPerMeter + projection.y,
-                  fontSize: 1.65 * projection.pixelsPerMeter, transform: 'translate(-50%, -80%)',
-                  WebkitTextStroke: `${halo * 2}px #0f172a`, paintOrder: 'stroke fill' }}>{boat.name}</span>;
-            })}
-          </div>}
-          </YardViewport>
+              return [{ id: boat.id, name: boat.name, x: position.x, y: position.y + width / 2 + 3,
+                priority: selectedIds.includes(boat.id) || hover?.id === boat.id }];
+            })} />}
           <p className="pointer-events-none absolute bottom-2 right-2 rounded bg-slate-950/90 px-2 py-1 text-xs">
             {mapCount}{' '}<TranslatedText textKey="siteCopy.41ef988ab60b6d4b" fallbackText={"op kaart · Weergave opgehaald"} />{' '}{loadedAt?.toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' }) ?? '—'}
           </p>

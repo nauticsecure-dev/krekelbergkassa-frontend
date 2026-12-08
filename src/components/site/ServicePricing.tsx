@@ -79,7 +79,9 @@ export function ServicePricing({
   const datedCatalog = useQuery([pricingDate, locale], async () => ({
     date: pricingDate, services: (await serviceCatalogService.services(undefined, locale, { date: pricingDate })).services,
   }), { immediate: !!pricingDate });
-  const currentServices = pricingDate ? datedCatalog.data?.date === pricingDate ? datedCatalog.data.services : [] : services;
+  const currentServices = React.useMemo(() =>
+    pricingDate ? datedCatalog.data?.date === pricingDate ? datedCatalog.data.services : [] : services,
+  [pricingDate, datedCatalog.data, services]);
   const [periodFrom, setPeriodFrom] = React.useState('');
   const [periodTo, setPeriodTo] = React.useState('');
   const [width, setWidth] = React.useState('');
@@ -94,9 +96,9 @@ export function ServicePricing({
   const inputId = React.useId();
   const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const currency = (cents: number) => formatCurrency(cents / 100, intlLocale(locale));
-  const catalog = (code: YardService) => currentServices.find((service) =>
+  const catalog = React.useCallback((code: YardService) => currentServices.find((service) =>
     service.code === YARD_SERVICES.find((item) => item.code === code)?.product,
-  );
+  ), [currentServices]);
   const label = (code: YardService) => single ? catalog(code)?.name ?? t('yardPricing.' + code) : t('yardPricing.' + code);
   const enabled = (code: YardService) => !!catalog(code);
   const companion = (catalog(active)?.options?.optional_extras ?? catalog(active)?.options?.compatible_with ?? [])
@@ -148,7 +150,7 @@ export function ServicePricing({
     } else if (extra && catalog(active) && !catalog(active)?.options?.compatible_with?.includes(extra)) {
       setExtra(null);
     }
-  }, [active, extra, currentServices]); // Catalog changes can also remove compatibility.
+  }, [active, extra, catalog]); // Catalog changes can also remove compatibility.
 
   React.useEffect(() => {
     const refresh = () => setCatalogTick((tick) => tick + 1);
@@ -221,14 +223,19 @@ export function ServicePricing({
 
   const params = new URLSearchParams({ services: codes.join(',') });
   if (cm) params.set('length_cm', String(cm));
+  if (pricingDate) params.set('date', pricingDate);
+  for (const field of ['width_cm', 'weight_kg', 'direction', 'period_from', 'period_to'] as const) {
+    if (options[field] != null && options[field] !== '') params.set(field, String(options[field]));
+  }
+  for (const [code, quantity] of Object.entries(options.quantities ?? {})) params.set('quantity_' + code, String(quantity));
   const cta = '/' + locale + '/contact?' + params;
   const openBooking = async () => {
-    if (!quote || !bookable || openingBooking) return;
+    if (!quote || (!bookable && !quote.requires_on_request && !quote.requires_manual_price) || openingBooking) return;
     setOpeningBooking(true);
     setBookingErrorKey('');
     try {
       const { token, journey } = await serviceCatalogService.createBookingSelection(cm, codes, options, pricingDate || undefined, selectedBoat?.id, quote);
-      router.push('/' + locale + (journey === 'storage-request' ? '/diensten/aanvraag' : '/kraanafspraak') + '?selection=' + encodeURIComponent(token));
+      router.push('/' + locale + (journey === 'appointment' ? '/kraanafspraak' : '/diensten/aanvraag') + '?selection=' + encodeURIComponent(token));
     } catch (error) {
       if (getApiErrorStatus(error) === 409) {
         setBookingErrorKey('');
@@ -240,7 +247,7 @@ export function ServicePricing({
       setOpeningBooking(false);
     }
   };
-  const ctaClass = 'flex w-full items-center justify-center gap-2 rounded-lg bg-[#ad7320] px-3 py-3 text-center text-sm font-bold text-white hover:bg-gold-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60';
+  const ctaClass = 'flex w-full items-center justify-center gap-2 rounded-lg bg-gold-500 px-3 py-3 text-center text-sm font-bold text-navy-950 hover:bg-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60';
   const pickedRule = quote?.services.find((line) => line.service_code === tab)?.rule_id;
   const quotedRule = catalog(active)?.tariffs?.find((rule) =>
     rule.id === quote?.services.find((line) => line.service_code === active)?.rule_id && cm >= rule.range_from_cm && cm <= rule.range_to_cm,
@@ -280,7 +287,7 @@ export function ServicePricing({
             {ownedBoats.length > 0 && (
               <label className="block text-sm font-semibold">
                 <TranslatedText textKey={'login.chooseBoat'} />
-                <select value={boatId} className="mt-1 block w-full rounded-lg border border-navy-200 bg-white p-2"
+                <select aria-label={t('login.chooseBoat')} value={boatId} className="mt-1 block w-full rounded-lg border border-navy-200 bg-white p-2"
                   onChange={(event) => {
                     setBoatId(event.target.value);
                     setLengthUnit('cm');
@@ -411,6 +418,8 @@ export function ServicePricing({
               <button type="button" className={ctaClass} disabled={openingBooking || catalogLoading} onClick={openBooking}>
                 <TranslatedText textKey={openingBooking ? 'adminNew.common.loading' : (codes.every((c) => catalog(c)?.visibility?.booking) ? 'nav.bookCrane' : 'yardPricing.requestStorage')} /> <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
               </button>
+            ) : quote && cm > 0 && (quote.requires_on_request || quote.requires_manual_price) ? (
+              <button type="button" className={ctaClass} disabled={openingBooking || catalogLoading} onClick={openBooking}><TranslatedText textKey="yardPricing.requestQuote" /> <ArrowRight aria-hidden="true" className="h-4 w-4" /></button>
             ) : (
               <Link href={cta} className={ctaClass}>
                 <TranslatedText textKey={active === 'winterstalling' ? 'yardPricing.requestStorage' : 'yardPricing.requestQuote'} /> <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />

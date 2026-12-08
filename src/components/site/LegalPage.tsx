@@ -5,6 +5,9 @@ import { Card } from '@/components/ui/Card';
 import { EditableText } from '@/components/cms/EditableText';
 import { EditSafeLink } from '@/components/cms/EditSafeLink';
 import { useRegisterCmsPage } from '@/components/cms/CmsProvider';
+import { useIntl } from '@/i18n/IntlProvider';
+import { legalFallback } from '@/i18n/legal-copy';
+import { useCompanyInfo } from '@/components/cms/CompanyText';
 
 export interface LegalSection {
   heading: string;
@@ -27,8 +30,10 @@ export function LegalPage({
   sections: LegalSection[];
 }) {
   useRegisterCmsPage(page);
+  const { locale } = useIntl();
+  const company = useCompanyInfo();
   const text = (key: string, fallback: string, type = 'short_text') => (
-    <EditableText blockKey={`${page}.${key}`} page={page} section="legal" type={type}>{fallback}</EditableText>
+    <EditableText blockKey={`${page}.${key}`} page={page} section="legal" type={type}>{legalFallback(locale, page, key, fallback, company)}</EditableText>
   );
   return (
     <>

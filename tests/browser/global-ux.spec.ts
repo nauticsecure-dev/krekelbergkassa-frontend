@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import en from '../../src/i18n/messages/en.json';
 
 async function session(page: Page, shortcuts: 'empty' | 'failure' = 'empty') {
   const origin = test.info().project.use.baseURL!;
@@ -60,19 +61,20 @@ test('pricing searches the server and saves the selected product on mobile', asy
   await expect(page.getByRole('option', { name: 'Rare Search Product (NEEDLE-204)', exact: true })).toBeVisible();
   await page.getByRole('option', { name: 'Rare Search Product (NEEDLE-204)', exact: true }).click();
   await dialog.getByRole('spinbutton', { name: 'Price incl. VAT (€)', exact: true }).fill('121');
+  await dialog.getByRole('textbox', { name: en.smartServices.reason, exact: true }).fill('Verify selected product pricing');
   await expect.poll(() => state.searches.includes('NEEDLE')).toBe(true);
   await page.screenshot({ path: '../_audit/global-ux/pricing-mobile.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await dialog.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   expect(state.saves).toHaveLength(1);
-  expect(state.saves[0]).toMatchObject({ product_id: 'rare-product', price_incl_vat: 12100 });
+  expect(state.saves[0]).toMatchObject({ product_id: 'rare-product', price_incl_vat: 12100, change_reason: 'Verify selected product pricing' });
 });
 
 test('services discover a new catalog slug and preserve locale through navigation', async ({ page }) => {
   await session(page);
   await page.goto('/fr/diensten');
-  await expect(page.locator('a[href="#service-NEW-GROUP"]')).toHaveText('Nouveau groupe');
+  await expect(page.locator('article#service-NEW-GROUP').getByRole('heading', { name: 'Nouveau groupe', exact: true })).toBeVisible();
   const link = page.getByRole('link', { name: 'Service du catalogue', exact: true });
   await expect(link).toHaveAttribute('href', '/fr/diensten/fresh-service');
   await link.click();

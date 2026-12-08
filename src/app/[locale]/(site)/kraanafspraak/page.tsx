@@ -291,6 +291,23 @@ export default function KraanAfspraakPage() {
       direction: selectedServices.includes('kranen') ? prefill.options.direction : undefined,
       width_cm: form.width ? Number(form.width) : undefined, weight_kg: form.weight ? Number(form.weight) : undefined };
   }, [prefill, selectedServices, form.width, form.weight]);
+  React.useEffect(() => {
+    if (!isPortalSession || isDemo || !user) return;
+    let active = true;
+    void portalService.me().then(({ customer }) => {
+      if (!active) return;
+      const [firstName, ...surname] = customer.name.trim().split(/\s+/);
+      const address = customer.billing_address;
+      // Never overwrite customer edits when the profile request finishes later.
+      setForm(previous => ({ ...previous,
+        voornaam: previous.voornaam || firstName || '', achternaam: previous.achternaam || surname.join(' '),
+        email: previous.email || customer.email || '', phone: previous.phone || customer.phone || '',
+        straat: previous.straat || address?.street || '', huisnummer: previous.huisnummer || address?.house_number || '',
+        postcode: previous.postcode || address?.postal_code || '', stad: previous.stad || address?.city || '',
+      }));
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [isPortalSession, isDemo, user]);
   const [prefillError, setPrefillError] = React.useState(false);
   const [prefillBoatId, setPrefillBoatId] = React.useState<string | null>(null);
   React.useEffect(() => {
@@ -333,8 +350,12 @@ export default function KraanAfspraakPage() {
       ...previous,
       email: user?.email ?? previous.email,
       boatName: boat.name,
+      boatBrand: boat.brand ?? '',
+      boatModel: boat.model ?? '',
+      boatYear: boat.build_year ? String(boat.build_year) : '',
       length: boat.length_cm ? String(boat.length_cm) : '',
       width: boat.width_cm ? String(boat.width_cm) : '',
+      draft: boat.draft_cm ? String(boat.draft_cm) : '',
       weight: boat.weight_kg ? String(boat.weight_kg) : '',
     }));
   }, [ownedBoats, user?.email]);
@@ -492,7 +513,6 @@ export default function KraanAfspraakPage() {
     setLoadingSlots(true);
     setSlotsError(null);
     setSlotsErrorMessage(null);
-    setTime(null);
     const dateKey = toLocalDateKey(picked);
     const requestId = generateRequestId();
     const props = { request_id: requestId, intent: 'crane_booking', api_method: 'GET', api_endpoint: '/v1/booking/slots' };
@@ -505,10 +525,12 @@ export default function KraanAfspraakPage() {
         if (!current) return;
         if (res.is_open) {
           setTimeSlots(res.slots);
+          setTime(previous => previous && res.slots.includes(previous) ? previous : null);
           setSlotsError(null);
           setSlotsErrorMessage(null);
         } else {
           setTimeSlots([]);
+          setTime(null);
           setSlotsError('closed');
           setSlotsErrorMessage(null);
         }
@@ -517,6 +539,7 @@ export default function KraanAfspraakPage() {
         trackEvent('api_failed', { ...props, http_status: getApiErrorStatus(err) });
         if (!current) return;
         setTimeSlots([]);
+        setTime(null);
         setSlotsError('error');
         setSlotsErrorMessage(getApiErrorMessage(err, t('crane.slotsLoadFailed')));
         trackEvent('frontend_error_shown', { ...props, metadata: { reason: 'slots_unavailable' } });
@@ -685,6 +708,7 @@ export default function KraanAfspraakPage() {
 
   const canSubmit =
     !submitting && !submitted && !!picked && !!time &&
+    !loadingSlots && !quote.loading && !quote.error && !!quote.data &&
     !!selectedBookableServices.length && !!lengthCm &&
     !!form.voornaam.trim() && !!form.email.trim() &&
     addressComplete;
@@ -881,10 +905,10 @@ export default function KraanAfspraakPage() {
               </p>
             )}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <Link href={`/${locale}/dashboard/afspraken?appointment=${encodeURIComponent(receipt.appointmentId)}`}>
+              <a href={`/${locale}/dashboard/afspraken?appointment=${encodeURIComponent(receipt.appointmentId)}`}>
                 <Button variant="gold" rightIcon={<ArrowRight className="h-4 w-4" />}>
                   <TranslatedText textKey="siteCopy.cd43e8905a540bb0" fallbackText={"Bekijk uw afspraken"} /></Button>
-              </Link>
+              </a>
               <Button variant="outline" disabled={!!photoRetry} onClick={() => {
                 journeyStarted.current = false;
                 journeyCompleted.current = false;
@@ -934,11 +958,11 @@ export default function KraanAfspraakPage() {
                   {t('crane.title')}
                 </EditableText>
               </h1>
-              <p className="mt-2 max-w-2xl text-navy-500">
+              <div className="mt-2 max-w-2xl text-navy-500">
                 <EditableText blockKey="kraanafspraak.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
                   {t('crane.subtitle')}
                 </EditableText>
-              </p>
+              </div>
             </div>
 
             <Card className="p-6 sm:p-8">
@@ -985,6 +1009,9 @@ export default function KraanAfspraakPage() {
               <SectionTitle icon={<MapPin className="h-4 w-4" />} className="mt-8">
                 <TranslatedText textKey={'crane.address.title'} />
               </SectionTitle>
+              <p className="mt-2 text-sm text-navy-600">
+                <TranslatedText textKey={'crane.address.bookingOnly'} />
+              </p>
               {googleError ? (
                 <p id="address-manual-hint" role="status" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
                   <TranslatedText textKey={'crane.address.manualFallback'} />
@@ -1061,7 +1088,7 @@ export default function KraanAfspraakPage() {
               <SectionTitle icon={<Ship className="h-4 w-4" />} className="mt-8"><TranslatedText textKey="siteCopy.a2a65e407664c210" fallbackText={"Uw boot"} /></SectionTitle>
               {ownedBoats.length > 0 && <label className="mt-4 block text-sm font-medium">
                 <TranslatedText textKey="login.chooseBoat" />
-                <select className="auth-input mt-2 w-full" value={boatId} onChange={(event) => selectOwnedBoat(event.target.value)}>
+                <select aria-label={t('login.chooseBoat')} className="auth-input mt-2 w-full" value={boatId} onChange={(event) => selectOwnedBoat(event.target.value)}>
                   <option value=""><TranslatedText textKey="login.newBoat" /></option>
                   {ownedBoats.map((boat) => <option key={boat.id} value={boat.id}>{boat.name}</option>)}
                 </select>
@@ -1510,7 +1537,7 @@ export default function KraanAfspraakPage() {
                     variant="gold"
                     size="lg"
                     fullWidth
-                    disabled={submitting || submitted}
+                    disabled={submitting || submitted || loadingSlots || quote.loading}
                     rightIcon={<ArrowRight className="h-4 w-4" />}
                     title={
                       !canSubmit && !submitting && !submitted

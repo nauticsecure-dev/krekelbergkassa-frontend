@@ -137,11 +137,11 @@ export default function DienstenPage() {
               {t('werf.heroTitle')}
             </EditableText>
           </h1>
-          <p className="pointer-events-auto mt-3 max-w-[30rem] text-white">
+          <div className="pointer-events-auto mt-3 max-w-[30rem] text-white">
             <EditableText blockKey="diensten.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
               {t('werf.heroSubtitle')}
             </EditableText>
-          </p>
+          </div>
 
           <div className="pointer-events-auto mt-6 grid max-w-[42rem] grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
             {YARD_SERVICES.map(({ code, icon: Icon }) => (
@@ -162,11 +162,11 @@ export default function DienstenPage() {
 
       {/* ───────── Intro paragraph ───────── */}
       <section className="container-wide py-12">
-        <p className="mx-auto max-w-3xl text-center text-base leading-relaxed text-navy-700">
+        <div className="mx-auto max-w-3xl text-center text-base leading-relaxed text-navy-700">
           <EditableText blockKey="diensten.intro" page={CMS_PAGE} section="intro" type="long_text">
             {t('werf.intro')}
           </EditableText>
-        </p>
+        </div>
       </section>
 
       {/* ───────── Sections (alternating photo/text) ───────── */}
@@ -216,11 +216,11 @@ export default function DienstenPage() {
               {t('werf.faqTitle')}
             </EditableText>
           </h2>
-          <p className="mt-2 text-sm text-navy-500">
+          <div className="mt-2 text-sm text-navy-500">
             <EditableText blockKey="diensten.faq.subtitle" page={CMS_PAGE} section="faq" type="paragraph">
               {t('werf.faqSubtitle')}
             </EditableText>
-          </p>
+          </div>
           <Link
             href={`/${locale}/faq`}
             className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy-900 hover:text-marine-700"
@@ -256,11 +256,11 @@ export default function DienstenPage() {
                   </span>
                 </button>
                 {open ? (
-                  <p className="border-t border-navy-100 px-5 py-4 text-sm leading-relaxed text-navy-600">
+                  <div className="border-t border-navy-100 px-5 py-4 text-sm leading-relaxed text-navy-600">
                     <EditableText blockKey={`diensten.faq.${id}.a`} page={CMS_PAGE} section="faq" type="long_text">
                       {t(`werf.faq.${id}.a`)}
                     </EditableText>
-                  </p>
+                  </div>
                 ) : null}
               </div>
             );
@@ -277,7 +277,7 @@ export default function DienstenPage() {
                 blockKey="diensten.cta.image"
                 page={CMS_PAGE}
                 fallbackSrc="/img/krek/jachthaven.webp"
-                alt="Jachthaven Krekelberg Nautic"
+                alt={t("mediaAlt.marina")}
                 className="h-full w-full"
               />
             </div>
@@ -292,11 +292,11 @@ export default function DienstenPage() {
                   {t('werf.ctaTitle')}
                 </EditableText>
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-navy-600">
+              <div className="mt-2 text-sm leading-relaxed text-navy-600">
                 <EditableText blockKey="diensten.cta.body" page={CMS_PAGE} section="cta" type="long_text">
                   {t('werf.ctaBody')}
                 </EditableText>
-              </p>
+              </div>
               <ul className="mt-5 space-y-2.5 text-sm text-navy-700">
                 <li className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-marine-700" />

@@ -1,4 +1,5 @@
 "use client";
+import { DeferredSection } from '@/components/site/DeferredSection';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { SearchSelect } from '@/components/ui/SearchSelect';
 
@@ -29,6 +30,7 @@ import { EditableText } from "@/components/cms/EditableText";
 import { EditableImage } from "@/components/cms/EditableImage";
 import { EditSafeLink } from "@/components/cms/EditSafeLink";
 import { OpeningHoursEditor } from "@/components/cms/OpeningHoursEditor";
+import { DeferredMap } from '@/components/site/DeferredMap';
 
 
 const CMS_PAGE = "contact";
@@ -44,18 +46,18 @@ export default function ContactPage() {
   const { phoneHref, emailHref, mapsUrl, mapsEmbed } = companyInfo;
 
   const hoursQuery = useQuery([localeTag], () =>
-    contentService.openingHours(localeTag).catch(() => null),
+    contentService.openingHours(localeTag).catch(() => null), {transition:true},
   );
   const liveStatus = hoursQuery.data?.status ?? null;
   const apiHours = hoursQuery.data?.hours ?? [];
 
   const subjectsQuery = useQuery(["contact-subjects", localeTag], () =>
-    contentService.contactSubjects(localeTag).catch(() => null),
+    contentService.contactSubjects(localeTag).catch(() => null), {transition:true},
   );
   const subjects = subjectsQuery.data?.subjects ?? [];
 
   return (
-    <>
+    <div className="public-contact">
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
           <EditableImage
@@ -63,7 +65,7 @@ export default function ContactPage() {
             blockKey="contact.hero.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/werf-hero.webp"
-            alt="Contact hero"
+            alt={t("mediaAlt.contact")}
             className="h-full w-full"
           />
         </div>
@@ -78,11 +80,11 @@ export default function ContactPage() {
               {t("contactPage.title")}
             </EditableText>
           </h1>
-          <p className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
+          <div className="pointer-events-auto mt-5 max-w-xl text-sand-100/85">
             <EditableText blockKey="contact.hero.subtitle" page={CMS_PAGE} section="hero" type="paragraph">
               {t("contactPage.subtitle")}
             </EditableText>
-          </p>
+          </div>
           <div className="pointer-events-none mt-8 flex w-fit flex-wrap gap-3">
             <EditSafeLink href={phoneHref} className={buttonClassName({ variant: 'gold', size: 'lg', className: 'pointer-events-auto' })}><Phone className="h-4 w-4" /><EditableText blockKey="contact.hero.cta_primary.label" page={CMS_PAGE}>{t('contactPage.ctaCall')}</EditableText></EditSafeLink>
             <EditSafeLink href={emailHref} className={buttonClassName({ variant: 'outline', size: 'lg', className: 'pointer-events-auto border-white/30 bg-white/5 text-white hover:bg-white/10' })}><Mail className="h-4 w-4" /><EditableText blockKey="contact.hero.cta_secondary.label" page={CMS_PAGE}>{t('contactPage.ctaMail')}</EditableText></EditSafeLink>
@@ -90,7 +92,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="container-wide mt-12 grid gap-4 sm:grid-cols-3">
+      <DeferredSection>{() => <section className="container-wide mt-12 grid gap-4 sm:grid-cols-3">
         <ContactCard
           icon={MapPin}
           label={<EditableText blockKey="contact.card.address.label" page={CMS_PAGE} section="cards">{t("contactPage.addressLabel")}</EditableText>}
@@ -113,9 +115,9 @@ export default function ContactPage() {
           actionLabel={<TranslatedText textKey="contactPage.ctaMail" />}
           actionHref={emailHref}
         />
-      </section>
+      </section>}</DeferredSection>
 
-      <section className="container-wide grid gap-6 py-14 lg:grid-cols-[1fr_1.4fr]">
+      <DeferredSection>{() => <section className="container-wide grid gap-6 py-14 lg:grid-cols-[1fr_1.4fr]">
         <Card className="p-6" data-cms-key="opening_hours.regular" data-cms-field-id="opening_hours.regular" data-cms-source="opening_hours"
           data-cms-opening-hours-ready={apiHours.length > 0}>
           <div className="mb-4 flex items-center gap-3">
@@ -136,7 +138,7 @@ export default function ContactPage() {
                   "ml-auto inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
                   liveStatus.is_open
                     ? "bg-emerald-50 text-emerald-700"
-                    : "bg-rose-50 text-rose-600",
+                    : "bg-rose-50 text-rose-700",
                 )}
                 title={liveStatus.detail ?? undefined}
               >
@@ -189,28 +191,22 @@ export default function ContactPage() {
         </Card>
 
         <Card className="overflow-hidden p-0">
-          {mapsEmbed ? <iframe
-            title="Google Maps · Krekelberg Nautic"
-            src={mapsEmbed}
-            className="h-full min-h-[420px] w-full"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          /> : <p role="status" className="p-6 text-sm text-navy-500"><TranslatedText textKey="contactPage.addressUnavailable" /></p>}
+          {mapsEmbed ? <DeferredMap src={mapsEmbed} /> : <p role="status" className="p-6 text-sm text-navy-500"><TranslatedText textKey="contactPage.addressUnavailable" /></p>}
         </Card>
-      </section>
+      </section>}</DeferredSection>
 
-      <section className="container-wide grid gap-6 pb-20 lg:grid-cols-[1fr_1.2fr]">
+      <DeferredSection>{() => <section className="container-wide grid gap-6 pb-20 lg:grid-cols-[1fr_1.2fr]">
         <Card className="p-6">
           <Badge tone="marine" className="mb-3">
             <EditableText blockKey="contact.directions.badge" page={CMS_PAGE} section="directions">
               {t("contactPage.directions")}
             </EditableText>
           </Badge>
-          <h3 className="heading-display text-2xl">
+          <h2 className="heading-display text-2xl">
             <EditableText blockKey="contact.directions.title" page={CMS_PAGE} section="directions" type="heading">
               {t("contactPage.badge")}
             </EditableText>
-          </h3>
+          </h2>
           <ul className="mt-5 space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg bg-sand-100 text-navy-700">
@@ -222,11 +218,11 @@ export default function ContactPage() {
                     {t("contactPage.directions")}
                   </EditableText>
                 </div>
-                <p className="mt-1 text-navy-500">
+                <div className="mt-1 text-navy-500">
                   <EditableText blockKey="contact.directions.road.desc" page={CMS_PAGE} section="directions" type="paragraph">
                     {t("contactPage.directionsRoad")}
                   </EditableText>
-                </p>
+                </div>
               </div>
             </li>
             <li className="flex items-start gap-3">
@@ -239,11 +235,11 @@ export default function ContactPage() {
                     {t("contactPage.directions")}
                   </EditableText>
                 </div>
-                <p className="mt-1 text-navy-500">
+                <div className="mt-1 text-navy-500">
                   <EditableText blockKey="contact.directions.water.desc" page={CMS_PAGE} section="directions" type="paragraph">
                     {t("contactPage.directionsWater")}
                   </EditableText>
-                </p>
+                </div>
               </div>
             </li>
           </ul>
@@ -270,8 +266,8 @@ export default function ContactPage() {
 
           <ContactForm subjects={subjects} language={language} localeTag={localeTag} t={t} />
         </Card>
-      </section>
-    </>
+      </section>}</DeferredSection>
+    </div>
   );
 }
 
@@ -304,7 +300,21 @@ function ContactForm({
     const lengthLine = /^[1-9]\d{0,3}$/.test(length)
       ? "\n" + t("servicePage.length") + " " + (Number(length) / 100).toLocaleString(localeTag) + " " + t("yardPricing.unit")
       : "";
-    setMessage((previous) => previous || serviceNames + lengthLine);
+    const details: string[] = [];
+    for (const [field, label, maximum] of [['width_cm', 'width', 9999], ['weight_kg', 'weight', 1000000]] as const) {
+      const value = params.get(field) ?? '';
+      if (/^[1-9]\d{0,6}$/.test(value) && Number(value) <= maximum) details.push(t('smartServices.' + label) + ': ' + Number(value).toLocaleString(localeTag));
+    }
+    const direction = params.get('direction');
+    if (codes.includes('kranen') && ['in', 'out', 'both'].includes(direction ?? '')) details.push(t('smartServices.direction') + ': ' + t('smartServices.' + direction));
+    for (const [field, label] of [['date', 'pricingDate'], ['period_from', 'periodFrom'], ['period_to', 'periodTo']] as const) {
+      const value = params.get(field) ?? '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value))) details.push(t('smartServices.' + label) + ': ' + value);
+    }
+    const quantities = codes.map(code => ({ code, value: params.get('quantity_' + code) ?? '' }))
+      .filter(({ value }) => /^(?:[1-9]|10)$/.test(value))
+      .map(({ code, value }) => t('yardPricing.' + code) + ' × ' + value);
+    setMessage((previous) => previous || [serviceNames + lengthLine, ...details, ...quantities].join('\n'));
   }, [localeTag, t]);
 
   const submission = React.useRef<{ payload: string; id: string } | null>(null);
@@ -478,5 +488,8 @@ function ContactCard({
 }
 
 function FormField({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
-  return <div className={className}><label className="mb-1 block text-[11px] font-semibold uppercase tracking-widest text-navy-500">{label}</label>{children}</div>;
+  const generatedId = React.useId();
+  const control = React.isValidElement(children) ? children as React.ReactElement<{ id?: string }> : null;
+  const id = control?.props.id || generatedId;
+  return <div className={className}><label htmlFor={id} className="mb-1 block text-sm font-semibold text-navy-700">{label}</label>{control ? React.cloneElement(control, { id }) : children}</div>;
 }

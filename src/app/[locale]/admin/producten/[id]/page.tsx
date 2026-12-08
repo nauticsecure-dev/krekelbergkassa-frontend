@@ -393,6 +393,10 @@ export default function ProductDetailPage() {
   const [form, setForm] = React.useState<ProductFormState | null>(null);
   const [showAi, setShowAi] = React.useState(false);
   const [aiPrompt, setAiPrompt] = React.useState('');
+  const [aiProposal, setAiProposal] = React.useState<{ url: string; original: string | null } | null>(null);
+  const aiRequest = React.useRef(0);
+  React.useEffect(() => () => { aiRequest.current++; }, []);
+  const closeAi = () => { aiRequest.current++; setShowAi(false); setAiProposal(null); };
 
   const product = useQuery([id], () => productsService.get(id));
   const stats = useQuery([id, 'stats'], () => productsService.stats(id).catch(() => null));
@@ -429,17 +433,33 @@ export default function ProductDetailPage() {
 
   const onGenerateImage = async () => {
     if (!canWrite) return;
+    const requestId = ++aiRequest.current;
+    const original = product.data?.image_url ?? null;
     try {
-      await generateImage.mutate(aiPrompt.trim() || `POS tile image for ${product.data?.name ?? 'product'}`);
-      setShowAi(false);
-      await product.refetch();
+      const result = await generateImage.mutate(aiPrompt.trim() || `POS tile image for ${product.data?.name ?? 'product'}`);
+      if (requestId !== aiRequest.current) return;
+      if (!result.image_url) throw new Error(t('adminNew.common.operationFailed'));
+      setAiProposal({ url: result.image_url, original });
       push({ tone: 'success', title: t('adminNew.products.ai.done') });
     } catch (err) {
+      if (requestId !== aiRequest.current) return;
       push({
         tone: 'error',
         title: t('adminNew.common.operationFailed'),
         message: getApiErrorMessage(err),
       });
+    }
+  };
+
+  const onApplyAiImage = async () => {
+    if (!canWrite || !aiProposal || generateImage.loading || updateProduct.loading) return;
+    try {
+      await updateProduct.mutate({ image_url: aiProposal.url });
+      closeAi();
+      await product.refetch();
+      push({ tone: 'success', title: t('cms.saved') });
+    } catch (err) {
+      push({ tone: 'error', title: t('adminNew.common.operationFailed'), message: getApiErrorMessage(err) });
     }
   };
 
@@ -897,7 +917,7 @@ export default function ProductDetailPage() {
         ) : null}
       </AdminContent>
 
-      <Modal open={showAi && canWrite} onClose={() => setShowAi(false)} size="md">
+      <Modal open={showAi && canWrite} onClose={() => { if (!updateProduct.loading) closeAi(); }} size="md">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -916,12 +936,21 @@ export default function ProductDetailPage() {
               placeholder={p ? `POS tile image for ${p.name}` : ''}
             />
             <p className="text-xs text-navy-400">{<TranslatedText textKey={'adminNew.products.ai.hint'} />}</p>
+            {aiProposal && <div className="mt-4 grid grid-cols-2 gap-4" aria-label={t('cms.desktopPreview')}>
+              <figure><figcaption className="mb-2 text-sm">{t('cms.existingImage')}</figcaption>
+                {aiProposal.original && <img src={aiProposal.original} alt={t('cms.existingImage')} className="h-40 w-full rounded object-contain" />}
+              </figure>
+              <figure><figcaption className="mb-2 text-sm">{t('adminNew.products.ai.imageTitle')}</figcaption>
+                <img src={aiProposal.url} alt={t('adminNew.products.ai.imageTitle')} className="h-40 w-full rounded object-contain" />
+              </figure>
+            </div>}
           </AdminModalBody>
           <AdminModalFooter>
-            <Button type="button" variant="ghost" onClick={() => setShowAi(false)}>
+            <Button type="button" variant="ghost" disabled={updateProduct.loading} onClick={closeAi}>
               {<TranslatedText textKey={'adminNew.common.cancel'} />}
             </Button>
-            <Button type="submit" variant="gold" disabled={generateImage.loading}>
+            {aiProposal && <Button type="button" variant="gold" disabled={generateImage.loading || updateProduct.loading} onClick={() => void onApplyAiImage()}>{t('adminNew.common.save')}</Button>}
+            <Button type="submit" variant="outline" disabled={generateImage.loading || updateProduct.loading}>
               {generateImage.loading ? <TranslatedText textKey={'adminNew.products.ai.generating'} /> : <TranslatedText textKey={'adminNew.products.ai.generate'} />}
             </Button>
           </AdminModalFooter>

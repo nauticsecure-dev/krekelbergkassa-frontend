@@ -109,7 +109,7 @@ export default function InvoiceImportsPage() {
   const imports = useQuery([search, status, source, docType, page], () =>
     invoiceImportsService.list({ per_page: 25, page, ...query })
   );
-  const approve = useMutation((id: string) => invoiceImportsService.approve(id));
+  const approve = useMutation(async (id: string) => { window.location.assign(`/${locale}/admin/facturen/import/${id}`); });
   const processM = useMutation((id: string) => invoiceImportsService.process(id));
   const rejectM = useMutation((id: string) => invoiceImportsService.reject(id));
   const retryM = useMutation((id: string) => invoiceImportsService.retry(id));
@@ -393,7 +393,7 @@ export default function InvoiceImportsPage() {
                   size="sm"
                   leftIcon={<CheckCircle2 className="h-3.5 w-3.5" />}
                   disabled={bulkM.loading}
-                  onClick={() => void runBulk('approve', t('adminNew.invoiceImports.toasts.bulkApproved'))}
+                  onClick={() => { const first = Array.from(selected)[0]; if (first) window.location.assign(`/${locale}/admin/facturen/import/${first}`); }}
                 >
                   {<TranslatedText textKey={'adminNew.invoiceImports.approve'} />}
                 </Button>
@@ -620,9 +620,9 @@ export default function InvoiceImportsPage() {
           await runAction(t('adminNew.invoiceImports.toasts.approved'), () => approve.mutate(approveTarget));
           setApproveTarget(null);
         }}
-        title={t('adminNew.invoiceImports.approve')}
-        message={t('adminNew.invoiceImports.confirmApprove')}
-        confirmLabel={t('adminNew.invoiceImports.approve')}
+        title={t('adminNew.invoiceImports.review')}
+        message={t('adminNew.invoiceImports.review')}
+        confirmLabel={t('adminNew.invoiceImports.review')}
         cancelLabel={t('adminNew.common.cancel')}
         variant="primary"
         icon={FileUp}

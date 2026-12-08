@@ -22,7 +22,7 @@ export function Footer({ className }: { className?: string }) {
 
   return (
     <footer className={cn('mt-24 bg-navy-900 text-sand-100', className)}>
-      <div className="container-wide grid gap-10 py-14 md:grid-cols-4">
+      <div className="container-wide grid grid-cols-1 gap-10 py-14 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
         <div>
           <Logo variant="light" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand-100/80">
@@ -34,11 +34,11 @@ export function Footer({ className }: { className?: string }) {
             <TranslatedText textKey={'footer.services'} />
           </div>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href={`/${locale}/kraanafspraak`} className="hover:text-white"><TranslatedText textKey={'services.crane.title'} /></Link></li>
-            <li><Link href={`/${locale}/diensten/afspuiten`} className="hover:text-white"><TranslatedText textKey={'services.wash.title'} /></Link></li>
-            <li><Link href={`/${locale}/diensten/winterstalling`} className="hover:text-white"><TranslatedText textKey={'services.storage.title'} /></Link></li>
-            <li><Link href={`/${locale}/diensten/weekje-op-wal`} className="hover:text-white"><TranslatedText textKey={'home.svc.week.title'} /></Link></li>
-            <li><Link href={`/${locale}/verkoop`} className="hover:text-white"><TranslatedText textKey={'services.sale.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/kraanafspraak`} className="hover:text-white"><TranslatedText textKey={'services.crane.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/diensten/afspuiten`} className="hover:text-white"><TranslatedText textKey={'services.wash.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/diensten/winterstalling`} className="hover:text-white"><TranslatedText textKey={'services.storage.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/diensten/weekje-op-wal`} className="hover:text-white"><TranslatedText textKey={'home.svc.week.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/verkoop`} className="hover:text-white"><TranslatedText textKey={'services.sale.title'} /></Link></li>
           </ul>
         </div>
         <div>
@@ -46,11 +46,11 @@ export function Footer({ className }: { className?: string }) {
             <TranslatedText textKey={'footer.company'} />
           </div>
           <ul className="mt-3 space-y-2 text-sm">
-            <li><Link href={`/${locale}/over-ons`} className="hover:text-white"><TranslatedText textKey={'nav.about'} /></Link></li>
-            <li><Link href={`/${locale}/faq`} className="hover:text-white"><TranslatedText textKey={'faq.title'} /></Link></li>
-            <li><Link href={`/${locale}/contact`} className="hover:text-white"><TranslatedText textKey={'nav.contact'} /></Link></li>
-            <li><Link href={`/${locale}/feed`} className="hover:text-white"><TranslatedText textKey={'feed.title'} /></Link></li>
-            <li><Link href={`/${locale}/login`} className="hover:text-white"><TranslatedText textKey={'nav.login'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/over-ons`} className="hover:text-white"><TranslatedText textKey={'nav.about'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/faq`} className="hover:text-white"><TranslatedText textKey={'faq.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/contact`} className="hover:text-white"><TranslatedText textKey={'nav.contact'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/feed`} className="hover:text-white"><TranslatedText textKey={'feed.title'} /></Link></li>
+            <li><Link prefetch={false} href={`/${locale}/login`} className="hover:text-white"><TranslatedText textKey={'nav.login'} /></Link></li>
           </ul>
         </div>
         <div>
@@ -80,9 +80,9 @@ export function Footer({ className }: { className?: string }) {
         <div className="container-wide flex flex-col items-center justify-between gap-2 py-5 text-xs text-sand-100/60 sm:flex-row">
           <span><TranslatedText textKey={'footer.copyright'} vars={{ year }} /></span>
           <div className="flex gap-5">
-            <Link href={`/${locale}/privacy`} className="hover:text-white"><TranslatedText textKey="siteCopy.2497dc9161825940" fallbackText={"Privacy"} /></Link>
-            <Link href={`/${locale}/voorwaarden`} className="hover:text-white"><TranslatedText textKey="siteCopy.e83d644ea357c8e0" fallbackText={"Voorwaarden"} /></Link>
-            <Link href={`/${locale}/cookies`} className="hover:text-white"><TranslatedText textKey="siteCopy.275e32e765abdeb0" fallbackText={"Cookies"} /></Link>
+            <Link prefetch={false} href={`/${locale}/privacy`} className="hover:text-white"><TranslatedText textKey="siteCopy.2497dc9161825940" fallbackText={"Privacy"} /></Link>
+            <Link prefetch={false} href={`/${locale}/voorwaarden`} className="hover:text-white"><TranslatedText textKey="siteCopy.e83d644ea357c8e0" fallbackText={"Voorwaarden"} /></Link>
+            <Link prefetch={false} href={`/${locale}/cookies`} className="hover:text-white"><TranslatedText textKey="siteCopy.275e32e765abdeb0" fallbackText={"Cookies"} /></Link>
           </div>
         </div>
       </div>

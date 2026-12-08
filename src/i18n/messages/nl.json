@@ -1,4 +1,48 @@
 {
+  "mediaAlt": {
+    "yard": "Krekelberg Nautic jachtwerf",
+    "boatLift": "Boot kranen op de werf van Krekelberg Nautic",
+    "boatForSale": "Boot te koop via Krekelberg Nautic",
+    "marina": "Jachthaven Krekelberg Nautic Roermond",
+    "contact": "Krekelberg Nautic werf en jachthaven",
+    "about": "Krekelberg werf",
+    "craftsmanship": "Vakwerk op de werf van Krekelberg",
+    "sales": "Jachten te koop bij Krekelberg Nautic",
+    "broker": "Jachtmakelaar Krekelberg",
+    "sellBoat": "Uw boot verkopen via Krekelberg Nautic"
+  },
+  "reservationEdit": {
+    "title": "Diensten wijzigen vóór goedkeuring",
+    "preview": "Nieuwe prijs berekenen",
+    "total": "Totaal incl. BTW",
+    "save": "Wijziging en prijs bevestigen"
+  },
+  "quotation": {
+    "title": "Offerte",
+    "requestTitle": "Offerte aanvragen",
+    "version": "Versie",
+    "service": "Dienst",
+    "net": "Excl. BTW (€)",
+    "save": "Prijsspecificatie opslaan",
+    "send": "Offerte versturen",
+    "accept": "Offerte accepteren",
+    "reject": "Offerte afwijzen",
+    "date": "Gewenste datum",
+    "time": "Gewenste tijd",
+    "convert": "Reservering maken",
+    "reservation": "Reservering bekijken",
+    "delivery": "E-mailstatus",
+    "retry": "Opnieuw verzenden",
+    "checkDelivery": "Controleer eerst de externe inbox. Kan deze e-mail veilig opnieuw worden verzonden?",
+    "conditions": "Acceptatie van de prijs bevestigt nog geen afspraak. De werf controleert de beschikbaarheid en bootgegevens.",
+    "status": {
+      "draft": "Concept",
+      "sent": "Verstuurd",
+      "accepted": "Geaccepteerd",
+      "rejected": "Afgewezen",
+      "converted": "Omgezet naar reservering"
+    }
+  },
   "faqCategory": {
     "all": "Alle vragen",
     "kraan": "Kranen & afspuiten",
@@ -902,6 +946,7 @@
       "postalPlaceholder": "6041 AB",
       "cityPlaceholder": "Roermond",
       "autocompleteHint": "Typ uw straat en kies een suggestie. Huisnummer, postcode en stad worden dan ingevuld. U kunt elk veld ook zelf aanpassen.",
+      "bookingOnly": "Deze gegevens horen bij uw aanvraag. Wijzig uw opgeslagen adres via uw ingelogde profiel.",
       "manualFallback": "Adres automatisch invullen is niet beschikbaar. Vul straat, nummer, postcode en stad handmatig in."
     },
     "validation": {
@@ -5283,7 +5328,10 @@
     "bookingWeight": "Gewicht",
     "passwordResetSubject": ":company · :action",
     "passwordConfiguredSubject": ":company · Uw wachtwoord is ingesteld.",
-    "passwordChangedSubject": ":company · Uw wachtwoord is gewijzigd."
+    "passwordChangedSubject": ":company · Uw wachtwoord is gewijzigd.",
+    "rescheduled": "Uw kraanafspraak is verplaatst",
+    "rescheduledBody": "Uw afspraak is verplaatst. Hieronder staan de bijgewerkte afspraakgegevens.",
+    "yardRescheduled": "Opnieuw ingepland"
   },
   "siteCopy": {
     "ae0ffb7b55964e31": "Geen online betaling",
@@ -6105,5 +6153,49 @@
     "appointment": "Gekoppelde afspraak",
     "contract": "Gekoppeld stallingscontract",
     "move": "Voorgaande verplaatsing"
+  },
+  "portalAccount": {
+    "name": "Naam",
+    "phone": "Telefoon",
+    "street": "Straat",
+    "house_number": "Huisnummer",
+    "postal_code": "Postcode",
+    "city": "Plaats",
+    "country": "Landcode",
+    "language": "Taal",
+    "saved": "Wijzigingen opgeslagen.",
+    "save": "Opslaan",
+    "addBoat": "Jacht toevoegen",
+    "editBoat": "Jacht bewerken",
+    "registration_number": "Registratienummer",
+    "brand": "Merk",
+    "model": "Model",
+    "build_year": "Bouwjaar",
+    "length_cm": "Lengte (cm)",
+    "width_cm": "Breedte (cm)",
+    "draft_cm": "Diepgang (cm)",
+    "weight_kg": "Gewicht (kg)",
+    "type": "Type",
+    "signedPdf": "Ondertekend contract downloaden",
+    "types": {
+      "motor": "Motorjacht",
+      "sail": "Zeiljacht",
+      "rib": "RIB",
+      "trailer": "Trailer",
+      "other": "Overig"
+    },
+    "documents": "Documenten",
+    "noDocuments": "Nog geen documenten.",
+    "category": "Categorie",
+    "file": "Bestand (PDF of afbeelding, maximaal 10 MB)",
+    "upload": "Uploaden",
+    "categories": {
+      "insurance": "Verzekering",
+      "registration": "Registratie",
+      "ce_certificate": "CE-certificaat",
+      "purchase_agreement": "Koopovereenkomst",
+      "survey": "Expertiserapport",
+      "other": "Overig"
+    }
   }
 }

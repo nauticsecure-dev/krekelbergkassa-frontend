@@ -4,7 +4,7 @@
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import * as React from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useIntl } from "@/i18n/IntlProvider";
 import { Button } from "@/components/ui/Button";
@@ -28,7 +28,6 @@ export default function LoginPage() {
 
 function LoginPageContent() {
   const { t, locale } = useIntl();
-  const router = useRouter();
   const searchParams = useSearchParams();
   const { signIn, signInCustomer, verifyMfa, requestCustomerMagicLink } =
     useAuth();
@@ -72,7 +71,7 @@ function LoginPageContent() {
         return;
       }
       await signIn(email, password, remember);
-      router.push(dest);
+      window.location.replace(dest);
     } catch (err) {
       // Trello #104: MFA-enabled accounts require a second factor.
       if (err instanceof MfaRequiredError) {
@@ -94,7 +93,7 @@ function LoginPageContent() {
     setLoading(true);
     try {
       await verifyMfa(mfaToken, mfaCode.trim(), remember);
-      router.push(dest);
+      window.location.replace(dest);
     } catch (err) {
       setError(getApiErrorMessage(err, t("adminNew.auth.mfaFailed")));
     } finally {

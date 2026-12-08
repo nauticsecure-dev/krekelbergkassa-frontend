@@ -2,6 +2,7 @@ const cmsToggle = '[data-cms-toggle]';
 const loginForm = 'main form input[type=email]:visible';
 const catalogPath = '/api/v1/service-catalog/services';
 const serviceLoading = '#meer-diensten [data-cms-key="i18n.adminNew.common.loading"]';
+import { routeRecords } from './cms-route-fixtures.mjs';
 
 export function serviceFaqStates(keys) {
   return keys.filter(key => /^diensten\.faq\.faq[2-9]\d*\.a$/.test(key)).map(key => 'accordion:' + key.split('.')[2]);
@@ -16,8 +17,14 @@ function loginRedirect(url, locale, admin) {
 
 /** Deployment fixtures can override any row. Built-ins assert known page or auth behavior. */
 export function scenarioFor(row, config) {
-  const url = row.fixture_url ?? config.routeFixtures?.[row.route] ?? row.route;
-  const scenario = config.scenarios?.[row.id] ?? config.scenarios?.[`${row.file}:${row.role}:${row.state}`];
+  const candidate = row.state_candidate;
+  const reusable = config.stateScenarios?.[row.file]?.[row.state]?.[row.role]
+    ?? (row.state.startsWith('modal:') ? config.modalScenarios?.[row.state.slice(6)]?.[row.role] : undefined)
+    ?? (candidate && config.modalScenarios?.[`${candidate.file}:${candidate.component}`]?.[row.role]);
+  const scenario = config.scenarios?.[row.id] ?? config.scenarios?.[`${row.file}:${row.role}:${row.state}`] ?? reusable;
+  const records = row.fixture_url || scenario?.url || scenario?.excluded ? [] : routeRecords(row.route, config.routeFixtures);
+  if (records.length > 1) throw new Error('Regenerate the inventory with --route-fixtures to verify every record.');
+  const url = row.fixture_url ?? records[0]?.fixture_url ?? row.route;
   if (scenario) return { url, ...scenario };
   const authorization = row.role === 'super_admin' ? { enabled: cmsToggle } : { hidden: cmsToggle };
   const admin = row.route.startsWith('/[locale]/admin');

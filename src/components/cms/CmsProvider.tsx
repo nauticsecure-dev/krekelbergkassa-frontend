@@ -8,6 +8,7 @@ import { cmsService } from '@/lib/services';
 import { publishContact } from '@/lib/hooks/useCompanyContact';
 import { locales } from '@/i18n/config';
 import { CmsSessionRecovery } from './CmsSessionRecovery';
+import { cachedMediaIsFresh } from './media-cache';
 
 // ---------------------------------------------------------------------------
 // Trello #112 — Inline CMS / Visual Editor
@@ -101,7 +102,7 @@ export interface SeoData {
 
 export type GlobalValue = string | Partial<Record<LocaleTag, string>>;
 
-interface PageContentResponse {
+export interface PageContentResponse {
   editor_locales?: string[];
   page?: string;
   locale?: string;
@@ -220,7 +221,10 @@ function readPageCache(slug: string, localeTag: LocaleTag): PageCachePayload | n
     const raw = window.sessionStorage.getItem(pageCacheKey(slug, localeTag));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as PageCachePayload;
-    return parsed && typeof parsed === 'object' ? parsed : null;
+    if (!parsed || typeof parsed !== 'object') return null;
+    // Text remains available offline. Expired signed media falls back until the
+    // normal public page-content refresh supplies a newly signed URL.
+    return { ...parsed, media_blocks: parsed.media_blocks?.filter(media => cachedMediaIsFresh(media)) };
   } catch {
     return null;
   }
@@ -253,11 +257,16 @@ function resolveGlobal(value: GlobalValue | undefined, tag: LocaleTag): string |
   return value[tag] ?? value['nl-NL'] ?? Object.values(value)[0];
 }
 
-export function CmsProvider({ children }: { children: React.ReactNode }) {
+export function CmsProvider({ children, initialData }: { children: React.ReactNode;
+  initialData?: { page: string; route: string; locale: string; content: PageContentResponse; globalComplete?: boolean };
+}) {
   const { user, sessionVerified, invalidateSession } = useAuth();
   const { locale: rawLocale, messages, catalogFallbacks } = useIntl();
   const locale = rawLocale as AppLocale;
   const localeTag = appLocaleToTag(locale);
+  const pathname = usePathname();
+  const initial = initialData?.locale === locale && initialData.route === pathname ? initialData : undefined;
+  const bootstrapped = React.useRef(initial ? { page: initial.page, locale: localeTag, pagePending: true, globalPending: !!initial.globalComplete } : null);
 
   const [editorLocales, setEditorLocales] = React.useState<LocaleTag[]>(EDITABLE_LOCALE_TAGS);
   const [expiredEditor, setExpiredEditor] = React.useState<string | null>(null);
@@ -287,22 +296,21 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
     [invalidateSession, user?.id],
   );
 
-  const pathname = usePathname();
   const [editMode, setEditModeState] = React.useState(false);
-  const [registration, setRegistration] = React.useState<{ slug: string; route: string } | null>(null);
+  const [registration, setRegistration] = React.useState<{ slug: string; route: string } | null>(initial ? { slug: initial.page, route: initial.route } : null);
   const currentPage = registration?.route === pathname ? registration.slug : null;
   const activePage = React.useRef(currentPage);
   activePage.current = currentPage;
   const retainCmsDrafts = expiredEditor !== null && !!currentPage;
   const isCmsEditing = canEdit && editMode && !!currentPage && !retainCmsDrafts;
-  const [readyPages, setReadyPages] = React.useState<Record<string, boolean>>({});
+  const [readyPages, setReadyPages] = React.useState<Record<string, boolean>>(initial ? { [initial.page]: true, ...(initial.globalComplete ? {global:true}: {}) } : {});
 
   // Keyed block stores. Maps keep last-write-wins semantics simple.
-  const [content, setContent] = React.useState<Record<string, ContentBlock>>({});
+  const [content, setContent] = React.useState<Record<string, ContentBlock>>(() => Object.fromEntries((initial?.content.content_blocks ?? []).map(block => [block.key, block])));
   const [previewMedia, setPreviewMedia] = React.useState<MediaBlock | null>(null);
-  const [media, setMedia] = React.useState<Record<string, MediaBlock>>({});
+  const [media, setMedia] = React.useState<Record<string, MediaBlock>>(() => Object.fromEntries((initial?.content.media_blocks ?? []).map(block => [block.key, block])));
   const [seo, setSeo] = React.useState<SeoData | null>(null);
-  const [globals, setGlobals] = React.useState<Record<string, GlobalValue>>({});
+  const [globals, setGlobals] = React.useState<Record<string, GlobalValue>>(initial?.content.global_settings ?? {});
   const activeLocale = React.useRef(localeTag);
   const previousLocale = React.useRef(localeTag);
   activeLocale.current = localeTag;
@@ -332,8 +340,11 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
   const mergeContentBlocks = React.useCallback((blocks: ContentBlock[] | undefined) => {
     if (!blocks?.length) return;
     setContent((prev) => {
-      const next = { ...prev };
-      for (const b of blocks) if (b?.key) next[b.key] = b;
+      let next = prev;
+      for (const b of blocks) if (b?.key && JSON.stringify(prev[b.key]) !== JSON.stringify(b)) {
+        if (next === prev) next = { ...prev };
+        next[b.key] = b;
+      }
       return next;
     });
   }, []);
@@ -341,8 +352,11 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
   const mergeMediaBlocks = React.useCallback((blocks: MediaBlock[] | undefined) => {
     if (!blocks?.length) return;
     setMedia((prev) => {
-      const next = { ...prev };
-      for (const b of blocks) if (b?.key) next[b.key] = b;
+      let next = prev;
+      for (const b of blocks) if (b?.key && JSON.stringify(prev[b.key]) !== JSON.stringify(b)) {
+        if (next === prev) next = { ...prev };
+        next[b.key] = b;
+      }
       return next;
     });
   }, []);
@@ -353,6 +367,9 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
       try {
         const res = (await cmsService.pageContent(slug, localeTag)) as PageContentResponse;
         if (activeLocale.current !== localeTag) return;
+        // Published content is already server-rendered. Background revalidation
+        // must not force still-hydrating public sections into a client rerender.
+        React.startTransition(() => {
         if (res.editor_locales) {
           const active = EDITABLE_LOCALE_TAGS.filter(tag => res.editor_locales!.includes(tag));
           setEditorLocales(previous => JSON.stringify(previous) === JSON.stringify(active) ? previous : active);
@@ -374,19 +391,24 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
         }
         if (res?.global_settings) {
           setGlobals((prev) => {
-            const next = { ...prev };
+            let next = prev;
             for (const [key, value] of Object.entries(res.global_settings ?? {})) {
               const existing = prev[key];
-              next[key] = typeof existing === 'object' && typeof value === 'string'
+              const updated = typeof existing === 'object' && typeof value === 'string'
                 ? { ...existing, [localeTag]: value } : value;
+              if (JSON.stringify(existing) !== JSON.stringify(updated)) {
+                if (next === prev) next = { ...prev };
+                next[key] = updated;
+              }
             }
             return next;
           });
         }
+        });
       } catch {
         // Public render must never break — silently keep the fallbacks / cache.
       } finally {
-        if (activeLocale.current === localeTag) setReadyPages((prev) => ({ ...prev, [slug]: true }));
+        if (activeLocale.current === localeTag) React.startTransition(() => setReadyPages((prev) => prev[slug] ? prev : ({ ...prev, [slug]: true })));
       }
     },
     [localeTag, mergeContentBlocks, mergeMediaBlocks],
@@ -399,10 +421,10 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
       const routeSlug = route.replace(/^\/(nl|en|de|fr)(?:\/|$)/, '').replace(/\/$/, '') || 'home';
       if (slug !== routeSlug) return;
       // Seed last-known blocks before paint so heroes do not flash fallbackSrc.
-      const cached = readPageCache(slug, localeTag);
+      const cached = bootstrapped.current?.page === slug && bootstrapped.current.locale === localeTag ? null : readPageCache(slug, localeTag);
       if (cached?.content_blocks?.length) mergeContentBlocks(cached.content_blocks);
       if (cached?.media_blocks?.length) mergeMediaBlocks(cached.media_blocks);
-      setRegistration({ slug, route });
+      setRegistration(previous => previous?.slug === slug && previous.route === route ? previous : { slug, route });
       setSeo(null);
     },
     [localeTag, mergeContentBlocks, mergeMediaBlocks],
@@ -422,21 +444,31 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (!currentPage) return;
     // Locale change: re-seed that locale's cache, then refresh from the network.
-    const cached = readPageCache(currentPage, localeTag);
+    const hasServerData = bootstrapped.current?.page === currentPage && bootstrapped.current.locale === localeTag;
+    if (hasServerData && bootstrapped.current?.pagePending) {
+      bootstrapped.current.pagePending = false;
+      if (!canEdit) return;
+    }
+    const cached = hasServerData ? null : readPageCache(currentPage, localeTag);
     if (cached?.content_blocks?.length) mergeContentBlocks(cached.content_blocks);
     if (cached?.media_blocks?.length) mergeMediaBlocks(cached.media_blocks);
-    setReadyPages((prev) => ({ ...prev, [currentPage]: false }));
+    // Revalidate server content in the background without blanking the hero.
+    if (!hasServerData || canEdit) setReadyPages((prev) => ({ ...prev, [currentPage]: false }));
     void fetchPage(currentPage);
-  }, [currentPage, fetchPage, localeTag, mergeContentBlocks, mergeMediaBlocks]);
+  }, [currentPage, fetchPage, localeTag, mergeContentBlocks, mergeMediaBlocks, canEdit]);
 
   // Always load global page media (site logo, shared header assets) so the
   // logo resolves on every route — including before a page slug registers.
   React.useEffect(() => {
-    const cached = readPageCache('global', localeTag);
+    if (bootstrapped.current?.locale === localeTag && bootstrapped.current.globalPending) {
+      bootstrapped.current.globalPending = false;
+      if (!canEdit) return;
+    }
+    const cached = bootstrapped.current?.locale === localeTag ? null : readPageCache('global', localeTag);
     if (cached?.media_blocks?.length) mergeMediaBlocks(cached.media_blocks);
     if (cached?.content_blocks?.length) mergeContentBlocks(cached.content_blocks);
     void fetchPage('global');
-  }, [fetchPage, localeTag, mergeContentBlocks, mergeMediaBlocks]);
+  }, [fetchPage, localeTag, mergeContentBlocks, mergeMediaBlocks, canEdit]);
 
   // Editors get the full global-settings set so the Global modal can show all
   // known keys regardless of which page is open. Non-editors rely on whatever

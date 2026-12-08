@@ -21,5 +21,8 @@ export default defineConfig({
     actionTimeout: 30_000,
     serviceWorkers: 'block',
     trace: 'retain-on-failure',
+    video: process.env.POS_BROWSER_RECORD === '1'
+      ? { mode: 'on', size: { width: 1440, height: 1000 } }
+      : 'off',
   },
 });

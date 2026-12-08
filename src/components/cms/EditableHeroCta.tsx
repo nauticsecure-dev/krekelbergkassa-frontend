@@ -163,7 +163,7 @@ export function EditableHeroCta({
   const destination = resolveHref(config, locale);
   const linkSource = fieldSource(configKey, localeTag, getContentBlock(configKey), canEdit);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (!open) return;
     let cancelled = false;
     setActive(initialEditorLocale(localeTag, editorLocales));
@@ -183,7 +183,7 @@ export function EditableHeroCta({
       if (!cancelled) setLoading(false);
     });
     return () => { cancelled = true; };
-  }, [open, localeTag, config, page, labelKey, label, pushError, t, editorLocales]);
+  }, [open, localeTag, config, configKey, href, locale, page, labelKey, label, pushError, t, editorLocales]);
 
   const onSave = async () => {
     if (draft.enabled && !isValidDestination(draft)) {
@@ -280,7 +280,7 @@ export function EditableHeroCta({
     </>
   );
   return config.link_type === 'internal' && config.target === '_self' ? (
-    <Link {...linkSource} href={destination} className={classes}>{labelContent}</Link>
+    <Link prefetch={false} {...linkSource} href={destination} className={classes}>{labelContent}</Link>
   ) : (
     <a
       {...linkSource}

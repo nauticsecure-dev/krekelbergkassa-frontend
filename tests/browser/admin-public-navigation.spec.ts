@@ -1,8 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import fs from 'node:fs';
 
 async function session(page: Page, role = 'admin', listing: string | null = null) {
   const base = test.info().project.use.baseURL!;
   await page.context().addCookies([{name:'krek_session',value:'navigation-fixture',url:base}]);
+  await page.context().route('https://www.schepenkring.nl/**', route => route.fulfill({
+    contentType: 'text/html', body: '<!doctype html><title>Local listing navigation fixture</title>',
+  }));
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== base) return route.abort();
@@ -26,16 +30,19 @@ for (const locale of ['nl','en','de','fr']) {
     const link=page.locator('a[target="_blank"]').filter({has:page.locator('svg.lucide-globe')});
     await expect(link).toHaveAttribute('href','https://www.schepenkring.nl/aanbod-boten/listing-123/');
     await expect(link).toHaveAttribute('rel','noopener noreferrer');
-    const popupPromise=page.waitForEvent('popup');await link.click();const popup=await popupPromise;await popup.close();
+    const popupPromise=page.waitForEvent('popup');await link.click();const popup=await popupPromise;
+    await expect(popup).toHaveURL('https://www.schepenkring.nl/aanbod-boten/listing-123/');
+    await popup.close();
     await expect(page).toHaveURL(new RegExp(`/${locale}/admin/boten/`));
     await page.goto(`/${locale}/admin/producten/winter-product/winterstalling`);
     await expect(link).toHaveAttribute('href',`/${locale}/diensten/winterstalling`);
     await page.goto(`/${locale}/admin/instellingen#contact_subjects`);
     await expect(link).toHaveAttribute('href',`/${locale}/contact`);
     // Switching Settings tabs uses replaceState; the topbar must update too.
-    await page.locator('button').filter({has:page.locator('svg.lucide-shield-check')}).last().click();
+    const tabs = JSON.parse(fs.readFileSync(`src/i18n/messages/${locale}.json`, 'utf8')).adminNew.settings.tabs;
+    await page.getByRole('button', { name: tabs.payments, exact: true }).click();
     await expect(link).toHaveAttribute('href',`/${locale}`);
-    await page.locator('button').filter({has:page.locator('svg.lucide-mail')}).filter({hasText:/contact|kontakt/i}).click();
+    await page.getByRole('button', { name: tabs.company, exact: true }).click();
     await expect(link).toHaveAttribute('href',`/${locale}/contact`);
   });
 }

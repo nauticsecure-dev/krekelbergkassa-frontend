@@ -1,6 +1,7 @@
 "use client";
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { FaqContentEditor } from '@/components/cms/FaqContentEditor';
+import { safeRichHtml } from '@/components/cms/rich-text';
 
 import * as React from "react";
 import { EditSafeLink } from '@/components/cms/EditSafeLink';
@@ -218,7 +219,7 @@ export default function FaqPage() {
                   <Mail className="h-4 w-4" /> <CompanyText field="email" />
                 </EditSafeLink>
               </div>
-              <Link href="#" className="mt-5 block">
+              <Link prefetch={false} href="#" className="mt-5 block">
                 <Button
                   variant="gold"
                   size="md"
@@ -260,9 +261,8 @@ export default function FaqPage() {
                   />
                 </button>
                 {isOpen ? (
-                  <div className="border-t border-navy-100 bg-sand-50/50 px-5 py-4 pl-[3.5rem] text-sm leading-relaxed text-navy-600">
-                    {item.a}
-                  </div>
+                  <div className="cms-rich-text border-t border-navy-100 bg-sand-50/50 px-5 py-4 pl-[3.5rem] text-sm leading-relaxed text-navy-600"
+                    dangerouslySetInnerHTML={{ __html: safeRichHtml(item.a) }} />
                 ) : null}
               </Card>
             );
@@ -300,7 +300,7 @@ export default function FaqPage() {
               <TranslatedText textKey={"faq.readyDesc"} />
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/${locale}/contact`}>
+              <Link prefetch={false} href={`/${locale}/contact`}>
                 <Button
                   variant="gold"
                   size="lg"

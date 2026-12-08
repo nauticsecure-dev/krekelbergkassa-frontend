@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { createPortalInbox } from './lib/portal-smtp.mjs';
 
 const frontend = fileURLToPath(new URL('../', import.meta.url));
+const crm = process.argv.includes('--crm-acceptance');
+const video04 = process.argv.includes('--video04');
 const backend = path.resolve(frontend, '../krekelbergkassa-backend');
 const runtime = fs.mkdtempSync(path.join(backend, 'storage', 'portal-live-'));
 const storage = path.join(runtime, 'storage');
@@ -27,6 +29,7 @@ fs.writeFileSync(path.join(frontend, nextConfig), JSON.stringify({
 }));
 const children = [];
 const smtp = createPortalInbox((recipients, message) => {
+  if (crm) fs.appendFileSync(path.join(runtime, 'mailbox.ndjson'), JSON.stringify({ recipients, message }) + '\n');
   if (recipients.includes(email) && /\/portal\/verify\?/.test(message.replace(/=\r\n/g, ''))) {
     fs.writeFileSync(mailbox, message);
   }
@@ -55,18 +58,21 @@ const env = {
   APP_ROUTES_CACHE: path.join(runtime, 'routes.php'), VIEW_COMPILED_PATH: path.join(storage, 'framework/views'),
   APP_URL: 'http://127.0.0.1:' + apiPort, FRONTEND_URL: 'http://127.0.0.1:' + frontendPort,
   DB_CONNECTION: 'sqlite', DB_DATABASE: database, DB_URL: '',
-  SESSION_DRIVER: 'array', CACHE_STORE: 'array', QUEUE_CONNECTION: 'database',
+  SESSION_DRIVER: 'array', CACHE_STORE: 'array', QUEUE_CONNECTION: crm ? 'sync' : 'database',
   FILESYSTEM_DISK: 'local', FILESYSTEM_LOCAL_ROOT: path.join(storage, 'app/private'),
   FILESYSTEM_PUBLIC_ROOT: path.join(storage, 'app/public'), FILESYSTEM_CMS_DISK: 'public',
-  MAIL_MAILER: 'log', AUTH_MAIL_MAILER: 'portal_local', AUTH_MAIL_LOCAL_PORT: String(smtpPort),
+  MAIL_MAILER: crm ? 'portal_local' : 'log', AUTH_MAIL_MAILER: 'portal_local', AUTH_MAIL_LOCAL_PORT: String(smtpPort),
   MAIL_FROM_ADDRESS: 'no-reply@example.test',
   AUTH_MAIL_RESEND_ENABLED: 'false', CRANE_NOTIFICATION_RECIPIENTS: 'crane@example.test',
   BROADCAST_CONNECTION: 'null', MOLLIE_KEY: '', MOLLIE_TEST_KEY: '', MOLLIE_LIVE_KEY: '',
+  SIGNHOST_ENABLED: 'false', SIGNHOST_APP_KEY: '', SIGNHOST_USER_TOKEN: '',
   SENTRY_DSN: '', SENTRY_LARAVEL_DSN: '', NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: '',
   NEXT_TELEMETRY_DISABLED: '1',
   NEXT_PUBLIC_API_URL: '/api', NEXT_DIST_DIR: nextDirectory, PORTAL_LIVE_TSCONFIG: nextConfig,
   NEXT_FONT_GOOGLE_MOCKED_RESPONSES: path.join(frontend, 'tests/fixtures/journey-fonts.cjs'),
   PORTAL_LIVE_MAILBOX: mailbox, PORTAL_LIVE_EMAIL: email, PORTAL_LIVE_RUNTIME: runtime,
+  CRM_ACCEPTANCE: crm ? '1' : '',
+  PORTAL_VIDEO04: video04 ? '1' : '',
 };
 env.API_PROXY_TARGET = env.APP_URL;
 
@@ -105,26 +111,49 @@ try {
   for (const seeder of ['ProductSeeder', 'OpeningHourSeeder']) {
     runPhp(['artisan', 'db:seed', '--class=' + seeder, '--force', '--no-interaction']);
   }
+  if (crm) {
+    runPhp(['scripts/crm-acceptance-fixtures.php']);
+    assert.ok(fs.existsSync(path.join(runtime, 'staff.json')), 'Staff fixture preparation failed');
+  }
   const api = start('php', ['-d', 'upload_tmp_dir=' + path.join(storage, 'uploads'), '-d', 'zend_extension=opcache',
     '-d', 'opcache.enable_cli=1', '-S', '127.0.0.1:' + apiPort,
     path.join(backend, 'vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php')], path.join(backend, 'public'), 'backend.log');
   await ready(env.APP_URL + '/up', api);
   const web = start(process.execPath, ['scripts/isolated-next-server.cjs', String(frontendPort)], frontend, 'frontend.log');
-  for (const route of ['/nl/kraanafspraak', '/nl/login', '/nl/portal/verify?token=compile-only', '/nl/dashboard/afspraken', '/nl/dashboard/boten', '/nl/feed']) {
+  const routes = video04 ? ['/nl/login', '/nl/portal/verify?token=compile-only', '/nl/feed']
+    : ['/nl/kraanafspraak', '/nl/login', '/nl/portal/verify?token=compile-only', '/nl/dashboard/afspraken', '/nl/dashboard/boten', '/nl/feed', ...(crm ? ['/nl/signup', '/nl/dashboard/settings', '/nl/dashboard/documenten'] : [])];
+  for (const route of routes) {
     console.log('Warming ' + route);
     await ready(env.FRONTEND_URL + route, web, route.includes('/dashboard/') || route === '/nl/feed' ? 'krek_portal_session=compile-only' : undefined);
   }
-  const test = start(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.portal-live.config.ts'], frontend);
+  const test = start(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--config', crm ? 'playwright.crm-acceptance.config.ts' : 'playwright.portal-live.config.ts'], frontend);
   const code = await new Promise((resolve, reject) => test.once('error', reject).once('exit', resolve));
   assert.equal(code, 0, 'Portal browser test failed');
-  const proof = runPhp(['scripts/verify-customer-portal-live.php', path.join(runtime, 'browser.json')]);
+  if (video04) {
+    console.log('Focused magic-link browser verification passed. Synthetic fixture; no external email delivery claimed.');
+    process.exitCode = 0;
+  } else {
+  const proof = runPhp([crm ? 'scripts/verify-crm-acceptance.php' : 'scripts/verify-customer-portal-live.php', path.join(runtime, 'browser.json')]);
+  assert.equal(JSON.parse(proof).status, 'PASS', 'Database verification did not pass');
   fs.writeFileSync(path.join(runtime, 'result.json'), proof + '\n');
   console.log(proof);
+  if (crm) {
+    const output = path.join(frontend, 'artifacts/crm-acceptance'); fs.mkdirSync(output, { recursive: true });
+    for (const file of ['result.json', 'browser.json']) fs.copyFileSync(path.join(runtime, file), path.join(output, file));
+    for (const file of fs.readdirSync(runtime).filter(file => file.startsWith('mail-evidence-') || file === 'insurance-test-document.pdf')) fs.copyFileSync(path.join(runtime, file), path.join(output, file));
+    const videos = fs.readdirSync(path.join(runtime, 'test-results'), { recursive: true }).filter(file => String(file).endsWith('.webm'));
+    assert.equal(videos.length, 1, 'Expected one continuous browser recording');
+    const encoded = spawnSync('ffmpeg', ['-y', '-i', path.join(runtime, 'test-results', videos[0]), '-c:v', 'libx264', '-preset', 'fast', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(output, 'crm-acceptance-local.mp4')], { windowsHide: true, encoding: 'utf8' });
+    assert.equal(encoded.status, 0, 'MP4 conversion failed');
+    console.log('Recording: ' + path.join(output, 'crm-acceptance-local.mp4'));
+  }
+  }
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
 } finally {
   fs.rmSync(mailbox, { force: true });
+  if (crm) for (const file of ['mailbox.ndjson', 'staff.json']) fs.rmSync(path.join(runtime, file), { force: true });
   smtp.close();
   for (const child of children.reverse()) {
     if (child.exitCode === null && child.signalCode === null) {
@@ -132,9 +161,11 @@ try {
       if (child.kill()) await stopped;
     }
   }
-  const webLog = path.join(runtime, 'frontend.log');
-  if (fs.existsSync(webLog)) {
-    const log = fs.readFileSync(webLog, 'utf8').replace(/([?&]token=)[^&\s]+/g, '$1[redacted]');
-    fs.writeFileSync(webLog, log);
+  for (const name of ['frontend.log', 'backend.log']) {
+    const logPath = path.join(runtime, name);
+    if (fs.existsSync(logPath)) {
+      const log = fs.readFileSync(logPath, 'utf8').replace(/([?&]token=)[^&\s]+/g, '$1[redacted]');
+      fs.writeFileSync(logPath, log);
+    }
   }
 }

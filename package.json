@@ -23,7 +23,8 @@
     "install:cross-browser": "node scripts/test-cross-browser.mjs install",
     "test:cross-browser": "node scripts/test-cross-browser.mjs",
     "test:werfcanvas": "node scripts/test-cross-browser.mjs --config=playwright.werfcanvas.config.ts",
-    "test:werfcanvas:local": "node scripts/test-yard-local.mjs"
+    "test:werfcanvas:local": "node scripts/test-yard-local.mjs",
+    "test:werfcanvas:acceptance": "node scripts/test-yard-local.mjs --acceptance"
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.15",
@@ -31,11 +32,14 @@
     "@fullcalendar/interaction": "^6.1.15",
     "@fullcalendar/react": "^6.1.15",
     "@fullcalendar/timegrid": "^6.1.15",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
     "@zxing/browser": "^0.2.0",
     "clsx": "^2.1.1",
     "js-cookie": "^3.0.5",
     "lucide-react": "^0.460.0",
-    "next": "14.2.18",
+    "next": "15.5.29",
     "pdfjs-dist": "^4.10.38",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -45,17 +49,21 @@
     "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "1.64.1",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^22.9.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^14.2.18",
-    "playwright": "^1.60.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5.29",
+    "playwright": "1.64.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3"
+  },
+  "overrides": {
+    "brace-expansion@^1.1.0": "^1.1.21",
+    "postcss": "$postcss"
   }
 }

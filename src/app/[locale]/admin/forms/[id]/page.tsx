@@ -37,6 +37,7 @@ import { formsService, type FormQuestion, type FormTemplate } from '@/lib/servic
 import { useIntl } from '@/i18n/IntlProvider';
 import { useToast } from '@/components/ui/ToastProvider';
 import { getApiErrorMessage } from '@/lib/api-error';
+import { usePermission } from '@/lib/permissions';
 
 const QUESTION_TYPES = [
   { value: 'text', label: 'Tekst (kort)' },
@@ -70,6 +71,8 @@ const EMPTY_QUESTION = {
 
 export default function FormBuilderPage() {
   const { locale, t } = useIntl();
+  const { can } = usePermission();
+  const canManage = can('settings.update');
   const { push } = useToast();
   const params = useParams();
   const id = String(params.id);
@@ -109,6 +112,7 @@ export default function FormBuilderPage() {
 
   const onSaveMeta = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!canManage) return;
     try {
       await updateTemplate.mutate({
         name_json: {
@@ -157,7 +161,7 @@ export default function FormBuilderPage() {
 
   const onAddQuestion = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!questionForm.label_nl.trim()) return;
+    if (!canManage || !questionForm.label_nl.trim()) return;
     try {
       await addQuestion.mutate(buildQuestionPayload(questionForm));
       setShowAddQuestion(false);
@@ -170,6 +174,7 @@ export default function FormBuilderPage() {
   };
 
   const onEditQuestion = (q: FormQuestion) => {
+    if (!canManage) return;
     setEditQuestion(q);
     setQuestionForm({
       label_nl: q.label_json?.nl ?? '',
@@ -185,7 +190,7 @@ export default function FormBuilderPage() {
 
   const onSaveQuestion = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!editQuestion || !questionForm.label_nl.trim()) return;
+    if (!canManage || !editQuestion || !questionForm.label_nl.trim()) return;
     try {
       await updateQuestion.mutate({ qid: editQuestion.id, payload: buildQuestionPayload(questionForm) });
       setEditQuestion(null);
@@ -198,7 +203,7 @@ export default function FormBuilderPage() {
   };
 
   const onDeleteQuestion = async () => {
-    if (!deleteQuestionId) return;
+    if (!canManage || !deleteQuestionId) return;
     try {
       await deleteQuestion.mutate(deleteQuestionId);
       setDeleteQuestionId(null);
@@ -210,6 +215,7 @@ export default function FormBuilderPage() {
   };
 
   const onMoveQuestion = async (q: FormQuestion, direction: 'up' | 'down') => {
+    if (!canManage) return;
     const idx = questions.findIndex((x) => x.id === q.id);
     const swapIdx = direction === 'up' ? idx - 1 : idx + 1;
     if (swapIdx < 0 || swapIdx >= questions.length) return;
@@ -320,13 +326,13 @@ export default function FormBuilderPage() {
               title="Formulier instellingen"
               icon={FileText}
               action={
-                editMeta ? null : (
+                !canManage || editMeta ? null : (
                   <Button size="sm" variant="outline" leftIcon={<Pencil className="h-3.5 w-3.5" />} onClick={() => setEditMeta(true)}>
                     <TranslatedText textKey="siteCopy.a50a8380c968b565" fallbackText={"Bewerken"} /></Button>
                 )
               }
             >
-              {editMeta ? (
+              {canManage && editMeta ? (
                 <form onSubmit={onSaveMeta} className="space-y-4">
                   <div className="grid gap-4 sm:grid-cols-3">
                     <div>
@@ -400,7 +406,7 @@ export default function FormBuilderPage() {
               title={`Vragen (${questions.length})`}
               icon={CheckSquare}
               className="mt-5"
-              action={
+              action={canManage &&
                 <Button size="sm" variant="gold" leftIcon={<Plus className="h-3.5 w-3.5" />} onClick={() => setShowAddQuestion(true)}>
                   <TranslatedText textKey="siteCopy.ee95b39b0874ed23" fallbackText={"Vraag toevoegen"} /></Button>
               }
@@ -409,7 +415,7 @@ export default function FormBuilderPage() {
                 <EmptyState
                   title="Geen vragen"
                   message="Voeg vragen toe om dit formulier compleet te maken."
-                  action={<Button variant="gold" size="sm" onClick={() => setShowAddQuestion(true)}><TranslatedText textKey="siteCopy.32e396f0040c9aac" fallbackText={"Eerste vraag toevoegen"} /></Button>}
+                  action={canManage ? <Button variant="gold" size="sm" onClick={() => setShowAddQuestion(true)}><TranslatedText textKey="siteCopy.32e396f0040c9aac" fallbackText={"Eerste vraag toevoegen"} /></Button> : undefined}
                 />
               ) : (
                 <div className="space-y-2">
@@ -440,7 +446,7 @@ export default function FormBuilderPage() {
                           </div>
                         ) : null}
                       </div>
-                      <div className="flex shrink-0 items-center gap-1 opacity-0 transition group-hover:opacity-100">
+                      {canManage && <div className="flex shrink-0 items-center gap-1 opacity-0 transition group-hover:opacity-100">
                         <button type="button" onClick={() => onMoveQuestion(q, 'up')} disabled={idx === 0} className="rounded p-1 text-navy-400 hover:bg-navy-100 disabled:opacity-30">
                           <ChevronUp className="h-3.5 w-3.5" />
                         </button>
@@ -453,7 +459,7 @@ export default function FormBuilderPage() {
                         <button type="button" onClick={() => setDeleteQuestionId(q.id)} className="rounded p-1 text-rose-400 hover:bg-rose-50">
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
-                      </div>
+                      </div>}
                     </div>
                   ))}
                 </div>
@@ -464,19 +470,19 @@ export default function FormBuilderPage() {
       </AdminContent>
 
       {/* Add question modal */}
-      <Modal open={showAddQuestion} onClose={() => { setShowAddQuestion(false); setQuestionForm(EMPTY_QUESTION); }}>
+      <Modal open={canManage && showAddQuestion} onClose={() => { setShowAddQuestion(false); setQuestionForm(EMPTY_QUESTION); }}>
         <AdminModalHeader title="Vraag toevoegen" />
         <QuestionForm onSubmit={onAddQuestion} loading={addQuestion.loading} />
       </Modal>
 
       {/* Edit question modal */}
-      <Modal open={!!editQuestion} onClose={() => { setEditQuestion(null); setQuestionForm(EMPTY_QUESTION); }}>
+      <Modal open={canManage && !!editQuestion} onClose={() => { setEditQuestion(null); setQuestionForm(EMPTY_QUESTION); }}>
         <AdminModalHeader title="Vraag bewerken" />
         <QuestionForm onSubmit={onSaveQuestion} loading={updateQuestion.loading} />
       </Modal>
 
       <AdminConfirmModal
-        open={!!deleteQuestionId}
+        open={canManage && !!deleteQuestionId}
         title="Vraag verwijderen"
         message="Weet je zeker dat je deze vraag wilt verwijderen?"
         confirmLabel="Verwijderen"
