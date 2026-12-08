@@ -1,0 +1,84 @@
+{
+  "app\\[locale]\\admin\\planning\\page.tsx -> @/components/admin/AppointmentsPage": {
+    "id": 31064,
+    "files": [
+      "static/chunks/9064-b7c309d73d7de4ec.js",
+      "static/chunks/1064-ac5be2726a77f235.js"
+    ]
+  },
+  "app\\[locale]\\admin\\planning\\page.tsx -> @/components/admin/CalendarAdminPage": {
+    "id": 80347,
+    "files": [
+      "static/chunks/9064-b7c309d73d7de4ec.js",
+      "static/chunks/1476-b2c6e76bddeb3c63.js",
+      "static/chunks/347-10b9b17a8268d7fe.js"
+    ]
+  },
+  "app\\[locale]\\admin\\planning\\page.tsx -> @/components/admin/WorkOrdersPage": {
+    "id": 95903,
+    "files": [
+      "static/chunks/9064-b7c309d73d7de4ec.js",
+      "static/chunks/5903-2cf2e6a2f52097ff.js"
+    ]
+  },
+  "components\\admin\\AppointmentsPage.tsx -> @/components/admin/AppointmentScheduler": {
+    "id": 11622,
+    "files": [
+      "static/chunks/a6eb9415.f7a232d57afbce83.js",
+      "static/chunks/1874.6826c7655446d42f.js",
+      "static/chunks/1622.413301289156cf4f.js"
+    ]
+  },
+  "components\\admin\\BarcodeScannerModal.tsx -> @zxing/browser": {
+    "id": 43254,
+    "files": [
+      "static/chunks/3254.e30aa9fc5f8d4cf2.js"
+    ]
+  },
+  "components\\admin\\DocumentZoneEditor.tsx -> pdfjs-dist": {
+    "id": 27781,
+    "files": [
+      "static/chunks/9b0008ae.6b1ec13d5dafa240.js",
+      "static/chunks/6434.095e520989c0a453.js"
+    ]
+  },
+  "components\\cms\\CmsToolbar.tsx -> ./CmsToolbarContent": {
+    "id": 62212,
+    "files": [
+      "static/chunks/7648-e0e2fed941e1731f.js",
+      "static/chunks/2212.ba2474355a7337ae.js"
+    ]
+  },
+  "components\\cms\\LazyCmsModals.tsx -> ./CmsModals": {
+    "id": 72037,
+    "files": [
+      "static/chunks/54a60aa6.2c4975fd6d1ee735.js",
+      "static/chunks/70e0d97a.042139cbc26f8de0.js",
+      "static/chunks/6137-3fefbdb855e63576.js",
+      "static/chunks/9064-b7c309d73d7de4ec.js",
+      "static/chunks/4959-d9c42d64d21d6a7a.js",
+      "static/chunks/9178.867b4d4a752dcf2a.js",
+      "static/chunks/3056.63cac25cd921a519.js",
+      "static/chunks/9841-19f43244faf8e592.js",
+      "static/chunks/751.0f62f941a185f913.js",
+      "static/chunks/2037.a73ddc633dcd4ba2.js"
+    ]
+  },
+  "components\\cms\\LazyCmsProseField.tsx -> ./CmsProseField": {
+    "id": 83054,
+    "files": [
+      "static/chunks/54a60aa6.2c4975fd6d1ee735.js",
+      "static/chunks/70e0d97a.042139cbc26f8de0.js",
+      "static/chunks/4959-d9c42d64d21d6a7a.js",
+      "static/chunks/9178.867b4d4a752dcf2a.js",
+      "static/chunks/751.0f62f941a185f913.js",
+      "static/chunks/3054.7a762243f5e0e101.js"
+    ]
+  },
+  "components\\site\\CmsHomeView.tsx -> ./HomeClient": {
+    "id": 55008,
+    "files": [
+      "static/chunks/5008.4af977ad9470e855.js"
+    ]
+  }
+}

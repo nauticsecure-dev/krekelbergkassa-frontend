@@ -1,0 +1,76 @@
+name: Frontend source audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '43 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: krekelbergkassa-frontend
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: krekelbergkassa-frontend
+          persist-credentials: false
+      - name: Require an approved backend companion revision
+        env:
+          BACKEND_REVISION: ${{ vars.QUALITY_BACKEND_REVISION }}
+        run: '[[ "$BACKEND_REVISION" =~ ^[a-f0-9]{40}$ ]]'
+      - name: Check out backend CMS registry and contracts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: nauticsecure-dev/krekelbergkassa-backend
+          ref: ${{ vars.QUALITY_BACKEND_REVISION }}
+          token: ${{ secrets.QUALITY_BACKEND_READ_TOKEN }}
+          path: krekelbergkassa-backend
+          persist-credentials: false
+      - name: Record the tested revision pair
+        run: |
+          mkdir -p build
+          git rev-parse HEAD > build/frontend-sha.txt
+          git -C ../krekelbergkassa-backend rev-parse HEAD > build/backend-sha.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: krekelbergkassa-frontend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run check:types
+      - name: Inventory platform output and translation references
+        run: node scripts/platform-output-inventory.mjs
+      - run: npm run lint
+      - name: Dependency advisories (high and critical block)
+        run: npm audit --audit-level=high --json | tee build/npm-audit.json
+      - name: Source contracts
+        if: ${{ !cancelled() }}
+        run: npx --no-install playwright test --config=playwright.contracts.config.ts --reporter=list,junit
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: build/contracts.xml
+      - name: Source regression tests
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p build
+          node --test --test-reporter=junit --test-reporter-destination=build/node-tests.xml scripts/*.test.mjs scripts/*.test.cjs
+      - run: npm run build
+      - name: Preserve regression evidence even when checks fail
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-audit-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            krekelbergkassa-frontend/build/
+            krekelbergkassa-frontend/test-results/contracts/
+          if-no-files-found: warn
+          retention-days: 30

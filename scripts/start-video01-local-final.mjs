@@ -1,0 +1,13 @@
+import fs from 'node:fs';import path from 'node:path';import {spawn} from 'node:child_process';import net from 'node:net';
+const output=path.resolve('artifacts/video01-reverification-20261205');const workflow=JSON.parse(fs.readFileSync(path.join(output,'local-workflow/video01-evidence.json'),'utf8'));
+if(!['127.0.0.1','localhost'].includes(new URL(workflow.apiOrigin).hostname))throw Error('Local API required.');
+const dist=process.env.VIDEO01_FINAL_DIST||'.next-video01-local-final-20261205';
+const env={...process.env,API_PROXY_TARGET:workflow.apiOrigin,NEXT_PUBLIC_API_URL:'/api',NEXT_DIST_DIR:dist,E2E_DEV_LOW_MEMORY:'1',NODE_OPTIONS:'--max-old-space-size=1536',NEXT_TELEMETRY_DISABLED:'1',SITE_URL:'https://www.krekelberg-nautic.nl',SITE_INDEXABLE:'false',OPENAI_API_KEY:'',ANTHROPIC_API_KEY:''};
+const log=fs.openSync(path.join(output,'final-production-build.log'),'w');const build=spawn(process.execPath,['node_modules/next/dist/bin/next','build'],{cwd:process.cwd(),env,windowsHide:true,stdio:['ignore',log,log]});
+const status=await new Promise(resolve=>{build.on('error',()=>resolve(null));build.on('exit',resolve);});fs.closeSync(log);if(status!==0)throw Error('Final local production build failed.');
+const requestedPort=Number(process.env.VIDEO01_FINAL_PORT||3030);const check=net.createServer();const preferred=await new Promise(resolve=>{check.once('error',()=>resolve(false));check.listen(requestedPort,'127.0.0.1',()=>resolve(true));});
+let port=requestedPort;if(preferred)await new Promise(r=>check.close(r));else{const temporary=net.createServer();await new Promise(r=>temporary.listen(0,'127.0.0.1',r));port=temporary.address().port;await new Promise(r=>temporary.close(r));}
+const fd=fs.openSync(path.join(output,'final-local-server.log'),'w');const web=spawn(process.execPath,['scripts/isolated-next-server.cjs',String(port)],{env:{...env,VIDEO01_PRODUCTION_DIST:dist},windowsHide:true,stdio:['ignore',fd,fd]});fs.closeSync(fd);
+const origin='http://127.0.0.1:'+port;let ready=false;for(let i=0;i<60;i++){if(web.exitCode!==null)throw Error('Final local server exited');try{const response=await fetch(origin+'/nl',{signal:AbortSignal.timeout(12000)});if(response.ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,500));}if(!ready)throw Error('Final local server not ready.');
+const report={origin,apiOrigin:workflow.apiOrigin,productionDist:dist,buildId:fs.readFileSync(path.join(dist,'BUILD_ID'),'utf8').trim(),environment:'Local production frontend with isolated Laravel/SQLite development data. Not deployed.',mail:'log; no external delivery',liveAi:'disabled'};
+fs.writeFileSync(path.join(output,'final-local-runtime.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));

@@ -1,0 +1,5 @@
+import fs from 'node:fs';import path from 'node:path';import{spawn}from'node:child_process';
+const root=path.resolve('artifacts/video01-local-fixes-20261205'),read=n=>{try{return JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));}catch{return null;}};
+while(read('runtime.json')?.dist!=='.next-video01-remediation-namespaces-20261205')await new Promise(r=>setTimeout(r,1000));
+async function command(script,args=[],extra={}){console.log('Running '+script);const child=spawn(process.execPath,[script,...args],{env:{...process.env,...extra},stdio:'inherit',windowsHide:true});const code=await new Promise(r=>{child.on('error',()=>r(1));child.on('exit',r);});if(code!==0)throw Error(script+' failed ('+code+')');}
+const runtime=read('runtime.json');await command('scripts/run-local-remediation-browser.mjs');await command('scripts/check-local-remediation-pages.mjs');await command('scripts/verify-tracking-concurrency.mjs');await command('scripts/verify-remediation-html.mjs');await command('scripts/lighthouse-local-remediation.mjs');console.log('Final local verification sequence finished.');

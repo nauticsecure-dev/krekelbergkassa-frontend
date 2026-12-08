@@ -1,0 +1,361 @@
+{
+    "/img/krek/appartement.webp": {
+        "width": 1764,
+        "height": 1792,
+        "originalBytes": 173958,
+        "webp": "/img/krek/optimized/appartement.webp",
+        "webpBytes": 119086,
+        "avif": "/img/krek/optimized/appartement.avif",
+        "avifBytes": 135262,
+        "webpSrcSet": "/img/krek/optimized/appartement-480.webp 480w, /img/krek/optimized/appartement-768.webp 768w, /img/krek/optimized/appartement.webp 1764w",
+        "avifSrcSet": "/img/krek/optimized/appartement-480.avif 480w, /img/krek/optimized/appartement-768.avif 768w, /img/krek/optimized/appartement.avif 1764w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/appartement-480.webp",
+                "width": 480,
+                "height": 488
+            },
+            {
+                "url": "/img/krek/optimized/appartement-768.webp",
+                "width": 768,
+                "height": 780
+            },
+            {
+                "url": "/img/krek/optimized/appartement-480.avif",
+                "width": 480,
+                "height": 488
+            },
+            {
+                "url": "/img/krek/optimized/appartement-768.avif",
+                "width": 768,
+                "height": 780
+            }
+        ]
+    },
+    "/img/krek/boot-kranen.webp": {
+        "width": 1218,
+        "height": 1358,
+        "originalBytes": 178898,
+        "webp": "/img/krek/optimized/boot-kranen.webp",
+        "webpBytes": 127822,
+        "avif": "/img/krek/optimized/boot-kranen.avif",
+        "avifBytes": 116891,
+        "webpSrcSet": "/img/krek/optimized/boot-kranen-480.webp 480w, /img/krek/optimized/boot-kranen-768.webp 768w, /img/krek/optimized/boot-kranen.webp 1218w",
+        "avifSrcSet": "/img/krek/optimized/boot-kranen-480.avif 480w, /img/krek/optimized/boot-kranen-768.avif 768w, /img/krek/optimized/boot-kranen.avif 1218w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/boot-kranen-480.webp",
+                "width": 480,
+                "height": 535
+            },
+            {
+                "url": "/img/krek/optimized/boot-kranen-768.webp",
+                "width": 768,
+                "height": 856
+            },
+            {
+                "url": "/img/krek/optimized/boot-kranen-480.avif",
+                "width": 480,
+                "height": 535
+            },
+            {
+                "url": "/img/krek/optimized/boot-kranen-768.avif",
+                "width": 768,
+                "height": 856
+            }
+        ]
+    },
+    "/img/krek/diensten-hero.webp": {
+        "width": 1920,
+        "height": 640,
+        "originalBytes": 151418,
+        "webp": "/img/krek/optimized/diensten-hero.webp",
+        "webpBytes": 107982,
+        "avif": "/img/krek/optimized/diensten-hero.avif",
+        "avifBytes": 99146,
+        "webpSrcSet": "/img/krek/optimized/diensten-hero-480.webp 480w, /img/krek/optimized/diensten-hero-768.webp 768w, /img/krek/optimized/diensten-hero.webp 1920w",
+        "avifSrcSet": "/img/krek/optimized/diensten-hero-480.avif 480w, /img/krek/optimized/diensten-hero-768.avif 768w, /img/krek/optimized/diensten-hero.avif 1920w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/diensten-hero-480.webp",
+                "width": 480,
+                "height": 160
+            },
+            {
+                "url": "/img/krek/optimized/diensten-hero-768.webp",
+                "width": 768,
+                "height": 256
+            },
+            {
+                "url": "/img/krek/optimized/diensten-hero-480.avif",
+                "width": 480,
+                "height": 160
+            },
+            {
+                "url": "/img/krek/optimized/diensten-hero-768.avif",
+                "width": 768,
+                "height": 256
+            }
+        ]
+    },
+    "/img/krek/halverhuur.webp": {
+        "width": 608,
+        "height": 780,
+        "originalBytes": 78530,
+        "webp": "/img/krek/optimized/halverhuur.webp",
+        "webpBytes": 57768,
+        "avif": "/img/krek/optimized/halverhuur.avif",
+        "avifBytes": 53304,
+        "webpSrcSet": "/img/krek/optimized/halverhuur-480.webp 480w, /img/krek/optimized/halverhuur.webp 608w",
+        "avifSrcSet": "/img/krek/optimized/halverhuur-480.avif 480w, /img/krek/optimized/halverhuur.avif 608w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/halverhuur-480.webp",
+                "width": 480,
+                "height": 616
+            },
+            {
+                "url": "/img/krek/optimized/halverhuur-480.avif",
+                "width": 480,
+                "height": 616
+            }
+        ]
+    },
+    "/img/krek/jachthaven.webp": {
+        "width": 1600,
+        "height": 1011,
+        "originalBytes": 117820,
+        "webp": "/img/krek/optimized/jachthaven.webp",
+        "webpBytes": 78452,
+        "avif": "/img/krek/optimized/jachthaven.avif",
+        "avifBytes": 82215,
+        "webpSrcSet": "/img/krek/optimized/jachthaven-480.webp 480w, /img/krek/optimized/jachthaven-768.webp 768w, /img/krek/optimized/jachthaven.webp 1600w",
+        "avifSrcSet": "/img/krek/optimized/jachthaven-480.avif 480w, /img/krek/optimized/jachthaven-768.avif 768w, /img/krek/optimized/jachthaven.avif 1600w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/jachthaven-480.webp",
+                "width": 480,
+                "height": 303
+            },
+            {
+                "url": "/img/krek/optimized/jachthaven-768.webp",
+                "width": 768,
+                "height": 485
+            },
+            {
+                "url": "/img/krek/optimized/jachthaven-480.avif",
+                "width": 480,
+                "height": 303
+            },
+            {
+                "url": "/img/krek/optimized/jachthaven-768.avif",
+                "width": 768,
+                "height": 485
+            }
+        ]
+    },
+    "/img/krek/jachtmakelaar.webp": {
+        "width": 609,
+        "height": 780,
+        "originalBytes": 41006,
+        "webp": "/img/krek/optimized/jachtmakelaar.webp",
+        "webpBytes": 29034,
+        "avif": "/img/krek/optimized/jachtmakelaar.avif",
+        "avifBytes": 28344,
+        "webpSrcSet": "/img/krek/optimized/jachtmakelaar-480.webp 480w, /img/krek/optimized/jachtmakelaar.webp 609w",
+        "avifSrcSet": "/img/krek/optimized/jachtmakelaar-480.avif 480w, /img/krek/optimized/jachtmakelaar.avif 609w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/jachtmakelaar-480.webp",
+                "width": 480,
+                "height": 615
+            },
+            {
+                "url": "/img/krek/optimized/jachtmakelaar-480.avif",
+                "width": 480,
+                "height": 615
+            }
+        ]
+    },
+    "/img/krek/kranen-hero.webp": {
+        "width": 609,
+        "height": 679,
+        "originalBytes": 80378,
+        "webp": "/img/krek/optimized/kranen-hero.webp",
+        "webpBytes": 59692,
+        "avif": "/img/krek/optimized/kranen-hero.avif",
+        "avifBytes": 55070,
+        "webpSrcSet": "/img/krek/optimized/kranen-hero-480.webp 480w, /img/krek/optimized/kranen-hero.webp 609w",
+        "avifSrcSet": "/img/krek/optimized/kranen-hero-480.avif 480w, /img/krek/optimized/kranen-hero.avif 609w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/kranen-hero-480.webp",
+                "width": 480,
+                "height": 535
+            },
+            {
+                "url": "/img/krek/optimized/kranen-hero-480.avif",
+                "width": 480,
+                "height": 535
+            }
+        ]
+    },
+    "/img/krek/portaalkraan.webp": {
+        "width": 608,
+        "height": 780,
+        "originalBytes": 62054,
+        "webp": "/img/krek/optimized/portaalkraan.webp",
+        "webpBytes": 44286,
+        "avif": "/img/krek/optimized/portaalkraan.avif",
+        "avifBytes": 42073,
+        "webpSrcSet": "/img/krek/optimized/portaalkraan-480.webp 480w, /img/krek/optimized/portaalkraan.webp 608w",
+        "avifSrcSet": "/img/krek/optimized/portaalkraan-480.avif 480w, /img/krek/optimized/portaalkraan.avif 608w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/portaalkraan-480.webp",
+                "width": 480,
+                "height": 616
+            },
+            {
+                "url": "/img/krek/optimized/portaalkraan-480.avif",
+                "width": 480,
+                "height": 616
+            }
+        ]
+    },
+    "/img/krek/verkoop-schip.webp": {
+        "width": 1920,
+        "height": 1440,
+        "originalBytes": 217348,
+        "webp": "/img/krek/optimized/verkoop-schip.webp",
+        "webpBytes": 149044,
+        "avif": "/img/krek/optimized/verkoop-schip.avif",
+        "avifBytes": 153457,
+        "webpSrcSet": "/img/krek/optimized/verkoop-schip-480.webp 480w, /img/krek/optimized/verkoop-schip-768.webp 768w, /img/krek/optimized/verkoop-schip.webp 1920w",
+        "avifSrcSet": "/img/krek/optimized/verkoop-schip-480.avif 480w, /img/krek/optimized/verkoop-schip-768.avif 768w, /img/krek/optimized/verkoop-schip.avif 1920w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/verkoop-schip-480.webp",
+                "width": 480,
+                "height": 360
+            },
+            {
+                "url": "/img/krek/optimized/verkoop-schip-768.webp",
+                "width": 768,
+                "height": 576
+            },
+            {
+                "url": "/img/krek/optimized/verkoop-schip-480.avif",
+                "width": 480,
+                "height": 360
+            },
+            {
+                "url": "/img/krek/optimized/verkoop-schip-768.avif",
+                "width": 768,
+                "height": 576
+            }
+        ]
+    },
+    "/img/krek/werf-hero.webp": {
+        "width": 1400,
+        "height": 1358,
+        "originalBytes": 307304,
+        "webp": "/img/krek/optimized/werf-hero.webp",
+        "webpBytes": 212484,
+        "avif": "/img/krek/optimized/werf-hero.avif",
+        "avifBytes": 202151,
+        "webpSrcSet": "/img/krek/optimized/werf-hero-480.webp 480w, /img/krek/optimized/werf-hero-768.webp 768w, /img/krek/optimized/werf-hero.webp 1400w",
+        "avifSrcSet": "/img/krek/optimized/werf-hero-480.avif 480w, /img/krek/optimized/werf-hero-768.avif 768w, /img/krek/optimized/werf-hero.avif 1400w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/werf-hero-480.webp",
+                "width": 480,
+                "height": 466
+            },
+            {
+                "url": "/img/krek/optimized/werf-hero-768.webp",
+                "width": 768,
+                "height": 745
+            },
+            {
+                "url": "/img/krek/optimized/werf-hero-480.avif",
+                "width": 480,
+                "height": 466
+            },
+            {
+                "url": "/img/krek/optimized/werf-hero-768.avif",
+                "width": 768,
+                "height": 745
+            }
+        ]
+    },
+    "/img/krek/werkzaamheden.webp": {
+        "width": 609,
+        "height": 679,
+        "originalBytes": 23770,
+        "webp": "/img/krek/optimized/werkzaamheden.webp",
+        "webpBytes": 15288,
+        "avif": "/img/krek/optimized/werkzaamheden.avif",
+        "avifBytes": 18115,
+        "webpSrcSet": "/img/krek/optimized/werkzaamheden-480.webp 480w, /img/krek/optimized/werkzaamheden.webp 609w",
+        "avifSrcSet": "/img/krek/optimized/werkzaamheden-480.avif 480w, /img/krek/optimized/werkzaamheden.avif 609w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/werkzaamheden-480.webp",
+                "width": 480,
+                "height": 535
+            },
+            {
+                "url": "/img/krek/optimized/werkzaamheden-480.avif",
+                "width": 480,
+                "height": 535
+            }
+        ]
+    },
+    "/img/krek/winterberging.webp": {
+        "width": 610,
+        "height": 680,
+        "originalBytes": 84782,
+        "webp": "/img/krek/optimized/winterberging.webp",
+        "webpBytes": 64816,
+        "avif": "/img/krek/optimized/winterberging.avif",
+        "avifBytes": 54748,
+        "webpSrcSet": "/img/krek/optimized/winterberging-480.webp 480w, /img/krek/optimized/winterberging.webp 610w",
+        "avifSrcSet": "/img/krek/optimized/winterberging-480.avif 480w, /img/krek/optimized/winterberging.avif 610w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/winterberging-480.webp",
+                "width": 480,
+                "height": 535
+            },
+            {
+                "url": "/img/krek/optimized/winterberging-480.avif",
+                "width": 480,
+                "height": 535
+            }
+        ]
+    },
+    "/img/krek/winterstalling.webp": {
+        "width": 608,
+        "height": 780,
+        "originalBytes": 92094,
+        "webp": "/img/krek/optimized/winterstalling.webp",
+        "webpBytes": 68522,
+        "avif": "/img/krek/optimized/winterstalling.avif",
+        "avifBytes": 60664,
+        "webpSrcSet": "/img/krek/optimized/winterstalling-480.webp 480w, /img/krek/optimized/winterstalling.webp 608w",
+        "avifSrcSet": "/img/krek/optimized/winterstalling-480.avif 480w, /img/krek/optimized/winterstalling.avif 608w",
+        "responsive": [
+            {
+                "url": "/img/krek/optimized/winterstalling-480.webp",
+                "width": 480,
+                "height": 616
+            },
+            {
+                "url": "/img/krek/optimized/winterstalling-480.avif",
+                "width": 480,
+                "height": 616
+            }
+        ]
+    }
+}

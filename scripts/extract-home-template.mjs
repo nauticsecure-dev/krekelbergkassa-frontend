@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+const file='src/app/[locale]/(site)/page.tsx',original=fs.readFileSync(file,'utf8');
+fs.writeFileSync('artifacts/mobile-performance-20261206/home-before-server-rendering.tsx',original);
+let template=original.replace('"use client";','');
+for(const line of template.split('\n'))if(/import.*(?:DeferredSection|useIntl|EditSafeLink|CompanyText|useCms|EditableText|EditableImage|EditableHeroCta|EditableCertificationBadge)/.test(line))template=template.replace(line+'\n','');
+template="import type { HomeBindings } from './HomeBindings';\n"+template;
+const start=template.indexOf('export default function HomePage()'),end=template.indexOf('  return (',start);
+if(start<0||end<0)throw Error('Cannot find homepage body');
+template=template.slice(0,start)+`export default function HomeTemplate({bindings}:{bindings:HomeBindings}) {\n  const {t,locale,companyInfo,editingCards,EditableText,EditableImage,EditSafeLink,CompanyText,EditableHeroCta,EditableCertificationBadge,DeferredSection}=bindings;\n\n`+template.slice(end);
+fs.writeFileSync('src/components/site/HomeTemplate.tsx',template);
+fs.writeFileSync('src/components/site/HomeClient.tsx',`'use client';
+import HomeTemplate from './HomeTemplate';
+import {useIntl} from '@/i18n/IntlProvider';
+import {useCms,useRegisterCmsPage} from '@/components/cms/CmsProvider';
+import {CompanyText,useCompanyInfo} from '@/components/cms/CompanyText';
+import {EditableText} from '@/components/cms/EditableText';
+import {EditableImage} from '@/components/cms/EditableImage';
+import {EditSafeLink} from '@/components/cms/EditSafeLink';
+import {EditableHeroCta} from '@/components/cms/EditableHeroCta';
+import {EditableCertificationBadge} from '@/components/cms/EditableCertificationBadge';
+import {DeferredSection} from './DeferredSection';
+export default function HomeClient(){const{t,locale}=useIntl(),{isCmsEditing}=useCms(),companyInfo=useCompanyInfo();useRegisterCmsPage('home');
+return <HomeTemplate bindings={{t,locale,companyInfo,editingCards:isCmsEditing,EditableText,EditableImage,EditSafeLink,CompanyText,EditableHeroCta,EditableCertificationBadge,DeferredSection}}/>;}
+`);
