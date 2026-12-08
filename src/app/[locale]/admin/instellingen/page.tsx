@@ -102,6 +102,7 @@ export default function SettingsPage() {
   const goTab = React.useCallback((tab: SettingsTab) => {
     setActiveTab(tab);
     window.history.replaceState(null, '', `#${tab}`);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
   }, []);
 
   React.useEffect(() => {

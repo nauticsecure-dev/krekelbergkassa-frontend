@@ -38,13 +38,14 @@ test('French contact details, hours and failure retry retain a submission ID', a
   await expect(page.getByText('+31 (0)475 99 88 77', { exact: true }).first()).toBeVisible();
   await expect(page.locator('a[href="tel:+31475998877"]')).toHaveCount(3);
   await expect(page.locator('a[href="mailto:yard@example.test"]')).toHaveCount(3);
+  await page.locator('[data-deferred-map]').scrollIntoViewIfNeeded();
   await expect(page.locator('iframe')).toHaveAttribute('src', /Teststraat%2012/);
   await expect(page.getByText('09:00 - 17:30', { exact: true })).toBeVisible();
   const form = page.locator('form').filter({ has: page.locator('textarea') });
   const inputs = form.locator('input:visible');
   await inputs.nth(0).fill('Marie Test');
   await inputs.nth(1).fill('marie@example.test');
-  await form.getByRole('button', { name: 'Choisissez un objet…', exact: true }).click();
+  await form.getByLabel('Objet', { exact: true }).click();
   await page.getByRole('option', { name: 'Question générale', exact: true }).click();
   await form.locator('textarea').fill('Bonjour, je souhaite des informations.');
   await form.getByRole('button', { name: 'Envoyer le message', exact: true }).click();
@@ -55,6 +56,18 @@ test('French contact details, hours and failure retry retain a submission ID', a
   expect(state.submissions[0].submission_id).toMatch(/^[0-9a-f-]{36}$/);
   expect(state.submissions[1]).toEqual(state.submissions[0]);
   expect(state.submissions[0]).toMatchObject({ language: 'fr', source_locale: 'fr-FR', subject_key: 'algemeen' });
+});
+
+test('calculator quote request retains dimensions, operations and dates in French', async ({ page }) => {
+  await fixture(page);
+  await page.goto('/fr/contact?services=kranen,afspuiten&length_cm=1700&width_cm=350&weight_kg=9000&direction=both&quantity_kranen=2&date=2027-01-05&period_from=2027-01-05&period_to=2027-01-12');
+  const message = page.locator('form textarea');
+  await expect(message).toHaveValue(/17/);
+  await expect(message).toHaveValue(/350/);
+  await expect(message).toHaveValue(/9.?000/);
+  await expect(message).toHaveValue(/2027-01-05/);
+  await expect(message).toHaveValue(/2027-01-12/);
+  await expect(message).toHaveValue(/× 2/);
 });
 
 test('CMS editor saves French label, recipient, ordering and activation', async ({ page }) => {
@@ -75,6 +88,13 @@ test('CMS editor saves French label, recipient, ordering and activation', async 
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Objets de contact', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('button', { name: /3 · Algemeen · Inactif/ })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  const overflow = await page.evaluate(() => ({
+    width: document.documentElement.scrollWidth, viewport: innerWidth,
+    elements: [...document.querySelectorAll('body *')].filter(element => {
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && box.right > innerWidth + 1;
+    }).slice(0, 12).map(element => ({ tag: element.tagName, class: element.className, text: element.textContent?.slice(0, 80) })),
+  }));
+  expect(overflow.width, JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.viewport + 1);
   await page.screenshot({ path: test.info().outputPath('subject-management-mobile.png'), fullPage: true });
 });

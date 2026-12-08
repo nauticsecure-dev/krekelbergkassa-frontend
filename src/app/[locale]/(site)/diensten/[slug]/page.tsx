@@ -1,12 +1,13 @@
 'use client';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { useIntl } from '@/i18n/IntlProvider';
 import { ServicePage } from '@/components/site/ServicePage';
 import { useQuery } from '@/lib/hooks/useAsync';
 import { serviceCatalogService } from '@/lib/services';
 import { ErrorState, LoadingState } from '@/components/admin/DataState';
 
-export default function CatalogServicePage({ params }: { params: { slug: string } }) {
+export default function CatalogServicePage() {
+  const params = useParams<{ slug: string }>();
   const { locale, t } = useIntl();
   const query = useQuery([params.slug, locale], async () => ({
     slug: params.slug,

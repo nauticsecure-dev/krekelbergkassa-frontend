@@ -277,7 +277,7 @@ export default function DienstenPage() {
                 blockKey="diensten.cta.image"
                 page={CMS_PAGE}
                 fallbackSrc="/img/krek/jachthaven.webp"
-                alt="Jachthaven Krekelberg Nautic"
+                alt={t("mediaAlt.marina")}
                 className="h-full w-full"
               />
             </div>

@@ -35,6 +35,7 @@ import { formatDate, intlLocale } from '@/lib/format';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useToast } from '@/components/ui/ToastProvider';
 import { getApiErrorMessage } from '@/lib/api-error';
+import { usePermission } from '@/lib/permissions';
 
 const CATEGORIES = [
   { value: 'stalling', label: 'Stalling' },
@@ -57,6 +58,8 @@ function statusTone(s: string) {
 
 export default function FormsPage() {
   const { locale, t } = useIntl();
+  const { can } = usePermission();
+  const canManage = can('settings.update');
   const { push } = useToast();
   const dateLocale = intlLocale(locale);
 
@@ -90,7 +93,7 @@ export default function FormsPage() {
 
   const onCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name_nl.trim()) return;
+    if (!canManage || !form.name_nl.trim()) return;
     try {
       const created = await createTemplate.mutate({
         name_json: {
@@ -113,7 +116,7 @@ export default function FormsPage() {
   };
 
   const onDelete = async () => {
-    if (!deleteTarget) return;
+    if (!canManage || !deleteTarget) return;
     try {
       await deleteTemplate.mutate(deleteTarget);
       setDeleteTarget(null);
@@ -129,7 +132,7 @@ export default function FormsPage() {
       <AdminPageHeader
         title="Formulieren & Checklists"
         subtitle="Beheer dynamische formulieren, checklists en inspecties"
-        rightSlot={
+        rightSlot={canManage &&
           <Button variant="gold" size="sm" leftIcon={<Plus className="h-4 w-4" />} onClick={() => setShowCreate(true)}>
             <TranslatedText textKey="siteCopy.0cf2dcd0f75b6d94" fallbackText={"Nieuw formulier"} /></Button>
         }
@@ -158,7 +161,7 @@ export default function FormsPage() {
               <EmptyState
                 title="Geen formulieren gevonden"
                 message="Maak een nieuw formulier aan om te beginnen."
-                action={<Button variant="gold" size="sm" onClick={() => setShowCreate(true)}><TranslatedText textKey="siteCopy.0cf2dcd0f75b6d94" fallbackText={"Nieuw formulier"} /></Button>}
+                action={canManage ? <Button variant="gold" size="sm" onClick={() => setShowCreate(true)}><TranslatedText textKey="siteCopy.0cf2dcd0f75b6d94" fallbackText={"Nieuw formulier"} /></Button> : undefined}
               />
             ) : (
               <AdminTableCard footer={
@@ -217,14 +220,14 @@ export default function FormsPage() {
                               <Button variant="outline" size="sm" leftIcon={<Eye className="h-3.5 w-3.5" />}>
                                 <TranslatedText textKey="siteCopy.5d70bff28209a618" fallbackText={"Open"} /></Button>
                             </Link>
-                            <Button
+                            {canManage && <Button
                               variant="ghost"
                               size="sm"
                               leftIcon={<Trash2 className="h-3.5 w-3.5" />}
                               onClick={() => setDeleteTarget(tmpl.id)}
                             >
                               {<TranslatedText textKey={'adminNew.common.delete'} />}
-                            </Button>
+                            </Button>}
                           </div>
                         </AdminTableCell>
                       </AdminTableRow>
@@ -238,7 +241,7 @@ export default function FormsPage() {
       </AdminContent>
 
       {/* Create modal */}
-      <Modal open={showCreate} onClose={() => setShowCreate(false)}>
+      <Modal open={canManage && showCreate} onClose={() => setShowCreate(false)}>
         <form onSubmit={onCreate}>
           <AdminModalHeader title="Nieuw formulier" />
           <AdminModalBody>
@@ -276,7 +279,7 @@ export default function FormsPage() {
       </Modal>
 
       <AdminConfirmModal
-        open={!!deleteTarget}
+        open={canManage && !!deleteTarget}
         title="Formulier verwijderen"
         message="Weet je zeker dat je dit formulier wilt verwijderen? Alle vragen en logica worden ook verwijderd."
         confirmLabel="Verwijderen"

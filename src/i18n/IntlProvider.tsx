@@ -14,6 +14,7 @@ interface IntlContextValue {
 
 const IntlContext = createContext<IntlContextValue | null>(null);
 const emptyCatalog: Record<string, string> = {};
+const emptyMessages: Dict = {};
 
 function getByPath(dict: Dict, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, key) => {
@@ -42,23 +43,42 @@ function readableMissingKey(path: string) {
 export function IntlProvider({
   locale,
   messages,
+  serializedMessages,
   children,
   overrides = {},
   catalogFallbacks = emptyCatalog,
 }: {
   locale: Locale;
-  messages: Dict;
+  messages?: Dict;
+  serializedMessages?: Record<string, string>;
   children: React.ReactNode;
   overrides?: Record<string, string>;
   catalogFallbacks?: Record<string, string>;
 }) {
+  // Flight decodes only the namespace strings. Parse each group on first use,
+  // keeping private/CMS copy available without decoding it during public hydration.
+  const dictionary = useMemo<Dict>(() => {
+    if (!serializedMessages) return messages ?? emptyMessages;
+    const result: Dict = {};
+    for (const [key, encoded] of Object.entries(serializedMessages)) {
+      Object.defineProperty(result, key, {
+        enumerable: true, configurable: true,
+        get() {
+          const value: unknown = JSON.parse(encoded);
+          Object.defineProperty(result, key, { value, enumerable: true });
+          return value;
+        },
+      });
+    }
+    return result;
+  }, [messages, serializedMessages]);
   const value = useMemo<IntlContextValue>(
     () => ({
       locale,
-      messages,
+      messages: dictionary,
       catalogFallbacks,
       t: (path, vars) => {
-        const v = overrides[path] ?? getByPath(messages, path);
+        const v = overrides[path] ?? getByPath(dictionary, path);
         if (typeof v === 'string') return interpolate(v, vars);
         const fallback = vars?.defaultValue;
         return interpolate(
@@ -67,7 +87,7 @@ export function IntlProvider({
         );
       },
     }),
-    [locale, messages, overrides, catalogFallbacks]
+    [locale, dictionary, overrides, catalogFallbacks]
   );
   return <IntlContext.Provider value={value}>{children}</IntlContext.Provider>;
 }

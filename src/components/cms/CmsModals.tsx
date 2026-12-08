@@ -11,9 +11,10 @@ import { useIntl } from '@/i18n/IntlProvider';
 import { useToast } from '@/components/ui/ToastProvider';
 import { cn } from '@/lib/cn';
 import { cmsService } from '@/lib/services';
-import { saveTextDraft } from './text-save';
+import { saveTextDraft, validateTranslations } from './text-save';
 import { RichTextField } from './RichTextField';
 import { WritingAssistant } from './WritingAssistant';
+import { unsupportedStaticVariables } from './static-copy';
 import { isRichField, safeRichHtml } from './rich-text';
 import { normalizeHeaderDestination } from './header-destination';
 import { CmsImage } from './CmsImage';
@@ -167,6 +168,7 @@ export function TextEditModal({
   const [selectedLocales, setSelectedLocales] = React.useState<LocaleTag[]>([]);
   const [translationPrompt, setTranslationPrompt] = React.useState(false);
   const [fieldType, setFieldType] = React.useState(type);
+  const [reviewLocales, setReviewLocales] = React.useState<string[]>([]);
 
   React.useLayoutEffect(() => {
     if (!open) return;
@@ -181,10 +183,12 @@ export function TextEditModal({
     let cancelled = false;
     setLoadingLocales(true);
     setTextVersions([]);
+    setReviewLocales([]);
     setLoadFailed(false);
     void cmsService.contentBlock(blockKey).then((response) => {
       if (cancelled) return;
       setRevision(response.cms_revision);
+      setReviewLocales((response as typeof response & { translation_review_locales?: string[] }).translation_review_locales ?? []);
       setFieldType(response.type ?? type);
       setTextVersions(response.versions ?? []);
       const loaded = Object.fromEntries(editorLocales.map(tag => [tag, response.value_by_locale[tag] ?? seeded[tag] ?? '']));
@@ -203,10 +207,11 @@ export function TextEditModal({
 
   const onSave = async (publication: 'draft' | 'publish' = 'publish') => {
     if (saving || translating || loadingLocales || loadFailed || aiPending) return;
+    if (Object.values(values).some(value => unsupportedStaticVariables(blockKey, value ?? '').length)) return;
     setSaving(true);
     try {
       const outcome = await saveTextDraft({
-        values, base, source: active, locales: editorLocales, autoTranslate, targetLocales: selectedLocales,
+        values, base, source: active, locales: editorLocales, autoTranslate: false, targetLocales: selectedLocales,
         translate: async (payload) => {
           setTranslating(true);
           try { return await cmsService.translate(payload); }
@@ -236,6 +241,22 @@ export function TextEditModal({
 
   const submitting = saving || translating;
   const busy = submitting || loadingLocales || loadFailed;
+  const translateDraft = async () => {
+    if (busy || aiPending || !values[active]?.trim()) return;
+    const targets = selectedLocales.filter(tag => tag !== active && (values[tag] ?? '') === (base[tag] ?? ''));
+    if (!targets.length) return;
+    const existing = targets.filter(tag => base[tag]?.trim());
+    if (existing.length && !window.confirm(`Bestaande vertalingen voor ${existing.map(tag => TAG_LABEL[tag]).join(', ')} vervangen in dit concept? Publiceren blijft een aparte stap.`)) return;
+    setTranslating(true);
+    try {
+      const translations = validateTranslations(await cmsService.translate({ text: values[active]!, source_locale: active, target_locales: targets }), targets);
+      setValues(current => ({ ...current, ...translations }));
+      setTranslationPrompt(false);
+      push({ tone: 'success', title: 'Vertalingen staan klaar. Controleer de taaltabs voordat u opslaat.' });
+    } catch (error) {
+      pushError(error, t('cms.translationFailed'));
+    } finally { setTranslating(false); }
+  };
   const closeEditor = () => {
     if (submitting) return;
     if ((Object.keys(changedByLocale(values, base)).length || aiPending) && !window.confirm('Niet-opgeslagen wijzigingen weggooien?')) return;
@@ -254,6 +275,15 @@ export function TextEditModal({
     <Modal open={open} onClose={closeEditor} size={isLong ? 'xl' : 'lg'}>
       <ModalHeader title={t('cms.editText')} desc={blockKey} />
       <div className="space-y-4 overflow-y-auto px-6 py-5">
+        {reviewLocales.length > 0 && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          {blockKey}: controleer de vertalingen ({reviewLocales.join(', ')}) tegen de huidige Nederlandse brontekst. Bestaande publicaties blijven behouden.
+        </p>}
+        {Object.entries(values).map(([tag, value]) => {
+          const tokens = unsupportedStaticVariables(blockKey, value ?? '');
+          return tokens.length ? <p key={tag} role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
+            {blockKey} ({tag}): niet-ondersteunde variabelen {tokens.join(', ')}. Corrigeer deze tekst voordat u opslaat of publiceert.
+          </p> : null;
+        })}
         <LocaleTabs active={active} onChange={(tag) => {
           if (busy || tag === active) return;
           if (aiPending && !window.confirm('AI-voorstel sluiten en van taal wisselen?')) return;
@@ -294,9 +324,7 @@ export function TextEditModal({
             className="h-4 w-4 cursor-pointer accent-navy-900"
           />
           <Languages className="h-4 w-4 shrink-0 text-navy-500" />
-          <span>
-            {t('cms.autoTranslate', { languages: otherLocales.map((l) => TAG_LABEL[l]).join(', ') })}
-          </span>
+          <span>Vertalen naar andere talen</span>
           {autoTranslate && (
             <span className="ml-auto rounded bg-gold-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold-700">
               {t('cms.aiLabel')}
@@ -305,11 +333,12 @@ export function TextEditModal({
         </label>
         {autoTranslate && <fieldset className="space-y-2 rounded-lg border p-3 text-sm">
           <legend>Vertalen met ChatGPT</legend>
-          <p className="text-xs text-navy-500">Selecteer talen. Bestaande vertalingen worden alleen met uw expliciete selectie vervangen; zelf bewerkte teksten blijven behouden.</p>
+          <p className="text-xs text-navy-500">Selecteer talen en vertaal. Controleer daarna de taaltabs. Zelf bewerkte teksten blijven behouden; opslaan en publiceren blijven aparte stappen.</p>
           {otherLocales.map(tag => <label key={tag} className="mr-4 inline-flex items-center gap-2">
             <input type="checkbox" disabled={busy} checked={selectedLocales.includes(tag)} onChange={e => setSelectedLocales(current => e.target.checked ? [...current, tag] : current.filter(value => value !== tag))} />
             {TAG_LABEL[tag]}{base[tag] ? ' (bestaand)' : ''}
           </label>)}
+          <div><Button variant="outline" disabled={busy || aiPending || !values[active]?.trim() || !selectedLocales.some(tag => tag !== active && (values[tag] ?? '') === (base[tag] ?? ''))} onClick={() => void translateDraft()}>{translating ? t('cms.translating') : 'Vertalen'}</Button></div>
         </fieldset>}
 
         <p className="text-xs text-navy-400">{t('cms.localeHint')}</p>
@@ -1116,6 +1145,7 @@ export function GlobalSettingsModal({
   const [saving, setSaving] = React.useState(false);
   const [loading, setLoading] = React.useState(true);
   const [failed, setFailed] = React.useState(false);
+  const headerCtaFallback = t('yardPricing.winterstalling');
   const defaults = React.useRef(fallbackValues);
   defaults.current = fallbackValues;
 
@@ -1137,7 +1167,8 @@ export function GlobalSettingsModal({
         const raw = settings[def.key] ?? defaults.current?.[def.key];
         if (def.perLocale) {
           nextMaps[def.key] = Object.fromEntries(editorLocales.map(tag => [
-            tag, typeof raw === 'string' ? raw : raw?.[tag] ?? (def.key === 'header.cta.label' ? 'Stalling' : ''),
+            tag, typeof raw === 'string' ? raw : raw?.[tag] ??
+              (def.key === 'header.cta.label' && tag === localeTag ? headerCtaFallback : ''),
           ]));
         } else {
           nextStrings[def.key] = typeof raw === 'string' ? raw : def.placeholder ?? '';
@@ -1149,7 +1180,7 @@ export function GlobalSettingsModal({
     }).catch(() => { if (!cancelled) setFailed(true); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [open, localeTag, editorLocales]);
+  }, [open, localeTag, editorLocales, headerCtaFallback]);
 
   const onSave = async () => {
     setSaving(true);

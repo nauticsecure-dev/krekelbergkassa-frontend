@@ -1499,6 +1499,34 @@ export const adminService = {
 };
 
 export const portalService = {
+  logout() {
+    return api('/v1/portal/logout', { method: 'POST', portalAuth: true, auth: false });
+  },
+  async boatDocuments(id: string) {
+    const response = await api<{ documents: Array<{ id: string; filename: string; category: string }> }>('/v1/portal/boats/' + id + '/documents', { portalAuth: true, auth: false });
+    if (!response || !Array.isArray(response.documents)) {
+      throw Object.assign(new Error('Invalid boat document response.'), { status: 502 });
+    }
+    return response;
+  },
+  uploadBoatDocument(id: string, file: File, category: string) {
+    const body = new FormData(); body.append('file', file); body.append('category', category);
+    return api('/v1/portal/boats/' + id + '/documents', { method: 'POST', body, portalAuth: true, auth: false });
+  },
+  boatDocument(id: string, file: string) {
+    return api<Blob>('/v1/portal/boats/' + id + '/documents/' + file, { portalAuth: true, auth: false });
+  },
+  updateProfile(body: Record<string, unknown>) {
+    return api('/v1/portal/me', { method: 'PUT', body, portalAuth: true, auth: false });
+  },
+  saveBoat(body: Record<string, unknown>, id?: string) {
+    return api<PortalBoat>('/v1/portal/boats' + (id ? '/' + encodeURIComponent(id) : ''), {
+      method: id ? 'PUT' : 'POST', body, portalAuth: true, auth: false,
+    });
+  },
+  signedContract(id: string) {
+    return api<Blob>('/v1/portal/contracts/' + encodeURIComponent(id) + '/signed-pdf', { portalAuth: true, auth: false });
+  },
   me() {
     return api<PortalMe>('/v1/portal/me', { portalAuth: true, auth: false });
   },
@@ -1762,6 +1790,9 @@ export const appointmentsService = {
     });
   },
   // Trello #99: drag/drop reschedule + resize.
+  schedulePlan(id: string) {
+    return api<{ hash: string; tasks: Array<{ id: string; title: string; status: string; start: string | null; employee: string | null }>; work_orders: Array<{ id: string; title: string; status: string; start: string | null; employee: string | null }> }>(`/v1/appointments/${id}/schedule-plan`);
+  },
   schedule(
     id: string,
     payload: {
@@ -1770,6 +1801,7 @@ export const appointmentsService = {
       duration_minutes?: number;
       staff_note?: string;
       notify_customer?: boolean;
+      linked_schedule_hash?: string;
     }
   ) {
     return api<Appointment>(`/v1/appointments/${id}/schedule`, {
@@ -1809,6 +1841,7 @@ export const appointmentsService = {
 };
 
 export interface BookingQuoteLine {
+  product_name?: string;
   quantity?: number;
   included_quantity?: number;
   billable_quantity?: number;
@@ -1853,6 +1886,8 @@ export const bookingService = {
         length_cm: params.length_cm,
         'service_codes[]': params.service_codes,
         ...(params.options?.direction ? { 'options[direction]': params.options.direction } : {}),
+        ...(params.options?.width_cm ? { 'options[width_cm]': params.options.width_cm } : {}),
+        ...(params.options?.weight_kg ? { 'options[weight_kg]': params.options.weight_kg } : {}),
         ...Object.fromEntries(Object.entries(params.options?.quantities ?? {}).map(([code, count]) => ['options[quantities][' + code + ']', count])),
       },
     });

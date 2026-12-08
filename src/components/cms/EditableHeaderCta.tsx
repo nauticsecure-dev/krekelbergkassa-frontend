@@ -5,14 +5,14 @@ import { ArrowRight, Pencil } from 'lucide-react';
 import { buttonClassName } from '@/components/ui/Button';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms, useCmsEditorOpen } from './CmsProvider';
-import { GlobalSettingsModal } from './CmsModals';
+import { GlobalSettingsModal } from './LazyCmsModals';
 import { headerHref } from './header-destination';
 
 export function EditableHeaderCta({ mobile = false }: { mobile?: boolean }) {
   const { isCmsEditing, getGlobal, localeTag } = useCms();
   const { locale, t } = useIntl();
   const [open, setOpen] = useCmsEditorOpen();
-  const label = getGlobal('header.cta.label', 'Stalling');
+  const label = getGlobal('header.cta.label', t('yardPricing.winterstalling'));
   const href = headerHref(getGlobal('header.cta.path', 'diensten/winterstalling'), locale);
   const pathSource = { 'data-cms-key': 'header.cta.path', 'data-cms-field-id': 'settings.header.cta.path',
     'data-cms-source': 'company_settings', 'data-cms-locale': localeTag };
@@ -23,7 +23,7 @@ export function EditableHeaderCta({ mobile = false }: { mobile?: boolean }) {
   return <>
     {isCmsEditing ? <button {...pathSource} type="button" data-cms-edit className={className} aria-label={t('cms.editCta')}
       onClick={() => setOpen(true)}>{contents}</button>
-      : <Link {...pathSource} className={className} href={href}>{contents}</Link>}
+      : <Link prefetch={false} {...pathSource} className={className} href={href}>{contents}</Link>}
     <GlobalSettingsModal open={open} onClose={() => setOpen(false)} headerOnly />
   </>;
 }

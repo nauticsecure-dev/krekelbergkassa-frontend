@@ -5,9 +5,10 @@ import { Pencil } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms, useCmsEditorOpen } from './CmsProvider';
-import { TextEditModal } from './CmsModals';
+import { TextEditModal } from './LazyCmsModals';
 import { fieldSource } from './field-source';
 import { hasRichText, isRichField, safeRichHtml } from './rich-text';
+import { unsupportedStaticVariables } from './static-copy';
 
 type AsTag = keyof React.JSX.IntrinsicElements;
 
@@ -94,7 +95,8 @@ export function EditableText({
   }, [isCmsEditing]);
 
   const fallbackText = React.useMemo(() => childrenToText(children), [children]);
-  const stored = getContentBlock(blockKey)?.value;
+  const candidate = getContentBlock(blockKey)?.value;
+  const stored = candidate && unsupportedStaticVariables(blockKey, candidate).length ? undefined : candidate;
   const source = fieldSource(blockKey, localeTag, getContentBlock(blockKey), canEdit);
   // Catalogue translations can reach this field through its translated fallback.
   const richValue = stored ?? (typeof children === 'string' ? children : '');

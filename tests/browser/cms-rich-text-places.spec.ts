@@ -56,6 +56,7 @@ test('HISWA description uses shared formatting and AI while its heading stays pl
   await input.press('ControlOrMeta+A');
   await dialog.getByRole('button', { name: 'Vet', exact: true }).click();
   await expect(input.locator('b, strong')).toHaveText('Veilig en zorgvuldig');
+  expect(await page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))).toBe(true);
   await expect(dialog.getByRole('button', { name: /Verbeter met ChatGPT/ })).toBeVisible();
 });
 
@@ -76,6 +77,7 @@ test('FAQ answers share formatting, preview and proposal review without changing
   await dialog.getByRole('button', { name: /Maak tekst netjes/ }).click();
   await dialog.getByRole('button', { name: '✓ Toepassen', exact: true }).click();
   await expect(answer.locator('h3')).toHaveText('Kranen');
+  expect(await page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })))).toBe(true);
   await expect(dialog.getByRole('textbox', { name: 'Vraag 1', exact: true })).toHaveValue('Kan mijn boot op de kant?');
   await dialog.getByRole('button', { name: 'Voorbeeld', exact: true }).click();
   await expect(dialog.getByRole('heading', { name: 'Kranen', exact: true })).toBeVisible();

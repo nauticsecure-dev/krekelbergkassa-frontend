@@ -97,7 +97,7 @@ function start(executable, args, cwd, logName) {
 }
 
 async function ready(child, probe, description) {
-  const deadline = Date.now() + 180_000;
+  const deadline = Date.now() + Number(process.env.POS_BROWSER_START_TIMEOUT_MS || 180_000);
   while (child.exitCode === null && Date.now() < deadline) {
     try {
       if (await probe()) return;
@@ -185,10 +185,36 @@ try {
   const args = ['node_modules/@playwright/test/cli.js', 'test', '--config', 'playwright.pos-browser.config.ts'];
   if (raceOnly) {
     args.push('--grep', 'concurrent MySQL');
-  } else {
+  } else if (process.env.POS_BROWSER_TEST_GREP) {
+    args.push('--grep', process.env.POS_BROWSER_TEST_GREP);
+  }
+  if (!raceOnly) {
     console.log('Starting the POS frontend.');
     const next = start(process.execPath, ['scripts/isolated-next-server.cjs', String(webPort)], frontend, 'next.log');
     await ready(next, health(env.FRONTEND_URL + '/en/admin/kassa', { Cookie: 'krek_session=warmup' }), 'Next.js');
+    if (process.env.POS_BROWSER_FOCUSED === '1') {
+      // Compile the invoice detail layout before recording the financial actions.
+      const seeded = JSON.parse(env.POS_BROWSER_FIXTURES);
+      const response = await fetch(env.FRONTEND_URL + '/en/admin/facturen/' + seeded.product, {
+        headers: { Cookie: 'krek_session=warmup' }, signal: AbortSignal.timeout(180_000),
+      });
+      await response.arrayBuffer();
+      assert.equal(response.status, 200, 'Invoice detail compilation failed');
+    }
+    if (process.env.POS_BROWSER_FULL_FINANCE === '1') {
+      // Finish the development compiler's shared layout updates before the
+      // browser records navigation. Runtime/API errors are still asserted.
+      for (const route of ['financieel', 'facturen', 'facturen/nieuw', 'facturen/nieuw/handmatig',
+        'betalingen', 'verkopen', 'producten', 'product-groepen', 'leveranciers', 'facturen/import',
+        'facturen/templates', 'instellingen', 'kassa/analytics', 'kassa/dagafsluiting']) {
+        console.log('Compiling finance route: ' + route);
+        const response = await fetch(env.FRONTEND_URL + '/en/admin/' + route, {
+          headers: { Cookie: 'krek_session=warmup' }, signal: AbortSignal.timeout(180_000),
+        });
+        await response.arrayBuffer();
+        assert.equal(response.status, 200, 'Finance route compilation failed: ' + route);
+      }
+    }
   }
   console.log('Running Playwright.');
   const playwright = start(process.execPath, args, frontend, 'playwright.log');

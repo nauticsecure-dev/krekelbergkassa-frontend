@@ -202,6 +202,7 @@ for(const row of pages) {
  if(row.permissions.ui===pending||row.permissions.backend===pending)row.gaps.push('Full button/action/entity permission matrix remains open.');
 }
 const environmentProblems=[];
+if (!reports.length) environmentProblems.push('No retained admin browser JSON reports are available in this checkout. Zero credited passes means evidence is unavailable locally; it does not invalidate historical runs or establish new failures. Restore the original reports or rerun the suites before relying on historical coverage counts.');
 if(fs.existsSync(initialLog) && /memory allocation|out of memory|paging file/i.test(fs.readFileSync(initialLog,'utf8'))) environmentProblems.push('Initial broad browser run exhausted host memory. Later frozen-source runs supplied completed reports; earlier partial logs remain in attempt history.');
 for(const file of fs.readdirSync(directory).filter(file=>/^batch-\d+\.txt$/.test(file))) if(!fs.existsSync(`${directory}/${file.replace('.txt','-results.json')}`)) environmentProblems.push(`${file}: no completed JSON report; no scenario coverage credited.`);
 const images=[];
@@ -424,4 +425,34 @@ markdown+='\n## Copy review decisions\n\nExact candidate decisions and reasons: 
 markdown+='\n## Localization limits\n\nFrench shell, dashboard, customer, boat and pricing copy includes reviewed translations. The browser suite generates NL/EN/DE/FR 503 smoke scenarios for every route in the inventory. A passing smoke scenario verifies the URL, document language, absence of raw keys in main content and layout at 390/1280/1536px. Workflow evidence for populated data, dialogs and validation is recorded separately. `artifacts/admin-audit/i18n.json` retains the remaining copy candidates.\n';
 const recovered=executed.filter(test=>test.status==='passed'&&test.history?.some(attempt=>attempt.status!=='passed'));
 if(recovered.length)markdown+='\n## Rechecked failures\n\nEarlier failures are retained in the JSON attempt history and original reports. Latest results are shown in the route matrix.\n\n'+recovered.map(test=>`- ${test.title}: passed on recheck; earlier report(s): ${test.history.filter(item=>item.status!=='passed').map(item=>`[${path.basename(item.report)}](${item.report})`).join(', ')}.`).join('\n')+'\n';
+// Refreshing the inventory/report does not rerun the retained browser evidence.
+const unclassifiedActions = actions.filter(action => action.classification === 'needs review').length;
+markdown = markdown.replace(/## Open release gaps\n[\s\S]*?(?=\n## |$)/, `## Open release gaps
+
+All six gaps remain open. This report refreshes source and copy counts; retained browser/backend results are historical evidence, not a fresh workflow run.
+
+### Page-specific regression coverage
+
+The current source contains ${pages.length} admin routes. Applicable CRUD, validation, loading, empty, error, modal and detail scenarios remain pending or partial in the route matrix. Intercepted HTTP smoke tests do not establish these workflows or database persistence.
+
+### Action-level permissions
+
+The source inventory contains ${actions.length} action candidates, with ${unclassifiedActions} awaiting classification. Each applicable action requires independent UI visibility, direct API denial and authorized execution evidence. Selected customer, boat, supplier, product and pricing evidence does not close the remaining obligations.
+
+### Responsive workflows
+
+Selected custom-grid workflows have populated checks at 390, 1280 and 1536px, including both desktop sidebar states where applicable; see [layout policy](ADMIN_LAYOUT_PATTERNS.md). Equivalent checks with realistic data remain pending for other forms, tables, modals and detail views.
+
+### Browser localization
+
+Retained four-locale 503 smoke evidence covers ${smokeWithViewports} of ${pages.length * locales.length} route–locale combinations. This verifies a subset of error and viewport behavior. Localized populated content, dialogs, validation, empty and error states require broader route-level coverage.
+
+### Copy classification
+
+The fresh audit checked ${copyAudit.callCount} translation calls: ${copyAudit.missing.length} missing/empty entries and ${copyAudit.unresolved.length} unresolved runtime patterns. It records ${copyAudit.reviewSummary.intentional} intentional decisions, ${copyAudit.reviewSummary.translate} outstanding translate decisions and ${copyAudit.reviewSummary.unreviewed} unreviewed candidates. Strict-copy remains ${copyAudit.reviewSummary.translate || copyAudit.reviewSummary.unreviewed || copyAudit.missing.length ? 'failing' : 'passing'}. Every remaining candidate requires a copy decision or fix; see [candidate evidence](artifacts/admin-audit/i18n.json).
+
+### Live mutation persistence
+
+Selected isolated Laravel/Next browser tests cover customer, boat, supplier, supplier-mapping and shortcut mutations. Remaining applicable mutations require UI execution, Laravel response, persisted readback and browser reload evidence. Deployed-environment persistence remains unverified.
+`);
 fs.writeFileSync('ADMIN_VERIFICATION.md',markdown);

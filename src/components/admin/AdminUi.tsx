@@ -390,7 +390,7 @@ export function AdminQuickAction({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-3 rounded-xl border border-navy-100 bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-sm"
+      className="group flex min-w-0 items-center gap-3 rounded-xl border border-navy-100 bg-white p-3.5 transition hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-sm"
     >
       <span
         className={cn(

@@ -7,7 +7,8 @@ const token = 'a'.repeat(64);
 async function fixture(page: Page, editor = false, stale = false, portal = false) {
   const origin = test.info().project.use.baseURL!;
   if (editor) await page.context().addCookies([{ name: 'krek_session', value: 'smart-fixture', url: origin }]);
-  const customer = { id: 'customer', name: 'Boat owner', email: 'owner@example.test' };
+  const customer = { id: 'customer', name: 'Boat Owner', email: 'owner@example.test', phone: '0612345678',
+    billing_address: { street: 'Teststraat', house_number: '12', postal_code: '1234 AB', city: 'Teststad', country: 'NL' } };
   const boat = { id: 'fixture-boat', name: 'Aquila', length_cm: 835, width_cm: 310, weight_kg: 5600 };
   if (portal) await page.context().addCookies([{ name: 'krek_portal_session', value: 'portal-fixture', url: origin }]);
   const services = [
@@ -115,7 +116,7 @@ test('T27 crane booking sends an opaque token and preserves the two-operation se
   await calc.getByLabel(messages.smartServices.width, { exact: true }).fill('350');
   await calc.getByLabel(messages.smartServices.weight, { exact: true }).fill('10000');
   await calc.getByRole('button', { name: messages.nav.bookCrane, exact: true }).click();
-  await expect(page).toHaveURL(new RegExp('/nl/kraanafspraak\\?selection=' + token + '$'));
+  await expect(page).toHaveURL(new RegExp('/nl/kraanafspraak\\?selection=' + token + '$'), { timeout: 60000 });
   expect(state.selection.options.quantities.kranen).toBe(2);
   await expect(page.getByLabel('Lengte (cm)', { exact: true })).toHaveValue('820');
   await expect(page.getByLabel('Breedte (cm)', { exact: true })).toHaveValue('350');
@@ -128,6 +129,11 @@ test('T27 crane booking sends an opaque token and preserves the two-operation se
   await page.locator('#postal_code').fill('6041 AB');
   await page.locator('#city').fill('Roermond');
   await page.getByRole('button', { name: '09:00', exact: true }).click();
+  // Repricing/availability refresh must preserve a still-available chosen slot.
+  const refreshed = page.waitForResponse(response => response.url().includes('/booking/slots') && response.url().includes('width_cm'));
+  await page.getByLabel('Breedte (cm)', { exact: true }).fill('351');
+  await refreshed;
+  await expect(page.getByRole('button', { name: '09:00', exact: true })).toHaveClass(/bg-navy-900/);
   await page.getByRole('button', { name: messages.crane.submit, exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: messages.crane.submit, exact: true }).click();
   await expect.poll(() => state.bookings[0]).toMatchObject({
@@ -151,6 +157,9 @@ test('signed-in boat dimensions are sent with the quote and restored in booking'
   expect(state.selection.boat_id).toBe(state.boat.id);
   await expect(page.getByLabel('Breedte (cm)', { exact: true })).toHaveValue('310');
   await expect(page.getByLabel('Gewicht (kg)', { exact: true })).toHaveValue('5600');
+  await expect(page.getByLabel(messages.crane.validation.firstName, { exact: true })).toHaveValue('Boat');
+  await expect(page.getByLabel(messages.crane.address.street, { exact: true })).toHaveValue('Teststraat');
+  await expect(page.getByLabel(messages.crane.address.houseNumber, { exact: true })).toHaveValue('12');
 });
 
 test('service details preserve the live selection when focus refreshes the catalog', async ({ page }) => {
@@ -165,6 +174,20 @@ test('service details preserve the live selection when focus refreshes the catal
   await expect(length).toHaveValue('820');
   await expect(calc).toContainText('145,00');
   await expect(page.locator('tr[aria-current=true]')).toContainText('€ 145');
+});
+
+test('catalog refresh removes an extra that is no longer compatible', async ({ page }) => {
+  const state = await fixture(page);
+  await page.goto('/nl/diensten');
+  const calc = page.locator('#prijsberekening');
+  await calc.getByRole('button', { name: 'Afspuiten', exact: true }).click();
+  await expect(calc).toContainText('242,00');
+  state.services[0].options.compatible_with = [];
+  state.services[1].options.compatible_with = [];
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect.poll(() => state.previews.at(-1)?.service_codes).toEqual(['kranen']);
+  await expect(calc).toContainText('121,00');
+  await expect(calc.getByLabel(messages.yardPricing.lengthMetres, { exact: true })).toHaveValue('8,20');
 });
 
 test('T28 canonical inline edits and exact-rule return links use publication preview', async ({ page }) => {

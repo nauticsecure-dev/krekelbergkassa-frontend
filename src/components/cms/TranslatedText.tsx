@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms, useCmsEditorOpen } from './CmsProvider';
-import { TextEditModal } from './CmsModals';
+import { TextEditModal } from './LazyCmsModals';
 import { fieldSource } from './field-source';
 import { hasRichText, isRichField, safeRichHtml } from './rich-text';
 

@@ -1,4 +1,5 @@
 "use client";
+import { DeferredSection } from '@/components/site/DeferredSection';
 
 import Link from "next/link";
 import {
@@ -77,7 +78,7 @@ export default function HomePage() {
   useRegisterCmsPage(CMS_PAGE);
 
   return (
-    <>
+    <div className="public-home">
       {/* ---------- Hero ---------- */}
       <section className="relative isolate overflow-hidden bg-navy-950">
         <div className="absolute inset-0 overflow-hidden">
@@ -85,7 +86,7 @@ export default function HomePage() {
             blockKey="home.hero.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/werf-hero.webp"
-            alt="Krekelberg Nautic jachtwerf"
+            alt={t("mediaAlt.yard")}
             className="h-full w-full"
           />
         </div>
@@ -158,7 +159,7 @@ export default function HomePage() {
       </section> */}
 
       {/* ---------- Diensten grid ---------- */}
-      <section className="container-wide py-20">
+      <DeferredSection>{() => <section className="container-wide py-20">
         <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <Badge tone="gold" className="mb-3">
@@ -248,16 +249,16 @@ export default function HomePage() {
             }
 
             return (
-              <Link key={s.key} href={`/${locale}${s.href}`}>
+              <Link prefetch={false} key={s.key} href={`/${locale}${s.href}`}>
                 {card}
               </Link>
             );
           })}
         </div>
-      </section>
+      </section>}</DeferredSection>
 
       {/* ---------- Werfactiviteiten feature row ---------- */}
-      <section className="bg-white py-20">
+      <DeferredSection>{() => <section className="bg-white py-20">
         <div className="container-wide grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
           <div className="relative">
             <div className="aspect-[5/4] w-full overflow-hidden rounded-2xl shadow-elev">
@@ -265,7 +266,7 @@ export default function HomePage() {
                 blockKey="home.werf.image"
                 page={CMS_PAGE}
                 fallbackSrc="/img/krek/boot-kranen.webp"
-                alt="Boot kranen op de werf van Krekelberg Nautic"
+                alt={t("mediaAlt.boatLift")}
                 className="h-full w-full"
               />
             </div>
@@ -344,10 +345,10 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}</DeferredSection>
 
       {/* ---------- Verkoop uw boot (Schepenkring) ---------- */}
-      <section className="container-wide py-20">
+      <DeferredSection>{() => <section className="container-wide py-20">
         <div className="overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-card">
           <div className="grid gap-0 lg:grid-cols-[1.1fr_1fr]">
             <div className="relative aspect-[5/3] overflow-hidden lg:aspect-auto">
@@ -357,7 +358,7 @@ export default function HomePage() {
                   blockKey="home.sale.image"
                   page={CMS_PAGE}
                   fallbackSrc="/img/krek/verkoop-schip.webp"
-                  alt="Boot te koop via Krekelberg Nautic"
+                  alt={t("mediaAlt.boatForSale")}
                   className="h-full w-full"
                 />
               </div>
@@ -380,7 +381,7 @@ export default function HomePage() {
               </div>
               <div className="mt-6 grid grid-cols-3 gap-3">
                 <Mini big="60+" label={t("home.sale.statShips")} />
-                <Mini big="3-6 mnd" label={t("home.sale.statTime")} />
+                <Mini big={`3-6 ${{ nl: 'mnd', en: 'months', de: 'Mon.', fr: 'mois' }[locale]}`} label={t("home.sale.statTime")} />
                 <Mini big="100%" label={t("home.sale.statTrust")} />
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
@@ -409,17 +410,17 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}</DeferredSection>
 
       {/* ---------- Contact ---------- */}
-      <section className="container-wide pb-20">
+      <DeferredSection>{() => <section className="container-wide pb-20">
         <Card className="overflow-hidden p-0">
           <div className="aspect-[16/10] w-full overflow-hidden">
             <EditableImage
               blockKey="home.contact.image"
               page={CMS_PAGE}
               fallbackSrc="/img/krek/jachthaven.webp"
-              alt="Jachthaven Krekelberg Nautic Roermond"
+              alt={t("mediaAlt.marina")}
               className="h-full w-full"
             />
           </div>
@@ -464,10 +465,10 @@ export default function HomePage() {
             </div>
           </div>
         </Card>
-      </section>
+      </section>}</DeferredSection>
 
       {/* ---------- Final CTA strip ---------- */}
-      <section className="container-wide pb-24">
+      <DeferredSection>{() => <section className="container-wide pb-24">
         <div className="relative overflow-hidden rounded-2xl bg-navy-950 px-8 py-12 text-white sm:px-12">
           <div className="absolute inset-0 opacity-25">
             <EditableImage
@@ -522,8 +523,8 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </section>}</DeferredSection>
+    </div>
   );
 }
 

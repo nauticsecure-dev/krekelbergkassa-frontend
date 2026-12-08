@@ -5,7 +5,8 @@ import { api } from '@/lib/api';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms } from './CmsProvider';
 import { getApiErrorMessage } from '@/lib/api-error';
-import { CmsProseField } from './CmsProseField';
+import { CmsProseField } from './LazyCmsProseField';
+import { useDraftUnloadProtection } from './useDraftUnloadProtection';
 
 type Question = { cat: string; q: string; a: string; order?: number; active?: boolean };
 
@@ -21,6 +22,7 @@ export function FaqContentEditor({ defaults, onSaved }: { defaults: Question[]; 
   const [error, setError] = useState('');
   const [pending, setPending] = useState<Record<number, boolean>>({});
   const aiPending = Object.values(pending).some(Boolean);
+  useDraftUnloadProtection(open && (aiPending || JSON.stringify(questions) !== base));
   if (!isCmsEditing) return null;
   async function load() {
     setBusy(true); setError(''); setPending({});

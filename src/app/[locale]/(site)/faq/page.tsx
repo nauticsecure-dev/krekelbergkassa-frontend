@@ -219,7 +219,7 @@ export default function FaqPage() {
                   <Mail className="h-4 w-4" /> <CompanyText field="email" />
                 </EditSafeLink>
               </div>
-              <Link href="#" className="mt-5 block">
+              <Link prefetch={false} href="#" className="mt-5 block">
                 <Button
                   variant="gold"
                   size="md"
@@ -300,7 +300,7 @@ export default function FaqPage() {
               <TranslatedText textKey={"faq.readyDesc"} />
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/${locale}/contact`}>
+              <Link prefetch={false} href={`/${locale}/contact`}>
                 <Button
                   variant="gold"
                   size="lg"

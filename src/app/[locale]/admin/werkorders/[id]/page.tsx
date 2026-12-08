@@ -949,6 +949,8 @@ export default function WorkOrderDetailPage() {
               type="number"
               inputMode="decimal"
               value={completeHours}
+              min="0"
+              step="any"
               onChange={(e) => setCompleteHours(e.target.value)}
               placeholder="0.00"
             />

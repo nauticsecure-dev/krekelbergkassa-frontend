@@ -1,4 +1,5 @@
 'use client';
+import { AppointmentServiceEditor } from './AppointmentServiceEditor';
 
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { tEnum } from '@/i18n/admin-enums';
@@ -302,11 +303,18 @@ function AppointmentsSchedulerPage({ embedded = false }: { embedded?: boolean })
         });
         return;
       }
+      const plan = await appointmentsService.schedulePlan(change.id);
+      const affected = [...plan.tasks, ...plan.work_orders];
+      if (affected.length && !window.confirm(`Afspraak en gekoppeld werk verplaatsen naar ${startDate} ${formatLocalTime(change.start)}?\nDe onderlinge tijden en statussen blijven behouden.\n\n${affected.map(item => `${item.title} · ${item.status} · ${item.start ?? 'Geen tijd'} · ${item.employee ?? 'Niet toegewezen'}`).join('\n')}`)) {
+        change.revert();
+        return;
+      }
       await appointmentsService.schedule(change.id, {
         date: startDate,
         start_time: formatLocalTime(change.start),
         duration_minutes: duration,
-        notify_customer: false,
+        notify_customer: true,
+        linked_schedule_hash: plan.hash,
         staff_note: 'Verplaatst via afsprakenplanning.',
       });
       push({ tone: 'success', title: t('adminNew.appointments.toasts.moved') });
@@ -519,6 +527,7 @@ function AppointmentsSchedulerPage({ embedded = false }: { embedded?: boolean })
         deciding={confirm.loading || reject.loading}
         onReject={onReject}
         onRetryEmail={onRetryEmail}
+        onServicesSaved={refresh}
         dateLocale={dateLocale}
         onClose={() => {
           setSelectedId(null);
@@ -564,6 +573,7 @@ function AppointmentDetailModal({
   deciding,
   onReject,
   onRetryEmail,
+  onServicesSaved,
   dateLocale,
   onClose,
   onConfirm,
@@ -575,6 +585,7 @@ function AppointmentDetailModal({
   deciding: boolean;
   onReject: (id: string, reason: string) => void;
   onRetryEmail: (id: string, emailId: number, resend: boolean) => void;
+  onServicesSaved: () => Promise<void>;
   dateLocale: string;
   onClose: () => void;
   onConfirm: (id: string, amounts: ApprovalAmounts) => void;
@@ -641,6 +652,7 @@ function AppointmentDetailModal({
               </div>
             ) : null}
           </dl>
+          {isPending && can('planning.manage') && !appointment.price_snapshot?.quotation_id && <AppointmentServiceEditor key={appointment.id} id={appointment.id} date={appointment.appointment_date.slice(0, 10)} selected={appointment.service_codes ?? []} saved={() => { void onServicesSaved(); onClose(); }} />}
           {appointment.photo_ids?.filter((photo): photo is string => typeof photo === 'string' && /^https?:\/\//i.test(photo)).map((photo, index) => (
             <a key={photo} className="mt-2 block text-sm underline" href={photo} target="_blank" rel="noreferrer"><TranslatedText textKey="siteCopy.77dd28617b3c573b" fallbackText={"Foto"} />{' '}{index + 1}</a>
           ))}

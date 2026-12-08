@@ -30,10 +30,14 @@ import { useIntl } from '@/i18n/IntlProvider';
 import { BoatPhoto } from '@/components/portal/BoatPhoto';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { useBoatPhotoVersion } from '@/lib/hooks/useBoatPhotoVersion';
+import { BoatDetailsForm } from '@/components/portal/BoatDetailsForm';
+import { BoatDocuments } from '@/components/portal/BoatDocuments';
 
 export default function PortalBoatsPage() {
   const { t, locale } = useIntl();
   const [selected, setSelected] = React.useState<PortalBoat | null>(null);
+  const [editing, setEditing] = React.useState(false);
+  const [adding, setAdding] = React.useState(false);
 
   const photoVersion = useBoatPhotoVersion();
   const boats = useQuery([photoVersion], () => portalService.boats());
@@ -104,9 +108,12 @@ export default function PortalBoatsPage() {
           description={t('adminNew.portal.boats.listOverview')}
           icon={Ship}
           action={
+            <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" onClick={() => setAdding(true)}>{t('portalAccount.addBoat')}</Button>
             <Link href={`/${locale}/kraanafspraak`}>
               <Button variant="gold" size="sm">{<TranslatedText textKey={'adminNew.portal.boats.planService'} />}</Button>
             </Link>
+            </div>
           }
         >
         {boats.loading ? (
@@ -130,7 +137,7 @@ export default function PortalBoatsPage() {
               <button
                 key={boat.id}
                 type="button"
-                onClick={() => { setPhotoError(undefined); setSelected(boat); }}
+                onClick={() => { setPhotoError(undefined); setEditing(false); setSelected(boat); }}
                 className="group overflow-hidden rounded-xl2 border border-navy-100 bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-elev"
               >
                 <div className="relative aspect-[16/10]">
@@ -169,6 +176,7 @@ export default function PortalBoatsPage() {
               subtitle={selected.registration_number || t('adminNew.portal.boats.noRegistration')}
             />
             <PortalModalBody>
+              {editing ? <BoatDetailsForm key={selected.id} boat={selected} onCancel={() => setEditing(false)} onSaved={async updated => { await boats.refetch(); setSelected(updated); setEditing(false); }} /> : <Button variant="outline" onClick={() => setEditing(true)}>{t('portalAccount.editBoat')}</Button>}
               <div className="aspect-[16/7] overflow-hidden rounded-xl">
                 <BoatPhoto boat={selected} />
               </div>
@@ -202,6 +210,7 @@ export default function PortalBoatsPage() {
                   },
                 ]}
               />
+              <BoatDocuments key={selected.id} id={selected.id} />
             </PortalModalBody>
             <PortalModalFooter>
               <Button variant="outline" onClick={() => setSelected(null)}>
@@ -216,6 +225,10 @@ export default function PortalBoatsPage() {
             </PortalModalFooter>
           </>
         ) : null}
+      </Modal>
+      <Modal open={adding} onClose={() => setAdding(false)} size="lg">
+        <PortalModalHeader title={t('portalAccount.addBoat')} />
+        <PortalModalBody><BoatDetailsForm onCancel={() => setAdding(false)} onSaved={async () => { await boats.refetch(); setAdding(false); }} /></PortalModalBody>
       </Modal>
     </>
   );

@@ -1,5 +1,5 @@
 // Krekelberg PWA service worker
-const VERSION = 'krek-v2';
+const VERSION = 'krek-v3';
 const APP_SHELL = '/offline';
 const STATIC_ASSETS = [
   '/manifest.webmanifest',
@@ -18,9 +18,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k.startsWith('krek-') && k !== VERSION).map((k) => caches.delete(k)))
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -50,14 +49,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static assets
-  if (url.pathname.startsWith('/_next/static') || url.pathname.startsWith('/icons')) {
+  // Next owns chunk caching through content hashes and HTTP headers. Never
+  // retain mutable development chunks or failed chunk responses in Cache Storage.
+  if (url.pathname.startsWith('/_next/')) return;
+
+  // Stale-while-revalidate for icons only.
+  if (url.pathname.startsWith('/icons/')) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const network = fetch(request)
           .then((res) => {
-            const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put(request, copy)).catch(() => null);
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(VERSION).then((c) => c.put(request, copy)).catch(() => null);
+            }
             return res;
           })
           .catch(() => cached);

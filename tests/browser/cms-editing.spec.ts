@@ -98,7 +98,7 @@ test('linked text can be typed into, saved and previewed; CTA surface opens its 
 test('certification badge without stored content shows 1976 and can be edited at every breakpoint', async ({ page }) => {
   await editorSession(page);
   await page.goto('/en');
-  const badge = page.locator('[data-cms-badge="home.werf.cert"]');
+  const badge = page.locator('[data-cms-badge="home.werf.cert"]').filter({ visible: true });
   await expect(badge).toContainText('HISWA · 1976');
   await expect(badge.locator('[data-cms-edit]')).toHaveCount(0);
   await page.getByRole('button', { name: messages.enterEdit, exact: true }).click();
@@ -164,7 +164,7 @@ test('certification badge saves both lines in every locale and reloads from the 
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/en');
-  const badge = page.locator('[data-cms-badge="home.werf.cert"]');
+  const badge = page.locator('[data-cms-badge="home.werf.cert"]').filter({ visible: true });
   await expect(badge).toBeVisible();
   await page.getByRole('button', { name: messages.enterEdit, exact: true }).click();
   await badge.getByRole('button', { name: messages.editCertificationBadge }).click();

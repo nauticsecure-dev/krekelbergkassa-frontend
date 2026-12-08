@@ -60,12 +60,14 @@ function isStandalone(): boolean {
 
 export function usePwaInstall() {
   const [, forceRender] = React.useReducer((x) => x + 1, 0);
+  const [ready, setReady] = React.useState(false);
   const [installed, setInstalled] = React.useState(false);
   const [platform, setPlatform] = React.useState<InstallPlatform>('unsupported');
   const [dismissed, setDismissed] = React.useState(false);
 
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
+    setReady(true);
 
     const ua = window.navigator.userAgent;
     if (/iPad|iPhone|iPod/.test(ua) && !/CriOS|FxiOS/.test(ua)) {
@@ -117,7 +119,9 @@ export function usePwaInstall() {
     setDismissed(true);
   }, []);
 
-  const canInstall = !!sharedPrompt;
+  // A prompt may arrive before React hydrates. Keep the first client render
+  // identical to SSR, then expose the already-captured prompt after mounting.
+  const canInstall = ready && !!sharedPrompt;
 
   // Show the install entry point only when installing is actually possible:
   // a captured prompt (Chrome/Edge desktop + Android), or iOS Safari which

@@ -3,11 +3,14 @@ import * as React from 'react';
 import { cmsService } from '@/lib/services';
 import { RichTextField } from './RichTextField';
 import { safeRichHtml } from './rich-text';
+import { proposalPreservesFacts } from './proposal-safety';
 
 const actions = [
   ['structure', 'Maak tekst netjes', 'Koppen, korte alinea’s en lijstjes'],
   ['improve', 'Maak tekst beter', 'Duidelijker en professioneler schrijven'],
   ['shorten', 'Maak korter', 'Overbodige tekst verwijderen'],
+  ['lengthen', 'Maak langer', 'Meer uitleg met behoud van alle bedrijfsfeiten'],
+  ['rewrite', 'Herschrijven', 'Een nieuwe formulering met dezelfde betekenis'],
   ['spelling', 'Spelling controleren', 'Spelling, grammatica en interpunctie'],
   ['seo', 'SEO verbeteren', 'Natuurlijke zoektermen en duidelijke koppen'],
 ] as const;
@@ -68,6 +71,9 @@ export function WritingAssistant({ value, locale, rich, disabled, onApply, onPen
       <div className="flex flex-wrap gap-3 text-sm">
         <button type="button" disabled={loading || disabled || !proposal.text.trim()} className="rounded bg-navy-900 px-3 py-2 text-white" onClick={() => {
           if (value !== proposal.original) { setError('De tekst is ondertussen gewijzigd. Kies Opnieuw om uw wijzigingen te behouden.'); return; }
+          if (!proposalPreservesFacts(proposal.original, proposal.text, rich)) {
+            setError('Het bewerkte voorstel wijzigt cijfers, contactgegevens, links of variabelen. Herstel deze voordat u toepast.'); return;
+          }
           onApply(proposal.text); setProposal(null); setError('');
         }}>✓ Toepassen</button>
         <button type="button" disabled={loading || disabled} onClick={() => void generate()}>↻ Opnieuw</button>

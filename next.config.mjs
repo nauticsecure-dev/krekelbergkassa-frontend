@@ -19,12 +19,14 @@ function publicBackendTarget(target) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  rewrites: async () => [
+  // Keep public metadata in <head> for every client, including no-JS readers.
+  htmlLimitedBots: /.*/,
+  rewrites: async () => ({ fallback: [
     {
       source: '/api/:path*',
       destination: `${backendPublic}/api/:path*`,
     },
-  ],
+  ] }),
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**' },

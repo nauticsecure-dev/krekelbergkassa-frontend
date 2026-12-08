@@ -142,7 +142,7 @@ for (const mobile of [false, true]) {
     expect(mobileSrc).toMatch(/^blob:/);
     expect(desktopSrc).not.toBe(mobileSrc);
     await dialog.getByRole('button', { name: cms.resetImageAdjustments, exact: true }).click();
-    await expect(desktop.locator('img')).toHaveCSS('filter', 'brightness(1) contrast(1) saturate(1)');
+    await expect(desktop.locator('img')).toHaveCSS('filter', 'none');
     await expect(dialog.getByRole('slider', { name: cms.zoom, exact: true })).toHaveValue('1');
     await expect(dialog.getByRole('slider', { name: cms.overlay, exact: true })).toHaveValue('0');
     await expect(phone.locator('img')).toHaveAttribute('src', mobileSrc!);

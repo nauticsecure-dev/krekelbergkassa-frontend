@@ -23,7 +23,7 @@ const variantClasses: Record<Variant, string> = {
   outline:
     'border border-navy-200 bg-white text-navy-800 hover:bg-navy-50 focus-visible:ring-navy-200',
   gold:
-    'bg-gold-500 text-white hover:bg-gold-600 focus-visible:ring-gold-300 shadow-sm',
+    'bg-gold-500 text-navy-950 hover:bg-gold-400 focus-visible:ring-gold-300 shadow-sm',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-300',
 };

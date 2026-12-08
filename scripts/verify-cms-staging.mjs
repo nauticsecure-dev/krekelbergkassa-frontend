@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { readRows, writeRows } from './lib/cms-manifests.mjs';
 import { scenarioFor } from './lib/cms-scenarios.mjs';
+import { mutationAdapter, recordPath } from './lib/cms-mutation-adapters.mjs';
 
 const frontend = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const backend = path.resolve(frontend, '../krekelbergkassa-backend');
@@ -153,7 +154,9 @@ try {
     report.routes.push(result);
     if (config.environment === 'local' &&
       ((config.onlyRoutes && !config.onlyRoutes.includes(row.route)) || (config.onlyRouteRoles && !config.onlyRouteRoles.includes(row.role)))) continue;
-    const scenario = scenarioFor(row, config);
+    let scenario;
+    try { scenario = scenarioFor(row, config); }
+    catch (error) { result.status = 'BLOCKED'; result.reason = error.message; continue; }
     if (!scenario) { result.status = 'BLOCKED'; result.reason = 'A state scenario and expected authorization outcome are required.'; continue; }
     if (scenario.excluded) { result.status = 'EXCLUDED'; result.reason = scenario.excluded; continue; }
     const ctx = await context(row.role);
@@ -199,6 +202,9 @@ try {
     report.fields.push(row);
     if (config.onlyKeys && !config.onlyKeys.includes(field.key)) continue;
     const fixture = config.fields?.[field.key];
+    let adapter;
+    try { adapter = mutationAdapter(field, fixture, config); }
+    catch (error) { row.status = 'BLOCKED'; row.reason = error.message; continue; }
     const contact = field.editor === 'CompanyText';
     const media = field.source === 'media_block';
     const hours = field.source === 'opening_hours';
@@ -211,22 +217,23 @@ try {
     const settings = contact || ['EditableGlobalText', 'EditableHeaderCta'].includes(field.editor);
     const headerPath = field.key === 'header.cta.path';
     const heroLink = field.editor === 'EditableHeroCta' && field.key?.endsWith('.link');
-    const shared = contact || headerPath || hours;
+    const shared = adapter?.shared ?? (contact || headerPath || hours);
     const cards = { EditableCertificationBadge: '[data-cms-badge]', EditableHiswaCard: '[data-cms-card]' };
     const batch = !!cards[field.editor] || field.editor === 'EditableHeroCta';
     if (!editor || !token || !field.key || (!surface && !fixture && field.surface !== 'catalog')) {
       row.status = 'BLOCKED'; row.reason = 'Missing canonical field, reachable editor surface or authorized editor session.'; continue;
     }
-    if (!settings && !media && !hours && !['content_block', 'i18n', 'product', 'product_group'].includes(field.source)) {
+    if (!adapter && !settings && !media && !hours && !['content_block', 'i18n', 'product', 'product_group'].includes(field.source)) {
       row.status = 'BLOCKED'; row.reason = 'Canonical settings/record adapter requires its own versioned mutation and restore scenario.'; continue;
     }
-    if (field.editor && !settings && !batch && !media && !hours) {
+    if (!adapter && field.editor && !settings && !batch && !media && !hours) {
       row.status = 'BLOCKED'; row.reason = 'Specialized editor requires its own field-specific mutation scenario: ' + field.editor; continue;
     }
     const key = field.key;
     const encoded = encodeURIComponent(key);
     let endpoint = media ? 'media-blocks/' + encodeURIComponent(mediaKey)
       : hours ? 'opening-hours' : (settings ? 'global-settings/' : 'content-blocks/') + encoded;
+    if (adapter) endpoint = adapter.endpoint;
     const tag = tags[field.locale];
     const valuesByLocale = values => settings && typeof values === 'string'
       ? Object.fromEntries(Object.values(tags).map(locale => [locale, values])) : values;
@@ -241,7 +248,7 @@ try {
     let before, after, page, savedRevision, savedValue, restoreRequired = false;
     const normalized = value => hours && typeof value === 'string' ? value.slice(0, 5) : value;
     const storedValue = record => shared ? normalized(record.values) : record.values?.[tag];
-    const renderedAttribute = media ? (mediaField === 'alt_by_locale' ? 'alt' : 'title') : (headerPath || heroLink) ? 'href' : null;
+    const renderedAttribute = adapter?.renderedAttribute ?? (media ? (mediaField === 'alt_by_locale' ? 'alt' : 'title') : (headerPath || heroLink) ? 'href' : null);
     const waitForPresentation = async (page, locale = field.locale) => {
       const selector = renderedAttribute
         ? fieldSelector + `[${renderedAttribute}=${JSON.stringify(headerPath ? '/' + locale + '/' + marker : marker)}]:visible`
@@ -279,8 +286,9 @@ try {
         ? await rendered(page).getAttribute(renderedAttribute) : await rendered(page).textContent();
       await page.locator('[data-cms-toggle]').click();
       const hiswa = field.editor === 'EditableHiswaCard';
-      const loaded = waitForApi(page, hours ? 'opening-hours' : settings ? 'global-settings' : hiswa ? 'content-blocks' : endpoint, 'GET');
-      if (field.surface === 'catalog') {
+      const loaded = waitForApi(page, adapter?.loadEndpoint ?? (hours ? 'opening-hours' : settings ? 'global-settings' : hiswa ? 'content-blocks' : endpoint), 'GET');
+      if (adapter) await page.locator(adapter.open).click();
+      else if (field.surface === 'catalog') {
         await page.locator('[data-cms-catalog-open]').click();
         await page.locator('[data-cms-catalog-search]').fill(key.slice(5));
         await page.locator(`[data-cms-catalog-key=${JSON.stringify(key.slice(5))}]`).click();
@@ -292,23 +300,27 @@ try {
       else await rendered(page).click();
       const loadedResponse = await loaded;
       const loadedRecord = media && loadedResponse.status() === 404 ? { revision: 0 } : await loadedResponse.json();
-      const loadedRevision = media ? loadedRecord.revision : hours ? loadedRecord.regular.find(hour => hour.id === before.record_id)?.cms_revision
+      const loadedRevision = adapter ? recordPath(loadedRecord, adapter.loadedRevisionPath) : media ? loadedRecord.revision : hours ? loadedRecord.regular.find(hour => hour.id === before.record_id)?.cms_revision
         : settings ? loadedRecord.revisions?.[key] : hiswa
         ? loadedRecord.data.find(record => record.key === key)?.cms_revision ?? null : loadedRecord.cms_revision;
       assert.equal(loadedRevision, before.revision, 'Field changed while editor opened');
       const dialog = page.getByRole('dialog');
-      const input = settings ? dialog.locator(`[data-cms-setting-input=${JSON.stringify(key)}]`)
+      const input = adapter ? dialog.locator(adapter.input) : settings ? dialog.locator(`[data-cms-setting-input=${JSON.stringify(key)}]`)
         : media ? dialog.locator(`[data-cms-media-text=${JSON.stringify(mediaField)}]`)
         : hours ? dialog.locator('[data-cms-opening-from]')
         : batch ? dialog.locator(`[data-cms-text-input=${JSON.stringify(key)}]`) : dialog.locator('textarea');
-      if (hours) await dialog.locator('[data-cms-opening-day]').selectOption(before.record_id);
+      if (adapter) {
+        if (adapter.localeTab) await dialog.locator(adapter.localeTab.replaceAll('{locale}', field.locale).replaceAll('{tag}', tag)).click();
+      }
+      else if (hours) await dialog.locator('[data-cms-opening-day]').selectOption(before.record_id);
       else if (field.editor === 'EditableHiswaCard') await dialog.locator(`[data-cms-editor-locale="${tag}"]`).click();
       else if (!shared && !heroLink) {
         const tab = dialog.getByRole('tab', { name: field.locale.toUpperCase(), exact: true });
         if (settings) await dialog.locator(`[data-cms-setting-editor=${JSON.stringify(key)}]`).getByRole('tab', { name: field.locale.toUpperCase(), exact: true }).click();
         else await tab.click();
       }
-      if (headerPath) await chooseOption(page, dialog.locator('[data-cms-setting-editor="header.cta.path"] button[aria-haspopup="listbox"]'), marker);
+      if (adapter) await input.fill(marker);
+      else if (headerPath) await chooseOption(page, dialog.locator('[data-cms-setting-editor="header.cta.path"] button[aria-haspopup="listbox"]'), marker);
       else if (heroLink) {
         await chooseOption(page, dialog.locator('#cms-cta-link-type'), 'external');
         await dialog.locator('[data-cms-cta-url]').fill(marker);
@@ -316,13 +328,13 @@ try {
       row.steps.edit = true;
       row.artifacts = [artifact(field.id, proof)]; checkpoint();
       restoreRequired = true;
-      const saved = waitForApi(page, media ? endpoint + '/text' : contact ? 'contact-settings' : batch ? 'content-blocks' : endpoint, 'PATCH');
-      await dialog.locator(media ? '[data-cms-publish-image-text]' : settings || hours ? '[data-cms-save]' : '[data-cms-publish]').click();
+      const saved = waitForApi(page, adapter?.saveEndpoint ?? (media ? endpoint + '/text' : contact ? 'contact-settings' : batch ? 'content-blocks' : endpoint), 'PATCH');
+      await dialog.locator(adapter?.save ?? (media ? '[data-cms-publish-image-text]' : settings || hours ? '[data-cms-save]' : '[data-cms-publish]')).click();
       const savedResponse = await saved;
       assert.equal(savedResponse.status(), 200);
       const savedRecord = await savedResponse.json();
       const savedBlock = batch ? savedRecord.data.find(record => record.key === key) : savedRecord;
-      savedRevision = media ? savedRecord.revision : hours ? savedRecord.opening_hour?.cms_revision
+      savedRevision = adapter ? recordPath(savedRecord, adapter.savedRevisionPath) : media ? savedRecord.revision : hours ? savedRecord.opening_hour?.cms_revision
         : contact ? savedRecord.saved_revisions?.[key] : savedBlock?.cms_revision;
       if (heroLink) savedValue = savedBlock?.value_by_locale?.[tag];
       assert.ok(savedRevision, 'Mutation did not return a revision.');

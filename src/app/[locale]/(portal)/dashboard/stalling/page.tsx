@@ -28,6 +28,7 @@ import { useQuery } from '@/lib/hooks/useAsync';
 import { formatCurrency, formatDate, intlLocale } from '@/lib/format';
 import type { PortalContract } from '@/lib/api-types';
 import { useIntl } from '@/i18n/IntlProvider';
+import { SignedContractButton } from '@/components/portal/SignedContractButton';
 
 export default function PortalStallingPage() {
   const { t, locale } = useIntl();
@@ -199,6 +200,7 @@ export default function PortalStallingPage() {
               ) : null}
             </PortalModalBody>
             <PortalModalFooter>
+              {selected.has_signed_pdf && <SignedContractButton id={selected.id} />}
               <Button variant="outline" onClick={() => setSelected(null)}>
                 {<TranslatedText textKey={'adminNew.common.cancel'} />}
               </Button>

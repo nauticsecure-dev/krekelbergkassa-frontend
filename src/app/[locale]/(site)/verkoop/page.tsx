@@ -34,7 +34,7 @@ export default function VerkoopPage() {
             blockKey="verkoop.hero.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/verkoop-schip.webp"
-            alt="Verkoop hero"
+            alt={t("mediaAlt.sales")}
             className="h-full w-full"
           />
         </div>
@@ -153,7 +153,7 @@ export default function VerkoopPage() {
               blockKey="verkoop.browse.image"
               page={CMS_PAGE}
               fallbackSrc="/img/krek/jachtmakelaar.webp"
-              alt="Jachtmakelaar Krekelberg"
+              alt={t("mediaAlt.broker")}
               className="relative min-h-[260px] lg:min-h-0"
             />
           </div>
@@ -170,7 +170,7 @@ export default function VerkoopPage() {
                   blockKey="verkoop.sell.image"
                   page={CMS_PAGE}
                   fallbackSrc="/img/krek/jachthaven.webp"
-                  alt="Uw boot verkopen"
+                  alt={t("mediaAlt.sellBoat")}
                   className="h-full w-full"
                 />
               </div>

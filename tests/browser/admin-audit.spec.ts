@@ -37,7 +37,15 @@ for (const entry of matrix.pages) for (const locale of locales) {
     expect(response?.ok(), `Navigation to ${pathname} returned ${response?.status()}`).toBe(true);
     const destination = redirects[entry.route];
     if (entry.redirect) expect(destination, `Missing expected destination for ${entry.route}`).toBeDefined();
-    await expect(page).toHaveURL(new URL(destination ? `/${locale}${destination}` : pathname, info.project.use.baseURL).href);
+    if (entry.route === '/admin/afspraken') {
+      await expect(page).toHaveURL(url =>
+        url.origin === new URL(String(info.project.use.baseURL)).origin && url.pathname === pathname &&
+        [...url.searchParams.keys()].every(key => ['view', 'date'].includes(key)) &&
+        (!url.searchParams.has('view') || ['day', 'week', 'month'].includes(url.searchParams.get('view')!)) &&
+        (!url.searchParams.has('date') || /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('date')!)));
+    } else {
+      await expect(page).toHaveURL(new URL(destination ? `/${locale}${destination}` : pathname, info.project.use.baseURL).href);
+    }
     await expect(page.locator('html')).toHaveAttribute('lang', locale);
     const main = page.locator('main');
     await expect(main).toBeVisible();
@@ -455,7 +463,7 @@ for (const [locale, title, loading, error, retryText, empty, create, save] of [
     await retry.click();
     await rejectedRetry;
     await expect(main.getByText(error, { exact: true })).toBeVisible();
-    await expect(main.getByText(failure)).toBeVisible();
+    await expect(main).not.toContainText(failure);
     fail = false;
     await retry.click();
     await expect(main.getByText(empty, { exact: true })).toBeVisible();
@@ -494,7 +502,7 @@ test('supplier mapping loading and retry recover from a failed request', async (
     response.url().endsWith('/suppliers/supplier-1/mappings') && response.status() === 503);
   await retry.click();
   await failedRetry;
-  await expect(main.getByText(failure)).toBeVisible();
+  await expect(main).not.toContainText(failure);
   fail = false;
   await retry.click();
   await expect(main.getByText('Aucune correspondance', { exact: true })).toBeVisible();

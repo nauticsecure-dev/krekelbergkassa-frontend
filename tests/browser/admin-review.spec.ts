@@ -257,7 +257,8 @@ test('manual invoice retains entered data when save fails, and submits cents onc
   await page.getByRole('spinbutton', { name: text('nl', 'adminNew.invoices.quantity'), exact: true }).fill('2');
   await page.getByRole('spinbutton', { name: text('nl', 'adminNew.invoices.unitPriceExVat'), exact: true }).fill('100.50');
   await page.getByRole('button', { name: text('nl', 'adminNew.invoices.saveDraft'), exact: true }).click();
-  await expect(page.getByText(/Simulated invoice service unavailable/)).toBeVisible();
+  await expect(page.getByText(text('nl', 'adminNew.invoices.toasts.createFailed'), { exact: true })).toBeVisible();
+  await expect(page.getByText(/Simulated invoice service unavailable/)).toHaveCount(0);
   expect(submissions).toBe(1);
   expect(payload.customer_id).toBe('customer-1');
   expect(payload.lines[0]).toMatchObject({ description: 'Winterberging', quantity: 2, unit_price: 10050, vat_rate: 21 });
@@ -290,9 +291,11 @@ test('calendar empty state and provider error with retry render in the browser',
   await expect(page.getByText(text('nl', 'adminNew.calendar.noRegular'), { exact: true })).toBeVisible();
   broken = true;
   await page.reload();
-  await expect(page.getByText(/Simulated calendar unavailable/)).toBeVisible();
+  await expect(page.locator('main').getByRole('alert')).toBeVisible();
+  await expect(page.locator('main').getByRole('alert')).not.toContainText('Simulated calendar unavailable');
   await page.getByRole('button', { name: text('nl', 'adminNew.states.retry'), exact: true }).click();
-  await expect(page.getByText(/Simulated calendar unavailable/)).toBeVisible();
+  await expect(page.locator('main').getByRole('alert')).toBeVisible();
+  await expect(page.locator('main').getByRole('alert')).not.toContainText('Simulated calendar unavailable');
   broken = false;
   await page.getByRole('button', { name: text('nl', 'adminNew.states.retry'), exact: true }).click();
   await expect(page.getByText(text('nl', 'adminNew.calendar.noRegular'), { exact: true })).toBeVisible();
@@ -613,9 +616,11 @@ for (const locale of ['nl', 'en', 'de', 'fr']) {
     waiting = false; release();
     await expect(page.getByText(text(locale,'adminNew.audit.empty'), {exact:true})).toBeVisible();
     phase = 'error'; await page.reload();
-    await expect(page.locator('main')).toContainText('Audit service unavailable');
+    const retry = page.locator('main .overflow-x-auto [role="alert"]').getByRole('button', { name: text(locale, 'adminNew.states.retry'), exact: true });
+    await expect(retry).toBeVisible();
+    await expect(page.locator('main')).not.toContainText('Audit service unavailable');
     phase = 'populated';
-    await page.locator('main .overflow-x-auto').filter({hasText:'Audit service unavailable'}).getByRole('button',{name:text(locale,'adminNew.states.retry'),exact:true}).click();
+    await retry.click();
     await page.getByRole('button',{name:'Locale audit record',exact:true}).click();
     const dialog=page.getByRole('dialog');
     await dialog.getByRole('button',{name:text(locale,'adminNew.audit.technicalDetails'),exact:true}).click();

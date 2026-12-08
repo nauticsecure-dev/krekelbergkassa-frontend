@@ -178,6 +178,7 @@ export function canAccessAdminRoute(role: Role | undefined, pathname: string, pe
     ['/producten', 'products.view'], ['/product-stats', 'products.view'],
     ['/klanten', 'customers.view'], ['/boten', 'boats.view'],
     ['/stalling', 'stalling.view'], ['/kassa', 'kassa.view'],
+    ['/forms', 'stalling.view'],
     ['/facturen', 'invoice.view'], ['/betalingen', 'payment.view'],
     ['/financieel', 'invoice.view'], ['/rapportages', 'reports.view'],
     ['/werkorders', 'work_orders.view'], ['/planning', 'planning.view'],

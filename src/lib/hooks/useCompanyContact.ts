@@ -72,7 +72,7 @@ export function useCompanyContact() {
     ? [company.address.street, company.address.postal_code, company.address.city].filter(Boolean).join(', ')
     : '';
   return {
-    ...companyInfo, name: company?.name ?? companyInfo.name, company, phone, email, address, street, zip, city, revision: data?.revision, fieldSources: data?.field_sources,
+    ...companyInfo, name: company?.name ?? companyInfo.name, company, phone, email, address, street, zip, city, showChat: data?.show_chat ?? false, revision: data?.revision, fieldSources: data?.field_sources,
     phoneHref: phone ? 'tel:' + phone.replace(/\(0\)/g, '').replace(/[^+\d]/g, '') : '',
     emailHref: email ? 'mailto:' + email : '',
     mapsUrl: address ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(address) : '',

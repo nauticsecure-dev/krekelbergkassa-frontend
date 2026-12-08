@@ -33,6 +33,7 @@ import { useAuth } from '@/lib/auth-context';
 import { useToast } from '@/components/ui/ToastProvider';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { PasswordForm } from '@/components/portal/PasswordForm';
+import { AccountDetailsForm } from '@/components/portal/AccountDetailsForm';
 
 export default function PortalSettingsPage() {
   const { t, locale } = useIntl();
@@ -158,6 +159,7 @@ export default function PortalSettingsPage() {
                     },
                   ]}
                 />
+                <div className="mt-6"><AccountDetailsForm key={me.data.customer.id} customer={me.data.customer} onSaved={me.refetch} /></div>
               </PortalSectionCard>
 
               <PortalSectionCard

@@ -88,7 +88,7 @@ for (const [locale, tag] of Object.entries(tags)) {
     await expect(card).toContainText(`Updated description ${tag}`);
     expect(state.writes).toEqual([
       { key: titleKey, body: { page: 'over-ons', section: 'story', type: 'short_text', expected_revision: 'revision-1', publication: 'publish', publish_locales: [tag], value_by_locale: { [tag]: `Updated title ${tag}` } } },
-      { key: descKey, body: { page: 'over-ons', section: 'story', type: 'paragraph', expected_revision: 'revision-1', publication: 'publish', publish_locales: [tag], value_by_locale: { [tag]: `Updated description ${tag}` } } },
+      { key: descKey, body: { page: 'over-ons', section: 'story', type: 'paragraph', expected_revision: 'revision-1', publication: 'publish', publish_locales: [tag], value_by_locale: { [tag]: `<p>Updated description ${tag}</p>` } } },
     ]);
     await page.reload();
     await expect(card).toContainText(`Updated title ${tag}`);

@@ -407,6 +407,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (portalToken) {
+      try { await portalService.logout(); } catch { /* Local sign-out must remain available during a network outage. */ }
       auth.clearPortalSession();
     }
 

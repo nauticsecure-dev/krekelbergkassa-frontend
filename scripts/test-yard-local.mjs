@@ -8,6 +8,7 @@ import { chromium } from 'playwright';
 
 const frontend = fileURLToPath(new URL('../', import.meta.url));
 const backend = path.resolve(frontend, '../krekelbergkassa-backend');
+const acceptance = process.env.WERFCANVAS_ACCEPTANCE_ONLY === '1' || process.argv.includes('--acceptance');
 const runtime = fs.mkdtempSync(path.join(backend, 'storage/yard-local-'));
 const storage = path.join(runtime, 'storage');
 for (const name of ['framework/views', 'framework/cache/data', 'framework/sessions', 'logs', 'app']) fs.mkdirSync(path.join(storage, name), { recursive: true });
@@ -22,6 +23,7 @@ const env = { ...process.env, YARD_LOCAL_ISOLATED: '1', APP_ENV: 'testing', APP_
   MOLLIE_KEY: '', MOLLIE_TEST_KEY: '', MOLLIE_LIVE_KEY: '', OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '',
   TWILIO_ACCOUNT_SID: '', TWILIO_AUTH_TOKEN: '', AWS_ACCESS_KEY_ID: '', AWS_SECRET_ACCESS_KEY: '',
   NEXT_DIST_DIR: '.next-yard-local', NEXT_PUBLIC_API_URL: '/api', E2E_DEV_LOW_MEMORY: '1',
+  WERFCANVAS_RECORD_VIDEO: acceptance ? '1' : (process.env.WERFCANVAS_RECORD_VIDEO ?? '0'),
   NEXT_FONT_GOOGLE_MOCKED_RESPONSES: path.join(frontend, 'tests/fixtures/journey-fonts.cjs') };
 if (fs.existsSync(chromium.executablePath())) env.CROSS_BROWSER_CHROMIUM_EXECUTABLE ??= chromium.executablePath();
 const children = [];
@@ -32,8 +34,8 @@ function run(exe, args, cwd, filename) {
   fs.writeFileSync(path.join(runtime, filename), (result.stdout ?? '') + (result.stderr ?? ''));
   if (result.error || result.status !== 0) throw new Error(filename + ' failed; inspect ' + runtime);
 }
-function suite(match, filename, expected) {
-  run(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--config=playwright.werfcanvas-live.config.ts', '--max-failures=1', match], frontend, filename);
+function suite(match, filename, expected, args = []) {
+  run(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', '--config=playwright.werfcanvas-live.config.ts', '--max-failures=1', ...args, match], frontend, filename);
   const { stats } = JSON.parse(fs.readFileSync(path.join(env.WERFCANVAS_LIVE_REPORT_DIR, 'results.json'), 'utf8'));
   if (stats.expected !== expected || stats.skipped || stats.unexpected || stats.flaky) {
     throw new Error(filename + ' did not produce the required uninterrupted pass without skips or retries.');
@@ -78,6 +80,10 @@ try {
   [env.WERFCANVAS_RACE_FIRST_TOKEN, env.WERFCANVAS_RACE_SECOND_TOKEN] = fixture.tokens;
   env.WERFCANVAS_RACE_BOAT_ID = fixture.boat_id; env.WERFCANVAS_LOCAL_BOAT_NAME = fixture.boat_name;
   env.WERFCANVAS_RACE_DUE_AT = fixture.due_at;
+  env.WERFCANVAS_ACCEPTANCE_BOATS = JSON.stringify(fixture.acceptance_boats);
+  env.WERFCANVAS_WORKER_ID = fixture.worker_id;
+  env.WERFCANVAS_WORKER_TOKEN = fixture.worker_token;
+  env.WERFCANVAS_CONTRACT_ID = fixture.contract_id;
   for (const [index, variable] of ['WERFCANVAS_RACE_API_URL', 'WERFCANVAS_RACE_SECOND_API_URL'].entries()) {
     const address = '127.0.0.1:' + await port(); env[variable] = 'http://' + address;
     const child = start('php', [...phpServerFlags, '-S', address, path.join(backend, 'vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php')], path.join(backend, 'public'), 'backend-' + index + '.log');
@@ -96,13 +102,17 @@ try {
   await ready(env.WERFCANVAS_LOCAL_WEB_URL + '/sw.js', web);
   stage = 'browser-save-and-race';
   env.WERFCANVAS_LIVE_REPORT_DIR = path.join(runtime, 'browser');
-  suite('werfcanvas-live-browser.spec.ts', 'browser-save.log', 9);
+  suite(acceptance ? 'werfcanvas-live-acceptance.spec.ts' : 'werfcanvas-live-browser.spec.ts', 'browser-save.log', acceptance ? 1 : 9,
+    acceptance ? ['--project=chromium'] : []);
   fs.copyFileSync(path.join(runtime, 'browser/results.json'), path.join(runtime, 'browser-results.json'));
   fs.writeFileSync(path.join(runtime, 'result.json'), JSON.stringify({ status: 'PASS', environment: 'isolated-local',
-    backendInstances: 2, boats: 250, database: 'SQLite IMMEDIATE transactions', apiRace: 'PASS', historyCoverage: 'PASS', realBrowserSave: 'PASS', realBrowserRace: 'PASS',
-    browserEngines: ['webkit', 'firefox', 'chromium'], browserApiTopology: 'ordinary UI round-robin; racing clients pinned to distinct backend instances',
+    backendInstances: 2, boats: 250, database: 'SQLite IMMEDIATE transactions', apiRace: 'PASS',
+    ...(acceptance ? { employeeAcceptance: 'PASS' } : { historyCoverage: 'PASS', realBrowserSave: 'PASS', realBrowserRace: 'PASS' }),
+    verifiedSuite: acceptance ? 'five-yacht employee acceptance' : 'cross-browser history, save and race',
+    browserEngines: acceptance ? ['chromium'] : ['webkit', 'firefox', 'chromium'], browserApiTopology: 'ordinary UI round-robin; racing clients pinned to distinct backend instances',
     hostPlatform: process.platform, productionWrites: false }, null, 2));
-  console.log('PASS: two-instance race and real browser save/readback/reload. Evidence: ' + runtime);
+  console.log((acceptance ? 'PASS: five-yacht employee acceptance and persisted state. Evidence: '
+    : 'PASS: two-instance race and real browser save/readback/reload. Evidence: ') + runtime);
 } catch (error) {
   fs.writeFileSync(path.join(runtime, 'result.json'), JSON.stringify({ status: 'FAIL', stage, error: error.message,
     environment: 'isolated-local', productionWrites: false }, null, 2));

@@ -9,8 +9,9 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/ToastProvider';
 import { useCms, useCmsEditorOpen, type LocaleTag } from './CmsProvider';
 import { fieldSource } from './field-source';
-import { CmsProseField } from './CmsProseField';
+import { CmsProseField } from './LazyCmsProseField';
 import { safeRichHtml } from './rich-text';
+import { useDraftUnloadProtection } from './useDraftUnloadProtection';
 
 const PAGE = 'over-ons';
 const FIELDS = [
@@ -59,6 +60,7 @@ function HiswaEditor({ onClose }: { onClose: () => void }) {
   const [failed, setFailed] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [aiPending, setAiPending] = React.useState(false);
+  useDraftUnloadProtection(aiPending || JSON.stringify(values) !== JSON.stringify(base));
   const fieldId = React.useId();
   const firstInput = React.useRef<HTMLInputElement>(null);
 

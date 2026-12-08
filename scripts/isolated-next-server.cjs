@@ -6,8 +6,9 @@ const http = require('node:http');
 const dir = process.argv[3] || process.cwd();
 const port = Number(process.argv[2]);
 
-if (process.env.E2E_LOW_MEMORY === '1' && fs.existsSync(path.join(dir, '.next/BUILD_ID'))) {
-  const builtAt = fs.statSync(path.join(dir, '.next/BUILD_ID')).mtimeMs;
+const productionDist = process.env.VIDEO01_PRODUCTION_DIST || '.next';
+if ((process.env.E2E_LOW_MEMORY === '1' || process.env.VIDEO01_PRODUCTION_DIST) && fs.existsSync(path.join(dir, productionDist, 'BUILD_ID'))) {
+  const builtAt = fs.statSync(path.join(dir, productionDist, 'BUILD_ID')).mtimeMs;
   const assertFresh = (source) => {
     if (!fs.existsSync(source)) return;
     if (fs.statSync(source).isDirectory()) {
@@ -22,7 +23,7 @@ if (process.env.E2E_LOW_MEMORY === '1' && fs.existsSync(path.join(dir, '.next/BU
   // Reuse the verified build, while routing application HTTP to this runner's
   // isolated Laravel instance. API responses remain real and are never mocked.
   process.env.NODE_ENV = 'production';
-  process.env.NEXT_DIST_DIR = '.next';
+  process.env.NEXT_DIST_DIR = productionDist;
   const app = require('next')({ dev: false, dir, hostname: '127.0.0.1', port });
   const handle = app.getRequestHandler();
   app.prepare().then(() => {
@@ -33,6 +34,7 @@ if (process.env.E2E_LOW_MEMORY === '1' && fs.existsSync(path.join(dir, '.next/BU
         response.writeHead(404, { 'Cache-Control': 'private, no-store' }).end();
         return;
       }
+      if (/^\/api\/v1\/(?:portal\/)?file-downloads\//i.test(decoded)) return handle(request, response);
       if (!request.url.startsWith('/api/')) return handle(request, response);
       const target = new URL(request.url, process.env.API_PROXY_TARGET);
       if (target.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(target.hostname)) {

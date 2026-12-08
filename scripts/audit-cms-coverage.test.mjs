@@ -9,11 +9,20 @@ test('public service groups expand once per canonical ID in every locale', () =>
   const report = audit(process.cwd(), [
     { id: 'b1111111-1111-4111-8111-111111111111', slug: 'cms-one', group_id: group },
     { id: 'c1111111-1111-4111-8111-111111111111', slug: 'cms-two', group_id: group },
-  ]);
+  ], { '/[locale]/admin/facturen/[id]': [{ params: { id: 'invoice-one' } }, { params: { id: 'invoice-two' } }] });
   const fields = report.required_fields.filter(field => field.key === `catalog.product_group.${group}.title`);
   assert.equal(fields.length, 4);
   assert.ok(fields.every(field => field.source === 'product_group' && field.status === 'UNTESTED'));
   assert.deepEqual(fields.map(field => field.locale).sort(), ['de', 'en', 'fr', 'nl']);
+  const invoices = report.route_matrix.filter(row => row.route === '/[locale]/admin/facturen/[id]');
+  assert.ok(invoices.length > 0);
+  assert.deepEqual([...new Set(invoices.map(row => row.fixture_url))].sort(),
+    ['/[locale]/admin/facturen/invoice-one', '/[locale]/admin/facturen/invoice-two']);
+  assert.equal(new Set(invoices.map(row => row.id)).size, invoices.length);
+  assert.ok(invoices.every(row => row.status === 'UNTESTED'));
+  for (const row of report.route_matrix.filter(row => row.state.startsWith('modal:'))) {
+    assert.equal(row.state_candidate.id, row.state.slice(6));
+  }
 });
 
 test('visible hardcoded JSX and translated copy without a binding are detected', () => {

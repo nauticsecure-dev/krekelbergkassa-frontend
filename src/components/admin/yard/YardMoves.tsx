@@ -1,10 +1,12 @@
 'use client';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { api } from '@/lib/api';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { usePermission } from '@/lib/permissions';
+import { useAuth } from '@/lib/auth-context';
+import { listOfflineChanges, queueYardChange, syncYardChanges } from '@/lib/offline-sync';
 import { YardQuickPhoto } from './YardQuickPhoto';
 import { control, yardEndpoint, type Page } from './YardHistory';
 
@@ -50,6 +52,9 @@ function PositionComparison({ move }: { move: Move }) {
 
 export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: boolean; taskId?: string; refreshRevision: number; onChange: () => void }) {
   const { can } = usePermission();
+  const { user } = useAuth();
+  const owner = useRef(user?.id);
+  owner.current = user?.id;
   const canSeePlanning = can('planning.view');
   const canSeeFinance = can('invoice.view');
   const [filters, setFilters] = useState({ from: '', to: '', state: '', priority: '', group_id: '', service_code: '', payment_state: '' });
@@ -60,6 +65,31 @@ export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: b
   const [busy, setBusy] = useState(false);
   const [photo, setPhoto] = useState<Move>();
   const [action, setAction] = useState<{ move: Move; operation: Operation }>();
+  const [offlineMessage, setOfflineMessage] = useState('');
+
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+    const ownerId = user.id;
+    const sync = async () => {
+      if (!navigator.onLine) return;
+      try {
+        await syncYardChanges(ownerId, () => active && owner.current === ownerId);
+        const remaining = (await listOfflineChanges()).filter(item => item.ownerId === ownerId && item.id.startsWith('yard:'));
+        if (!active) return;
+        setOfflineMessage(remaining.some(item => item.status === 'failed')
+          ? 'Een offline actie is geweigerd of gewijzigd. Bekijk de actie in Synchronisatie en controleer de actuele opdracht.'
+          : remaining.length ? 'Offline acties wachten op synchronisatie.' : '');
+        setRevision(value => value + 1);
+        onChange();
+      } catch { if (active) setOfflineMessage('Synchronisatie is nog niet gelukt. De actie blijft lokaal bewaard.'); }
+    };
+    void sync();
+    window.addEventListener('online', sync);
+    return () => { active = false; window.removeEventListener('online', sync); };
+    // Refresh callbacks may change on render; only account changes restart synchronization.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
 
   useEffect(() => {
     let active = true;
@@ -100,10 +130,8 @@ export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: b
     const complete = operation === 'complete';
     setBusy(true);
     setError('');
-    try {
-      await api(`${yardEndpoint}/moves/${move.entity_id}`, {
-        method: 'PATCH',
-        body: {
+    const endpoint = `${yardEndpoint}/moves/${move.entity_id}`;
+    const payload = {
           task_id: move.id, version: move.placement_version, operation,
           reason: fields.get('reason'), notes: fields.get('notes'),
           confirmed: complete ? fields.get('confirmed') === 'on' : undefined,
@@ -111,8 +139,14 @@ export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: b
             ...move.metadata.to, x: Number(fields.get('x')), y: Number(fields.get('y')),
             rotation: Number(fields.get('rotation')), location_code: fields.get('location_code') || null,
           } : undefined,
-        },
-      });
+        };
+    try {
+      if (!navigator.onLine && user?.id) {
+        await queueYardChange(user.id, endpoint, payload);
+        setOfflineMessage('Actie lokaal bewaard. De opdracht is pas afgerond na succesvolle synchronisatie.');
+      } else {
+        await api(endpoint, { method: 'PATCH', body: payload, queueWhenOffline: false });
+      }
       setAction(undefined);
       setRevision((value) => value + 1);
       onChange();
@@ -143,6 +177,7 @@ export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: b
       <button className={control}><TranslatedText textKey="siteCopy.729c7f700389d094" fallbackText={"Filteren"} /></button>
     </form>}
     {error && <p role="alert" className="text-red-300">{error}</p>}
+    {offlineMessage && <p role="status">{offlineMessage}</p>}
     {action && moves && !moves.data.some(move => move.id === action.move.id) && <p role="status" className="text-amber-200">
       <TranslatedText textKey="siteCopy.a334af84d21633ed" fallbackText={"Deze opdracht staat niet meer in je lijst. Controleer de huidige toewijzing."} /></p>}
     {!moves && !error && <p role="status"><TranslatedText textKey="siteCopy.4739949e6e80ff9a" fallbackText={"Opdrachten laden…"} /></p>}

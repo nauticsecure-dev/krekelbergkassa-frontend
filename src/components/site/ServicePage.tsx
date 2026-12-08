@@ -1,4 +1,5 @@
 'use client';
+import { DeferredSection } from '@/components/site/DeferredSection';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import * as React from 'react';
@@ -69,7 +70,7 @@ export function ServicePage({
   useRegisterCmsPage(cmsPage ?? '');
   const catalogQuery = useQuery([catalogSlug ?? '', locale], () =>
     catalogSlug ? serviceCatalogService.page(catalogSlug, locale) : Promise.resolve(null),
-    { immediate: !!catalogSlug && !catalogServices },
+    { immediate: !!catalogSlug && !catalogServices, transition: true },
   );
   const services = catalogServices ?? catalogQuery.data?.services ?? [];
   const service = services.find((item) =>
@@ -90,7 +91,7 @@ export function ServicePage({
   ) : fallback;
 
   return (
-    <>
+    <div className="public-service">
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
         {editableHeroImage ? (
@@ -147,7 +148,7 @@ export function ServicePage({
                 rightIcon={<ArrowRight className="h-4 w-4" />}
               />
             ) : (
-              <Link href={cta.href} className="pointer-events-auto">
+              <Link prefetch={false} href={cta.href} className="pointer-events-auto">
                 <Button variant="gold" size="lg" rightIcon={<ArrowRight className="h-4 w-4" />}>
                   {primaryCta ? cta.label : <TranslatedText textKey={pricingService ? 'yardPricing.eyebrow' : 'nav.bookCrane'} />}
                 </Button>
@@ -163,7 +164,7 @@ export function ServicePage({
                 className="border-white/30 bg-white/5 text-white hover:bg-white/10"
               />
             ) : (
-              <Link href={`/${locale}/contact`} className="pointer-events-auto">
+              <Link prefetch={false} href={`/${locale}/contact`} className="pointer-events-auto">
                 <Button
                   variant="outline"
                   size="lg"
@@ -178,7 +179,7 @@ export function ServicePage({
       </section>
 
       {/* Description with inline photo */}
-      <section className="container-wide py-16">
+      <DeferredSection>{() => <section className="container-wide py-16">
         <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <Badge tone="gold" className="mb-3">
@@ -217,13 +218,13 @@ export function ServicePage({
               <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sand-100 text-navy-700">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
-              <h3 className="text-base font-semibold text-navy-900">
+              <h2 className="text-base font-semibold text-navy-900">
                 {p ? (
                   <EditableText blockKey={`${p}.feature.${i}.title`} page={p} section="features">
                     {f.title}
                   </EditableText>
                 ) : f.title}
-              </h3>
+              </h2>
               <div className="mt-1.5 text-sm leading-relaxed text-navy-500">
                 {p ? (
                   <EditableText blockKey={`${p}.feature.${i}.desc`} page={p} section="features" type="paragraph">
@@ -234,10 +235,10 @@ export function ServicePage({
             </Card>
           ))}
         </div>
-      </section>
+      </section>}</DeferredSection>
 
       {/* Pricing */}
-      <section className="bg-white py-16">
+      <DeferredSection>{() => <section className="bg-white py-16">
         <div className="container-wide">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -249,7 +250,7 @@ export function ServicePage({
             </div>
             <div className="flex items-center gap-2">
               {isAdmin && adminProductSlug ? (
-                <Link
+                <Link prefetch={false}
                   href={service?.id ? `/${locale}/admin/producten/${encodeURIComponent(service.id)}?return_to=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : '')}` : `/${locale}/admin/producten?search=${encodeURIComponent(adminProductSlug)}`}
                 >
                   <Button variant="outline" leftIcon={<Pencil className="h-4 w-4" />}>
@@ -258,7 +259,7 @@ export function ServicePage({
                 </Link>
               ) : null}
               {can('pricing.update') && (catalogServiceCode || adminProductSlug) ? (
-                <Link
+                <Link prefetch={false}
                   href={`/${locale}/admin/calculator/pricing?product=${encodeURIComponent(
                     service?.code ?? catalogServiceCode ?? adminProductSlug ?? '',
                   )}&return_to=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : '')}`}
@@ -298,17 +299,17 @@ export function ServicePage({
             </div>
           ) : null}
         </div>
-      </section>
+      </section>}</DeferredSection>
 
       {/* FAQ */}
-      <section className="container-wide grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
+      <DeferredSection>{() => <section className="container-wide grid gap-10 py-16 lg:grid-cols-[1fr_2fr]">
         <div>
           <Badge tone="marine" className="mb-3">
             <TranslatedText textKey={'servicePage.faqBadge'} />
           </Badge>
           <h2 className="heading-display text-3xl"><TranslatedText textKey={'servicePage.faqTitle'} /></h2>
           <p className="mt-2 text-sm text-navy-500"><TranslatedText textKey={'servicePage.faqDesc'} /></p>
-          <Link href={`/${locale}/contact`} className="mt-5 inline-block">
+          <Link prefetch={false} href={`/${locale}/contact`} className="mt-5 inline-block">
             <Button variant="outline"><TranslatedText textKey={'servicePage.askQuestion'} /></Button>
           </Link>
         </div>
@@ -338,20 +339,20 @@ export function ServicePage({
             </details>
           ))}
         </div>
-      </section>
+      </section>}</DeferredSection>
 
       {/* CTA strip */}
-      <section className="container-wide pb-24">
+      <DeferredSection>{() => <section className="container-wide pb-24">
         <div className="rounded-2xl bg-navy-900 px-8 py-12 text-white sm:px-12">
           <div className="grid gap-6 lg:grid-cols-[2fr_1fr] lg:items-center">
             <div>
-              <h3 className="heading-display text-2xl text-white sm:text-3xl">
+              <h2 className="heading-display text-2xl text-white sm:text-3xl">
                 {p ? (
                   <EditableText blockKey={`${p}.cta.title`} page={p} section="cta" type="heading">
                     {t('servicePage.ctaTitle')}
                   </EditableText>
                 ) : <TranslatedText textKey={'servicePage.ctaTitle'} />}
-              </h3>
+              </h2>
               <div className="mt-2 max-w-xl text-sm text-sand-100/80">
                 {p ? (
                   <EditableText blockKey={`${p}.cta.desc`} page={p} section="cta" type="paragraph">
@@ -371,7 +372,7 @@ export function ServicePage({
                   </EditableText>
                 ) : cta.label}
               </EditSafeLink>
-              <Link href={`/${locale}/contact`}>
+              <Link prefetch={false} href={`/${locale}/contact`}>
                 <Button
                   variant="outline"
                   size="lg"
@@ -383,7 +384,7 @@ export function ServicePage({
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </section>}</DeferredSection>
+    </div>
   );
 }

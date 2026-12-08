@@ -23,6 +23,7 @@ import { useQuery } from '@/lib/hooks/useAsync';
 import { formatDate, intlLocale } from '@/lib/format';
 import { useIntl } from '@/i18n/IntlProvider';
 import type { PortalInvoice } from '@/lib/api-types';
+import { SignedContractButton } from '@/components/portal/SignedContractButton';
 
 type DocRow = {
   id: string;
@@ -98,6 +99,7 @@ export default function PortalDocumentsPage() {
   const dateLocale = intlLocale(locale);
 
   const invoices = useQuery([], () => portalService.invoices({ per_page: 100 }));
+  const contracts = useQuery([], () => portalService.contracts());
   const documents = collectDocuments(invoices.data?.data ?? []);
 
   const docLabel = (type: string) => {
@@ -146,6 +148,12 @@ export default function PortalDocumentsPage() {
       />
 
       <PortalContent>
+        <PortalSectionCard title={t('adminNew.portal.stalling.title')} icon={FileText}>
+          {contracts.loading && <LoadingState label={t('adminNew.portal.stalling.loading')} variant="list" />}
+          {contracts.error && <ErrorState message={contracts.error} onRetry={() => void contracts.refetch()} />}
+          {!contracts.loading && !contracts.error && !contracts.data?.some(contract => contract.has_signed_pdf) && <p>{t('portalAccount.noDocuments')}</p>}
+          {contracts.data?.filter(contract => contract.has_signed_pdf).map(contract => <div key={contract.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><span>{contract.contract_number}</span><SignedContractButton id={contract.id} /></div>)}
+        </PortalSectionCard>
         <PortalSectionCard
           title={t('adminNew.portal.documents.title')}
           description={t('adminNew.portal.documents.listOverview')}

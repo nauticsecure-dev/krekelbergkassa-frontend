@@ -76,7 +76,7 @@ export default function OverOnsPage() {
             blockKey="over-ons.hero.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/jachthaven.webp"
-            alt="Over ons hero"
+            alt={t("mediaAlt.contact")}
             className="h-full w-full"
           />
         </div>
@@ -147,7 +147,7 @@ export default function OverOnsPage() {
             blockKey="over-ons.story.image"
             page={CMS_PAGE}
             fallbackSrc="/img/krek/werf-hero.webp"
-            alt="Krekelberg werf"
+            alt={t("mediaAlt.about")}
             className="aspect-[5/4] w-full overflow-hidden rounded-2xl object-cover shadow-card"
           />
           <div>
@@ -219,7 +219,7 @@ export default function OverOnsPage() {
           blockKey="over-ons.craft.image"
           page={CMS_PAGE}
           fallbackSrc="/img/krek/boot-kranen.webp"
-          alt="Krekelberg ambacht"
+          alt={t("mediaAlt.craftsmanship")}
           className="order-1 aspect-[5/4] w-full overflow-hidden rounded-2xl object-cover shadow-card lg:order-2"
         />
       </section>

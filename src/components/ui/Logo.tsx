@@ -8,7 +8,7 @@ import { Pencil } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { useIntl } from '@/i18n/IntlProvider';
 import { useCms } from '@/components/cms/CmsProvider';
-import { ImageEditModal } from '@/components/cms/CmsModals';
+import { ImageEditModal } from '@/components/cms/LazyCmsModals';
 import { CmsImage } from '@/components/cms/CmsImage';
 
 interface LogoProps {

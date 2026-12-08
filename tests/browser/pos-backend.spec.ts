@@ -30,10 +30,44 @@ function apiResponse(page: Page, route: string, method = 'POST') {
 }
 
 test('register persists a quotation and recovers one online sale through settlement, receipt and refund', async ({ page, request }, testInfo) => {
+  const focused = process.env.POS_BROWSER_FOCUSED === '1';
+  if (focused) test.setTimeout(360_000);
+  const started = Date.now();
+  const chapters: { title: string; seconds: number }[] = [];
+  const requests: object[] = [];
+  if (focused) {
+    await page.addInitScript(() => {
+      document.addEventListener('DOMContentLoaded', () => {
+        const caption = document.createElement('div');
+        caption.id = 'pos-evidence-caption';
+        caption.style.cssText = 'position:fixed;bottom:0;left:0;right:0;padding:10px 20px;background:#10243b;color:white;font:16px Segoe UI;z-index:2147483647;pointer-events:none;border-top:3px solid #f5bc60';
+        caption.textContent = sessionStorage.getItem('pos.evidence.caption') || 'VIDEO 04 RETEST | Local Laravel + Next.js | Simulated payment provider';
+        document.body.appendChild(caption);
+      });
+    });
+    page.on('requestfinished', async request => {
+      if (!new URL(request.url()).pathname.startsWith('/api/v1/')) return;
+      const response = await request.response();
+      requests.push({ method: request.method(), path: new URL(request.url()).pathname,
+        status: response?.status(), milliseconds: request.timing().responseEnd });
+    });
+  }
+  async function chapter(title: string) {
+    if (!focused) return;
+    chapters.push({ title, seconds: (Date.now() - started) / 1000 });
+    await page.evaluate(title => {
+      const text = 'LOCAL / SIMULATED PROVIDER | ' + title;
+      sessionStorage.setItem('pos.evidence.caption', text);
+      const caption = document.getElementById('pos-evidence-caption');
+      if (caption) caption.textContent = text;
+    }, title);
+    await page.waitForTimeout(2000);
+  }
   const token = await signIn(request);
   await page.context().addCookies([{ name: 'krek_session', value: token, url: process.env.FRONTEND_URL! }]);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/en/admin/kassa');
+  await chapter('Reuse the existing customer and yacht; calculate the service price on Laravel');
   const basket = page.locator('#cart');
   const dialog = page.getByRole('dialog');
   await page.getByRole('searchbox', { name: /search boats/i }).fill('STAR-1135');
@@ -45,6 +79,7 @@ test('register persists a quotation and recovers one online sale through settlem
   await dialog.getByRole('button', { name: 'Calculate price', exact: true }).click();
   expect(await (await pricing).json()).toMatchObject({ total_cents: 16335, subtotal_cents: 13500, vat_amount_cents: 2835 });
   await expect(basket).toContainText('€163.35');
+  await chapter('Canonical quote: EUR 135.00 net + EUR 28.35 VAT = EUR 163.35');
   await basket.getByText('Line note', { exact: true }).click();
   await page.getByRole('textbox', { name: 'Line note' }).fill('Dockside access');
   await page.getByRole('textbox', { name: 'Line note' }).blur();
@@ -60,6 +95,7 @@ test('register persists a quotation and recovers one online sale through settlem
   const { id: quotationId, reference } = await quotationResponse.json();
   expect(reference).toMatch(/^OFF-/);
   await expect(dialog).toContainText(reference);
+  await chapter('Quotation saved separately; it is not a second sale invoice');
   const quotationUrl = await page.getByRole('link', { name: 'Open quotation' }).getAttribute('href');
   expect(quotationUrl).toBe('/en/admin/facturen/' + quotationId);
   const savedQuotation = await request.get('/api/v1/invoices/' + quotationId, {
@@ -81,9 +117,11 @@ test('register persists a quotation and recovers one online sale through settlem
   await dialog.getByRole('button', { name: 'Credit card', exact: true }).click();
   await dialog.getByRole('button', { name: 'Checkout', exact: true }).click();
   const firstCheckout = apiResponse(page, '/kassa/checkout');
+  await chapter('Inject a lost provider response after acceptance to verify safe recovery');
   await dialog.getByRole('button', { name: 'Checkout', exact: true }).click();
   const failed = await firstCheckout;
   expect(failed.status(), await failed.text()).toBe(503);
+  await chapter('Expected HTTP 503: preserve this checkout; do not start a second sale');
   const original = snapshot();
   expect(original.stock).toBe(9);
   expect(original.invoices).toHaveLength(2);
@@ -95,6 +133,7 @@ test('register persists a quotation and recovers one online sale through settlem
   });
 
   await page.reload();
+  await chapter('Reload, then retry the persisted checkout with the same idempotency key');
   const retried = apiResponse(page, '/kassa/checkout');
   await basket.getByRole('button', { name: 'Check sale status again' }).click();
   const recovered = await retried;
@@ -107,12 +146,14 @@ test('register persists a quotation and recovers one online sale through settlem
   expect(creates[0]).toMatchObject({ key: sale.payments[0].id, payload: { amount: { currency: 'EUR', value: '163.35' } } });
 
   await expect(dialog).toContainText('Payment pending');
+  await chapter('Retry recovered the same invoice and provider payment; payment remains pending');
   await page.reload();
   await expect(dialog).toContainText(sale.invoice_number);
   await expect(dialog.getByRole('button', { name: 'New sale' })).toBeDisabled();
   providerState('paid');
   await dialog.getByRole('button', { name: 'Check payment', exact: true }).click();
   await expect(dialog).toContainText('Payment complete');
+  await chapter('Laravel confirms paid status by querying the simulated provider');
   const print = dialog.getByRole('button', { name: 'Print receipt' });
   const pdf = dialog.getByRole('link', { name: 'Open printable receipt' });
   await expect(async () => {
@@ -124,10 +165,13 @@ test('register persists a quotation and recovers one online sale through settlem
   const file = await request.get(pdfUrl.href);
   expect(file.status()).toBe(200);
   expect((await file.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  if (focused) fs.writeFileSync(testInfo.outputPath('actual-receipt.pdf'), await file.body());
+  await chapter('Actual signed receipt PDF downloaded; next, queue the receipt email');
   const email = apiResponse(page, '/invoices/' + sale.id + '/email');
   await dialog.getByRole('button', { name: 'Email receipt' }).click();
   expect((await email).status()).toBe(202);
   await expect(dialog).toContainText('The email is queued.');
+  await chapter('Email queued using local log transport; external inbox delivery is BLOCKED');
   await expect(dialog.getByRole('link', { name: 'View invoice' })).toHaveAttribute('href', '/en/admin/facturen/' + sale.id);
   const settled = snapshot();
   expect(settled.stock).toBe(9);
@@ -163,6 +207,72 @@ test('register persists a quotation and recovers one online sale through settlem
     ] }),
   ]));
   fs.writeFileSync(testInfo.outputPath('database-evidence.json'), JSON.stringify({ original, settled, refunded }, null, 2));
+  if (focused) {
+    const finance = await request.get('/api/v1/invoices/' + sale.id, { headers: { Authorization: 'Bearer ' + token } });
+    expect(finance.status(), await finance.text()).toBe(200);
+    fs.writeFileSync(testInfo.outputPath('finance-invoice-api.json'), await finance.text());
+    const creditPdf = await request.get('/api/v1/invoices/' + credit_note_id + '/pdf', { headers: { Authorization: 'Bearer ' + token } });
+    expect(creditPdf.status()).toBe(200);
+    const creditDocument = await creditPdf.json();
+    const creditFile = await request.get(creditDocument.signed_url);
+    expect(creditFile.status()).toBe(200);
+    expect((await creditFile.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    fs.writeFileSync(testInfo.outputPath('actual-credit.pdf'), await creditFile.body());
+    await page.goto('/en/admin/facturen/' + sale.id);
+    await expect(page.getByText(sale.invoice_number, { exact: false }).first()).toBeVisible();
+    await chapter('Finance displays the original invoice; full refund is a separate credit and payment event');
+    await page.screenshot({ path: testInfo.outputPath('finance-original.png') });
+    await page.goto('/en/admin/facturen/' + credit_note_id);
+    await expect(page.getByText(refunded.invoices.find((row: { id: string }) => row.id === credit_note_id).invoice_number, { exact: false }).first()).toBeVisible();
+    await chapter('Full return verified; selective 25 > 22 > 23 return remains NOT IMPLEMENTED');
+    fs.writeFileSync(testInfo.outputPath('focused-chapters.json'), JSON.stringify(chapters, null, 2));
+    fs.writeFileSync(testInfo.outputPath('api-timings.json'), JSON.stringify(requests, null, 2));
+  }
+});
+
+test('local finance pages load with authenticated real backend on desktop and tablet', async ({ page, request }, testInfo) => {
+  test.skip(process.env.POS_BROWSER_FULL_FINANCE !== '1', 'Opt-in local finance navigation recording');
+  test.setTimeout(900_000);
+  const token = await signIn(request);
+  await page.context().addCookies([{ name: 'krek_session', value: token, url: process.env.FRONTEND_URL! }]);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400 && new URL(response.url()).pathname.startsWith('/api/v1/')) {
+      errors.push(response.status() + ' ' + new URL(response.url()).pathname);
+    }
+  });
+  const chapters: { title: string; elapsedSeconds: number; route: string }[] = [];
+  const started = Date.now();
+  for (const [route, title] of [
+    ['financieel', 'Finance overview'], ['facturen', 'Central invoice register'],
+    ['facturen/nieuw', 'Invoice sources'], ['facturen/nieuw/handmatig', 'Manual invoice'],
+    ['betalingen', 'Payments'], ['verkopen', 'POS transaction history'],
+    ['producten', 'Products and inventory'], ['product-groepen', 'Product categories'],
+    ['leveranciers', 'Suppliers'], ['facturen/import', 'PDF import and OCR review'],
+    ['facturen/templates', 'Document templates'], ['instellingen', 'Financial settings'],
+    ['kassa/analytics', 'Financial reports'], ['kassa/dagafsluiting', 'Daily closing'], ['kassa', 'Desktop POS'],
+  ]) {
+    const response = await page.goto('/en/admin/' + route, { waitUntil: 'domcontentloaded', timeout: 120_000 });
+    expect(response?.status(), route).toBe(200);
+    await expect(page.locator('main').first()).toBeVisible({ timeout: 45_000 });
+    await page.waitForLoadState('networkidle', { timeout: 20_000 }).catch(() => {});
+    await expect(page.locator('body')).not.toContainText('Application error:');
+    chapters.push({ title, elapsedSeconds: (Date.now() - started) / 1000, route });
+    await page.screenshot({ path: testInfo.outputPath(route.replaceAll('/', '-') + '.png'), fullPage: true });
+    await page.mouse.wheel(0, 650);
+    await page.waitForTimeout(1500);
+  }
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('#cart')).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('tablet-pos.png'), fullPage: true });
+  chapters.push({ title: 'Tablet POS', elapsedSeconds: (Date.now() - started) / 1000, route: 'kassa' });
+  fs.writeFileSync(testInfo.outputPath('chapters.json'), JSON.stringify({
+    scope: 'Local navigation smoke check; not complete interaction or provider acceptance', chapters, errors,
+  }, null, 2));
+  expect(errors).toEqual([]);
 });
 
 test('concurrent MySQL requests commit one cash sale and one credit', async ({ request }, testInfo) => {
@@ -176,7 +286,7 @@ test('concurrent MySQL requests commit one cash sale and one credit', async ({ r
   const mysqlArgs = ['--no-defaults', '-h', '127.0.0.1', '-P', process.env.POS_BROWSER_MYSQL_PORT!, '-u', 'root', '-B', '-N', 'pos_browser'];
   const query = (sql: string) => execFileSync(mysql, [...mysqlArgs, '-e', sql], { encoding: 'utf8', windowsHide: true }).trim();
 
-  async function collide(lock: string, route: string, data: object) {
+  async function collide(lock: string, route: string, data: object | object[]) {
     const blocker = spawn(mysql, [...mysqlArgs, '--unbuffered', '-e',
       'START TRANSACTION; ' + lock + '; SELECT SLEEP(25);'], { windowsHide: true });
     try {
@@ -185,7 +295,9 @@ test('concurrent MySQL requests commit one cash sale and one credit', async ({ r
         blocker.once('error', reject);
         blocker.once('exit', code => reject(new Error('MySQL lock holder exited with code ' + code)));
       });
-      const responses = Promise.all([first, second!].map(base => request.post(base + route, { headers, data })));
+      const responses = Promise.all([first, second!].map((base, index) => request.post(base + route, {
+        headers, data: Array.isArray(data) ? data[index] : data,
+      })));
       // Keep both workers blocked until MySQL confirms that both reached the transaction lock.
       const result = await expect.poll(() => Number(query('SELECT COUNT(DISTINCT REQUESTING_THREAD_ID) FROM performance_schema.data_lock_waits')),
         { timeout: 15_000 }).toBe(2).then(() => null, error => error);
@@ -235,8 +347,24 @@ test('concurrent MySQL requests commit one cash sale and one credit', async ({ r
   expect(credited.invoices.filter((row: { credited_invoice_id: string }) => row.credited_invoice_id === sale.invoice_id)).toEqual([
     expect.objectContaining({ total_amount: -16335, payments: [expect.objectContaining({ amount: -16335, method: 'cash' })] }),
   ]);
+  query(`UPDATE products SET stock_quantity = 1 WHERE id = '${fixtures.product}'`);
+  const lastUnit = await collide(`SELECT id FROM products WHERE id = '${fixtures.product}' FOR UPDATE`,
+    '/api/v1/kassa/checkout', [0, 1].map(() => ({
+      device_id: 'pos-last-unit', idempotency_key: randomUUID(), payment_method: 'cash', customer_id: fixtures.customer,
+      expected_total_cents: 16335, items: [{
+        product_id: fixtures.product, quantity: 1, description: 'Harbor lift',
+        metadata: { boat_id: fixtures.boat, length_cm: 1135 },
+      }],
+    })));
+  expect(lastUnit.map(response => response.status()).sort()).toEqual([200, 422]);
+  const lastUnitState = snapshot();
+  expect(lastUnitState.stock).toBe(0);
+  expect(lastUnitState.invoices).toHaveLength(credited.invoices.length + 1);
+  expect(query(`SELECT COUNT(*) FROM audit_logs WHERE action = 'product.stock_changed' AND entity_id = '${fixtures.product}'`)).toBe('3');
+
   fs.writeFileSync(testInfo.outputPath('mysql-race-evidence.json'), JSON.stringify({
     version: query('SELECT VERSION()'), lockWaitersPerRace: 2, before, sold, credited,
     checkoutStatuses: checkouts.map(response => response.status()), refundStatuses: refunds.map(response => response.status()),
+    lastUnitStatuses: lastUnit.map(response => response.status()), lastUnitState,
   }, null, 2));
 });

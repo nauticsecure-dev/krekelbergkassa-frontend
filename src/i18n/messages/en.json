@@ -1,4 +1,48 @@
 {
+  "mediaAlt": {
+    "yard": "Krekelberg Nautic boatyard",
+    "boatLift": "Lifting a boat at the Krekelberg Nautic yard",
+    "boatForSale": "Boat for sale through Krekelberg Nautic",
+    "marina": "Krekelberg Nautic marina in Roermond",
+    "contact": "Krekelberg Nautic boatyard and marina",
+    "about": "Krekelberg boatyard",
+    "craftsmanship": "Craftsmanship at the Krekelberg boatyard",
+    "sales": "Yachts for sale at Krekelberg Nautic",
+    "broker": "Krekelberg yacht brokerage",
+    "sellBoat": "Selling your boat through Krekelberg Nautic"
+  },
+  "reservationEdit": {
+    "title": "Change services before approval",
+    "preview": "Calculate revised price",
+    "total": "Total including VAT",
+    "save": "Confirm changes and price"
+  },
+  "quotation": {
+    "title": "Quotation",
+    "requestTitle": "Request a quotation",
+    "version": "Version",
+    "service": "Service",
+    "net": "Excluding VAT (€)",
+    "save": "Save price specification",
+    "send": "Send quotation",
+    "accept": "Accept quotation",
+    "reject": "Reject quotation",
+    "date": "Preferred date",
+    "time": "Preferred time",
+    "convert": "Create reservation",
+    "reservation": "View reservation",
+    "delivery": "Email status",
+    "retry": "Retry email",
+    "checkDelivery": "Check the external inbox first. Is it safe to send this email again?",
+    "conditions": "Accepting the price does not confirm an appointment. The yard checks availability and yacht details.",
+    "status": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "converted": "Converted to reservation"
+    }
+  },
   "faqCategory": {
     "all": "All questions",
     "kraan": "Lifting & washing",
@@ -902,6 +946,7 @@
       "postalPlaceholder": "6041 AB",
       "cityPlaceholder": "Roermond",
       "autocompleteHint": "Start typing your street and pick a suggestion. House number, postal code and city are filled in. You can still edit every field yourself.",
+      "bookingOnly": "These details belong to your booking request. Change your saved address in your signed-in profile.",
       "manualFallback": "Address lookup is unavailable. Enter the street, number, postal code and city yourself."
     },
     "validation": {
@@ -5283,7 +5328,10 @@
     "yardReassigned": "Reassigned",
     "yardStatusLine": "Status: :status",
     "yardSubject": "Yard plan · :status",
-    "yourBoat": "your boat"
+    "yourBoat": "your boat",
+    "rescheduled": "Your crane appointment has been rescheduled",
+    "rescheduledBody": "Your appointment has been rescheduled. The updated appointment details are shown below.",
+    "yardRescheduled": "Rescheduled"
   },
   "offline": {
     "title": "You are offline",
@@ -6105,5 +6153,49 @@
     "appointment": "Linked appointment",
     "contract": "Linked storage contract",
     "move": "Preceding move"
+  },
+  "portalAccount": {
+    "name": "Name",
+    "phone": "Phone",
+    "street": "Street",
+    "house_number": "House number",
+    "postal_code": "Postal code",
+    "city": "City",
+    "country": "Country code",
+    "language": "Language",
+    "saved": "Changes saved.",
+    "save": "Save",
+    "addBoat": "Add yacht",
+    "editBoat": "Edit yacht",
+    "registration_number": "Registration number",
+    "brand": "Brand",
+    "model": "Model",
+    "build_year": "Build year",
+    "length_cm": "Length (cm)",
+    "width_cm": "Width (cm)",
+    "draft_cm": "Draft (cm)",
+    "weight_kg": "Weight (kg)",
+    "type": "Type",
+    "signedPdf": "Download signed contract",
+    "types": {
+      "motor": "Motor yacht",
+      "sail": "Sailing yacht",
+      "rib": "RIB",
+      "trailer": "Trailer",
+      "other": "Other"
+    },
+    "documents": "Documents",
+    "noDocuments": "No documents yet.",
+    "category": "Category",
+    "file": "File (PDF or image, maximum 10 MB)",
+    "upload": "Upload",
+    "categories": {
+      "insurance": "Insurance",
+      "registration": "Registration",
+      "ce_certificate": "CE certificate",
+      "purchase_agreement": "Purchase agreement",
+      "survey": "Survey",
+      "other": "Other"
+    }
   }
 }

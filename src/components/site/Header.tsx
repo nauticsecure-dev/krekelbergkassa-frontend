@@ -87,8 +87,8 @@ export function Header() {
     >
       {/* Main bar */}
       <div className={cn('container-wide flex items-center justify-between gap-2 md:gap-4 xl:gap-8', servicesOverview ? 'h-[58px] lg:px-[4.65%]' : 'h-[72px]')}>
-        <EditSafeLink href={`/${locale}`} aria-label="Krekelberg Nautic" className="shrink-0">
-          <Logo className={cn('max-[380px]:[&>div]:hidden', servicesOverview && '[&_img]:h-9 [&>div>div:first-child]:font-sans [&>div>div:first-child]:tracking-wide')} />
+        <EditSafeLink href={`/${locale}`} className="shrink-0">
+          <Logo className={cn('max-sm:[&>div]:hidden', servicesOverview && '[&_img]:h-9 [&>div>div:first-child]:font-sans [&>div>div:first-child]:tracking-wide')} />
         </EditSafeLink>
 
         {/* Desktop nav */}
@@ -150,7 +150,7 @@ export function Header() {
           <InstallButton variant="header" className={servicesOverview ? 'hidden' : 'hidden md:inline-flex'} />
           <LanguageSwitcher />
           {!loading ? (
-            <Link href={accountHref} className={cn('hidden xl:inline-flex', servicesOverview && 'lg:inline-flex')}>
+            <Link prefetch={false} href={accountHref} className={cn('hidden xl:inline-flex', servicesOverview && 'lg:inline-flex')}>
               <Button variant="ghost" size="md">
                 {accountLabel}
               </Button>
@@ -184,7 +184,7 @@ export function Header() {
             <div className="my-3 h-px bg-navy-100" />
             <div className="grid grid-cols-2 gap-2">
               {!loading ? (
-                <Link href={accountHref}>
+                <Link prefetch={false} href={accountHref}>
                   <Button variant="outline" fullWidth>
                     {accountLabel}
                   </Button>
@@ -216,7 +216,7 @@ function NavLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className={cn(
         'group inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition',
@@ -271,7 +271,7 @@ function MobileSubLink({
   children: React.ReactNode;
 }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-navy-700 hover:bg-sand-50"
     >
@@ -285,7 +285,7 @@ function MobileSubLink({
 
 function MobileLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={href}
       className="rounded-md px-3 py-3 text-sm font-semibold text-navy-800 hover:bg-sand-50"
     >
@@ -321,7 +321,7 @@ function MegaPanel({
         {items.map((it) => {
           const Icon = it.icon;
           return (
-            <Link
+            <Link prefetch={false}
               key={it.href}
               href={it.href}
               className="group flex items-start gap-3 rounded-xl p-3 transition hover:bg-sand-50"
@@ -347,7 +347,7 @@ function MegaPanel({
           <Calendar className="h-3.5 w-3.5" />
           {ctaText}
         </div>
-        <Link
+        <Link prefetch={false}
           href={`/${locale}/kraanafspraak`}
           className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-marine-700"
         >

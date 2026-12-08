@@ -1,77 +1,108 @@
 'use client';
 
 import * as React from 'react';
-import { hasRichText, safeLink, safeRichHtml } from './rich-text';
+import { EditorContent, useEditor, type Editor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import { Fragment, Slice } from '@tiptap/pm/model';
+import { safeLink, safeRichHtml } from './rich-text';
 
-/** Small native editing surface inside the existing CMS modal. */
+/** Compact Simple Editor controls inside the existing CMS popup, using MIT Tiptap. */
 export function RichTextField({ value, onChange, disabled, label, id, fieldKey }: {
   value: string; onChange: (value: string) => void; disabled?: boolean; label: string; id?: string; fieldKey?: string;
 }) {
-  const ref = React.useRef<HTMLDivElement>(null);
   const [linkOpen, setLinkOpen] = React.useState(false);
   const [url, setUrl] = React.useState('');
   const [error, setError] = React.useState('');
-  const selection = React.useRef<Range | null>(null);
-  React.useLayoutEffect(() => {
-    const element = ref.current;
-    if (element && element.innerHTML !== safeRichHtml(value)) element.innerHTML = safeRichHtml(value);
-  }, [value]);
-  const emit = () => {
-    if (ref.current) onChange(hasRichText(ref.current.innerHTML) ? ref.current.innerHTML : ref.current.innerText);
-  };
-  const command = (name: string, argument?: string) => {
-    if (disabled) return;
-    ref.current?.focus();
-    document.execCommand('styleWithCSS', false, 'false');
-    document.execCommand(name, false, argument);
-    if (name === 'removeFormat') {
-      document.execCommand('unlink');
-      for (const list of ['insertUnorderedList', 'insertOrderedList']) {
-        if (document.queryCommandState(list)) document.execCommand(list);
-      }
-      document.execCommand('formatBlock', false, 'p');
+  const lastEmitted = React.useRef<string | null>(null);
+  const pendingEmitted = React.useRef<string[]>([]);
+  const onChangeRef = React.useRef(onChange);
+  onChangeRef.current = onChange;
+  const editor = useEditor({
+    immediatelyRender: false,
+    extensions: [StarterKit.configure({
+      heading: { levels: [2, 3, 4] },
+      blockquote: false, codeBlock: false, code: false, horizontalRule: false,
+      strike: false, underline: false, trailingNode: false,
+      link: { openOnClick: false, autolink: false, linkOnPaste: false,
+        HTMLAttributes: { target: null, rel: null, class: null }, isAllowedUri: url => safeLink(url) },
+    })],
+    content: safeRichHtml(value),
+    editable: !disabled,
+    editorProps: {
+      attributes: { role: 'textbox', 'aria-label': label, 'aria-multiline': 'true', 'data-cms-input': '',
+        ...(id ? { id } : {}), ...(fieldKey ? { 'data-cms-text-input': fieldKey } : {}),
+        class: 'cms-rich-text max-h-[45vh] min-h-[230px] overflow-y-auto p-4 outline-none focus:ring-2 focus:ring-inset focus:ring-navy-200' },
+      handlePaste: (view, event) => {
+        if (disabled) return true;
+        event.preventDefault();
+        const text = (event.clipboardData?.getData('text/plain') ?? '').replace(/\r\n?/g, '\n');
+        if (text.includes('\n')) {
+          // Word styles are discarded, while paragraph boundaries remain editable.
+          const paragraphs = text.split('\n').map(line => view.state.schema.nodes.paragraph.create(
+            null, line ? view.state.schema.text(line) : undefined,
+          ));
+          view.dispatch(view.state.tr.replaceSelection(new Slice(Fragment.fromArray(paragraphs), 1, 1)).scrollIntoView());
+        } else {
+          view.dispatch(view.state.tr.insertText(text));
+        }
+        return true;
+      },
+      handleDrop: () => true,
+    },
+    onUpdate: ({ editor }) => {
+      const html = editor.isEmpty ? '' : editor.getHTML();
+      lastEmitted.current = html;
+      pendingEmitted.current.push(html);
+      if (pendingEmitted.current.length > 128) pendingEmitted.current.shift();
+      onChangeRef.current(html);
+    },
+  });
+  React.useEffect(() => { editor?.setEditable(!disabled, false); }, [editor, disabled]);
+  React.useEffect(() => {
+    if (!editor) return;
+    // A parent render can acknowledge an earlier keystroke after the editor
+    // has already accepted another. Never replay that acknowledgement into
+    // the document or it will replace newer text and reset the caret.
+    const acknowledged = pendingEmitted.current.indexOf(value);
+    if (acknowledged >= 0) {
+      pendingEmitted.current.splice(0, acknowledged + 1);
+      return;
     }
-    emit();
-  };
-  const button = (label: string, name: string, argument?: string) => <button type="button" title={label}
-    aria-label={label} disabled={disabled} className="rounded px-2 py-1.5 hover:bg-navy-100 disabled:opacity-40"
-    onPointerDown={event => event.preventDefault()} onMouseDown={event => event.preventDefault()} onClick={() => command(name, argument)}>{label}</button>;
-  return <div className="rounded-lg border border-navy-200 bg-white">
+    if (value === lastEmitted.current || safeRichHtml(value) === editor.getHTML()) return;
+    pendingEmitted.current = [];
+    editor.commands.setContent(safeRichHtml(value), { emitUpdate: false });
+  }, [editor, value]);
+  const button = (text: string, run: (editor: Editor) => void, active = false) => <button type="button" title={text}
+    aria-label={text} aria-pressed={active} disabled={disabled || !editor}
+    className={`rounded px-2 py-1.5 hover:bg-navy-100 disabled:opacity-40 ${active ? 'bg-navy-100 font-semibold' : ''}`}
+    onMouseDown={event => event.preventDefault()} onClick={() => { if (editor && !disabled) run(editor); }}>{text}</button>;
+  return <div className="rounded-lg border border-navy-200 bg-white" data-cms-editor="tiptap">
     <div role="toolbar" aria-label="Tekstopmaak" className="sticky top-0 z-10 flex flex-wrap items-center gap-1 rounded-t-lg border-b border-navy-100 bg-white p-2 text-sm text-navy-900">
-      {button('Alinea', 'formatBlock', 'p')}
-      {button('H2', 'formatBlock', 'h2')}{button('H3', 'formatBlock', 'h3')}{button('H4', 'formatBlock', 'h4')}
-      {button('Vet', 'bold')}{button('Cursief', 'italic')}
-      {button('• Lijst', 'insertUnorderedList')}{button('1. Lijst', 'insertOrderedList')}
-      <button type="button" disabled={disabled} className="rounded px-2 py-1.5 hover:bg-navy-100" onPointerDown={event => event.preventDefault()} onMouseDown={event => event.preventDefault()} onClick={() => {
-        const current = window.getSelection();
-        selection.current = current?.rangeCount && ref.current?.contains(current.anchorNode) ? current.getRangeAt(0).cloneRange() : null;
-        setLinkOpen(true); setError('');
-      }}>Link</button>
-      {button('↶', 'undo')}{button('↷', 'redo')}{button('Opmaak wissen', 'removeFormat')}
+      {button('Alinea', e => e.chain().focus().setParagraph().run(), editor?.isActive('paragraph'))}
+      {([2, 3, 4] as const).map(level => <React.Fragment key={level}>{button(`H${level}`, e => e.chain().focus().setHeading({ level }).run(), editor?.isActive('heading', { level }))}</React.Fragment>)}
+      {button('Vet', e => e.chain().focus().toggleBold().run(), editor?.isActive('bold'))}
+      {button('Cursief', e => e.chain().focus().toggleItalic().run(), editor?.isActive('italic'))}
+      {button('• Lijst', e => e.chain().focus().toggleBulletList().run(), editor?.isActive('bulletList'))}
+      {button('1. Lijst', e => e.chain().focus().toggleOrderedList().run(), editor?.isActive('orderedList'))}
+      {button('Link', e => { setUrl(e.getAttributes('link').href ?? ''); setError(''); setLinkOpen(true); }, editor?.isActive('link'))}
+      {button('Regeleinde', e => e.chain().focus().setHardBreak().run())}
+      {button('↶', e => e.chain().focus().undo().run())}
+      {button('↷', e => e.chain().focus().redo().run())}
+      {button('Opmaak wissen', e => e.chain().focus().unsetAllMarks().clearNodes().run())}
     </div>
     {linkOpen && <div className="flex flex-wrap gap-2 border-b p-2">
       <input aria-label="Linkadres" disabled={disabled} className="min-w-0 flex-1 rounded border px-2 py-1 text-sm" value={url} onChange={e => setUrl(e.target.value)} placeholder="https://… of /diensten" />
-      <button type="button" disabled={disabled} onClick={() => {
+      <button type="button" disabled={disabled || !editor} onClick={() => {
         if (!safeLink(url)) { setError('Gebruik een http(s)-link, /pagina of #anker.'); return; }
-        ref.current?.focus();
-        const current = window.getSelection();
-        if (selection.current && current) { current.removeAllRanges(); current.addRange(selection.current); }
-        if (!selection.current || current?.isCollapsed) {
-          const link = document.createElement('a'); link.href = url; link.textContent = url;
-          command('insertHTML', link.outerHTML);
-        } else command('createLink', url);
+        if (!editor) return;
+        const chain = editor.chain().focus();
+        if (editor.state.selection.empty && !editor.isActive('link')) chain.insertContent({ type: 'text', text: url, marks: [{ type: 'link', attrs: { href: url } }] }).run();
+        else chain.extendMarkRange('link').setLink({ href: url }).run();
         setLinkOpen(false); setUrl('');
       }}>Toepassen</button>
       <button type="button" onClick={() => setLinkOpen(false)}>Annuleren</button>
       {error && <p role="alert" className="w-full text-sm text-red-700">{error}</p>}
     </div>}
-    <div ref={ref} id={id} data-cms-text-input={fieldKey} role="textbox" aria-label={label} aria-multiline="true" aria-disabled={disabled}
-      data-cms-input contentEditable={!disabled} suppressContentEditableWarning
-      className="cms-rich-text max-h-[45vh] min-h-[230px] overflow-y-auto p-4 outline-none focus:ring-2 focus:ring-inset focus:ring-navy-200"
-      onInput={emit} onPaste={event => {
-        event.preventDefault();
-        // Paste text only: office/browser markup cannot introduce unsafe attributes.
-        command('insertText', event.clipboardData.getData('text/plain'));
-      }} onDrop={event => event.preventDefault()} />
+    <EditorContent editor={editor} />
   </div>;
 }

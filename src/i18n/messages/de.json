@@ -1,4 +1,48 @@
 {
+  "mediaAlt": {
+    "yard": "Krekelberg Nautic Werft",
+    "boatLift": "Ein Boot wird auf der Werft von Krekelberg Nautic gekrant",
+    "boatForSale": "Boot zum Verkauf über Krekelberg Nautic",
+    "marina": "Krekelberg Nautic Yachthafen in Roermond",
+    "contact": "Krekelberg Nautic Werft und Yachthafen",
+    "about": "Krekelberg Werft",
+    "craftsmanship": "Handwerksarbeit auf der Krekelberg Werft",
+    "sales": "Yachten zum Verkauf bei Krekelberg Nautic",
+    "broker": "Krekelberg Yachtmakler",
+    "sellBoat": "Ihr Boot über Krekelberg Nautic verkaufen"
+  },
+  "reservationEdit": {
+    "title": "Leistungen vor Genehmigung ändern",
+    "preview": "Neuen Preis berechnen",
+    "total": "Gesamt inkl. MwSt.",
+    "save": "Änderungen und Preis bestätigen"
+  },
+  "quotation": {
+    "title": "Angebot",
+    "requestTitle": "Angebot anfragen",
+    "version": "Version",
+    "service": "Leistung",
+    "net": "Ohne MwSt. (€)",
+    "save": "Preisaufstellung speichern",
+    "send": "Angebot senden",
+    "accept": "Angebot annehmen",
+    "reject": "Angebot ablehnen",
+    "date": "Wunschtermin",
+    "time": "Gewünschte Uhrzeit",
+    "convert": "Reservierung erstellen",
+    "reservation": "Reservierung anzeigen",
+    "delivery": "E-Mail-Status",
+    "retry": "E-Mail erneut senden",
+    "checkDelivery": "Prüfen Sie zuerst den externen Posteingang. Kann die E-Mail erneut versendet werden?",
+    "conditions": "Die Preisannahme bestätigt noch keinen Termin. Die Werft prüft Verfügbarkeit und Bootsdaten.",
+    "status": {
+      "draft": "Entwurf",
+      "sent": "Gesendet",
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt",
+      "converted": "In Reservierung umgewandelt"
+    }
+  },
   "faqCategory": {
     "all": "Alle Fragen",
     "kraan": "Kranen & Reinigung",
@@ -902,6 +946,7 @@
       "postalPlaceholder": "6041 AB",
       "cityPlaceholder": "Roermond",
       "autocompleteHint": "Beginnen Sie mit der Straße und wählen Sie einen Vorschlag. Hausnummer, Postleitzahl und Ort werden dann ausgefüllt. Jedes Feld können Sie selbst anpassen.",
+      "bookingOnly": "Diese Angaben gehören zu Ihrer Buchungsanfrage. Ändern Sie Ihre gespeicherte Adresse in Ihrem angemeldeten Profil.",
       "manualFallback": "Adressvorschläge sind nicht verfügbar. Geben Sie Straße, Hausnummer, Postleitzahl und Ort selbst ein."
     },
     "validation": {
@@ -5283,7 +5328,10 @@
     "yardReassigned": "Neu zugewiesen",
     "yardStatusLine": "Status: :status",
     "yardSubject": "Werftplan · :status",
-    "yourBoat": "Ihr Boot"
+    "yourBoat": "Ihr Boot",
+    "rescheduled": "Ihr Krantermin wurde verschoben",
+    "rescheduledBody": "Ihr Termin wurde verschoben. Die aktualisierten Termindaten finden Sie unten.",
+    "yardRescheduled": "Neu geplant"
   },
   "offline": {
     "title": "Sie sind offline",
@@ -6105,5 +6153,49 @@
     "appointment": "Verknüpfter Termin",
     "contract": "Verknüpfter Lagervertrag",
     "move": "Vorausgehende Verlegung"
+  },
+  "portalAccount": {
+    "name": "Name",
+    "phone": "Telefon",
+    "street": "Straße",
+    "house_number": "Hausnummer",
+    "postal_code": "Postleitzahl",
+    "city": "Ort",
+    "country": "Ländercode",
+    "language": "Sprache",
+    "saved": "Änderungen gespeichert.",
+    "save": "Speichern",
+    "addBoat": "Yacht hinzufügen",
+    "editBoat": "Yacht bearbeiten",
+    "registration_number": "Registrierungsnummer",
+    "brand": "Marke",
+    "model": "Modell",
+    "build_year": "Baujahr",
+    "length_cm": "Länge (cm)",
+    "width_cm": "Breite (cm)",
+    "draft_cm": "Tiefgang (cm)",
+    "weight_kg": "Gewicht (kg)",
+    "type": "Typ",
+    "signedPdf": "Unterzeichneten Vertrag herunterladen",
+    "types": {
+      "motor": "Motoryacht",
+      "sail": "Segelyacht",
+      "rib": "RIB",
+      "trailer": "Trailer",
+      "other": "Sonstige"
+    },
+    "documents": "Dokumente",
+    "noDocuments": "Noch keine Dokumente.",
+    "category": "Kategorie",
+    "file": "Datei (PDF oder Bild, maximal 10 MB)",
+    "upload": "Hochladen",
+    "categories": {
+      "insurance": "Versicherung",
+      "registration": "Registrierung",
+      "ce_certificate": "CE-Zertifikat",
+      "purchase_agreement": "Kaufvertrag",
+      "survey": "Gutachten",
+      "other": "Sonstige"
+    }
   }
 }

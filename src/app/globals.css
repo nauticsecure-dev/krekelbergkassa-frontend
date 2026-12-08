@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep below-the-fold marketing sections in the DOM, but let supporting
+   browsers postpone their layout/paint. Editors retain the complete surface. */
+@supports (content-visibility: auto) {
+  :is(.public-home, .public-contact, .public-service) > section:not(:first-of-type) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
+  html[data-cms-toolbar] :is(.public-home, .public-contact, .public-service) > section {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}
+
 :root {
   --background: #f6f4f0;
   --foreground: #1a2e48;
@@ -294,5 +307,13 @@
   }
   .afspraken-calendar .fc .fc-timegrid-slot {
     height: 1.7rem;
+  }
+}
+
+/* Keep mobile scrolling and compositing inexpensive on public pages. */
+@media (max-width: 767px) {
+  .public-site [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

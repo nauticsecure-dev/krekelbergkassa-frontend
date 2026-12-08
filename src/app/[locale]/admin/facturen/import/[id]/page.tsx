@@ -84,7 +84,7 @@ export default function InvoiceImportReviewPage() {
   const approveM = useMutation((payload?: Record<string, unknown>) => invoiceImportsService.approve(id, payload));
   const rejectM = useMutation(() => invoiceImportsService.reject(id));
   const updateM = useMutation((payload: Record<string, unknown>) =>
-    invoiceImportsService.update(id, { extracted_data: payload })
+    invoiceImportsService.update(id, { extracted_data: { ...extracted, ...Object.fromEntries(Object.entries(payload).map(([key, value]) => [key, key.endsWith('_cents') && String(value).trim() !== '' ? Number(value) : value])) } })
   );
   const chargeToggleM = useMutation((val: boolean) =>
     invoiceImportsService.update(id, { charge_to_customer: val })
@@ -102,7 +102,7 @@ export default function InvoiceImportReviewPage() {
 
   // Reset editable state whenever the import id changes (navigation between imports).
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  React.useEffect(() => { setEditedFields({}); setEditedLines(null); }, [id]);
+  React.useEffect(() => { setEditedFields({}); setEditedLines(null); setBankChangeConfirmed(false); }, [id]);
   const proposals = ((matches.data?.matches ?? matches.data?.proposals ?? matches.data?.data ?? []) as Rec[]) ?? [];
   const pdfUrl = str((pdf.data ?? {}) as Rec, 'signed_url', 'url');
   const overallConf = confPct(data.ocr_confidence ?? data.confidence ?? data.average_confidence);
@@ -126,11 +126,16 @@ export default function InvoiceImportReviewPage() {
 
   const fieldRows: Array<{ key: string; label: string }> = [
     { key: 'supplier_name', label: t('adminNew.invoiceImports.reviewScreen.supplier') },
-    { key: 'supplier_document_number', label: t('adminNew.invoiceImports.reviewScreen.documentNumber') },
+    { key: 'invoice_number', label: t('adminNew.invoiceImports.reviewScreen.documentNumber') },
     { key: 'invoice_date', label: t('adminNew.invoiceImports.reviewScreen.date') },
-    { key: 'total_amount', label: t('adminNew.invoiceImports.reviewScreen.total') },
-    { key: 'vat_amount', label: t('adminNew.invoiceImports.reviewScreen.vat') },
+    { key: 'total_amount_cents', label: `${t('adminNew.invoiceImports.reviewScreen.total')} (cent)` },
+    { key: 'vat_amount_cents', label: `${t('adminNew.invoiceImports.reviewScreen.vat')} (cent)` },
   ];
+
+  fieldRows.push({ key: 'iban', label: 'IBAN' });
+  const [bankChangeConfirmed, setBankChangeConfirmed] = React.useState(false);
+  const financialEdits = () => Object.fromEntries(Object.entries(editedFields).map(([key, value]) =>
+    [key, key.endsWith('_cents') && value.trim() !== '' ? Number(value) : value]));
 
   const fieldConf = (data.field_confidence ?? extracted.field_confidence ?? {}) as Rec;
 
@@ -162,7 +167,7 @@ export default function InvoiceImportReviewPage() {
       // Best-effort link the freshly created supplier to this import.
       const newId = str(created, 'id');
       if (newId) {
-        await invoiceImportsService.approve(id, { supplier_id: newId }).catch(() => undefined);
+        await invoiceImportsService.update(id, { supplier_id: newId });
       }
       push({ tone: 'success', title: t('adminNew.invoiceImports.reviewScreen.supplierCreated') });
       setSupplierOpen(false);
@@ -302,7 +307,7 @@ export default function InvoiceImportReviewPage() {
             <AdminSectionCard title={t('adminNew.invoiceImports.reviewScreen.extracted')} icon={ScanText}>
               <div className="space-y-2.5">
                 {fieldRows.map(({ key, label }) => {
-                  const original = str(extracted, key) || str(data, key);
+                  const original = str(extracted, key) || str(data, key) || (key === 'invoice_number' ? str(data, 'supplier_document_number') : key === 'total_amount_cents' ? str(data, 'total_amount') : key === 'iban' ? str(extracted, 'supplier_iban') : '');
                   const edited = editedFields[key];
                   const displayValue = edited !== undefined ? edited : original;
                   const c = confPct((fieldConf as Rec)[key]);
@@ -377,7 +382,7 @@ export default function InvoiceImportReviewPage() {
                       if (!name) return;
                       try {
                         const created = await createCustomerM.mutate({ name });
-                        await invoiceImportsService.approve(id, { customer_id: String((created as unknown as Rec).id ?? '') }).catch(() => undefined);
+                        await invoiceImportsService.update(id, { customer_id: String((created as unknown as Rec).id ?? '') });
                         push({ tone: 'success', title: t('adminNew.invoiceImports.reviewScreen.customerCreated', { defaultValue: 'Klant aangemaakt' }) });
                         await imp.refetch();
                       } catch (err) {
@@ -626,6 +631,9 @@ export default function InvoiceImportReviewPage() {
         ) : null}
       </AdminContent>
 
+      {['supplier_invoice', 'purchase_invoice'].includes(str(data, 'document_type')) ? (
+        <label className="block p-4"><input type="checkbox" checked={bankChangeConfirmed} onChange={(event) => setBankChangeConfirmed(event.target.checked)} /> Gewijzigde bankgegevens onafhankelijk gecontroleerd</label>
+      ) : null}
       <AdminConfirmModal
         open={approveOpen}
         onClose={() => setApproveOpen(false)}
@@ -637,16 +645,16 @@ export default function InvoiceImportReviewPage() {
               old_value: str(extracted, k) || str(data, k) || null,
               new_value: editedFields[k],
             }));
-          const mergedExtracted = editedLines
-            ? { ...extracted, line_items: editedLines }
-            : undefined;
+          const mergedExtracted = { ...extracted, ...financialEdits(), ...(editedLines ? { line_items: editedLines } : {}) };
           return approveM.mutate({
+            reviewed_fields: ['supplier', 'invoice_number', 'vat', 'total', 'iban'],
+            bank_change_confirmed: bankChangeConfirmed,
             corrections: correctionsList.length > 0 ? correctionsList : undefined,
             extracted_data: mergedExtracted,
           });
         }, () => setApproveOpen(false))}
         title={t('adminNew.invoiceImports.approve')}
-        message={t('adminNew.invoiceImports.confirmApprove')}
+        message={`${t('adminNew.invoiceImports.confirmApprove')} Bevestig dat u leverancier, factuurnummer, btw, totaal en IBAN met het originele document hebt gecontroleerd.`}
         confirmLabel={t('adminNew.invoiceImports.approve')}
         cancelLabel={t('adminNew.common.cancel')}
         variant="primary"

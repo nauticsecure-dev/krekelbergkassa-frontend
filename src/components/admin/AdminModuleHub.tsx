@@ -45,7 +45,7 @@ export function AdminModuleHub({
                 {actionsLabel}
               </h2>
             ) : null}
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {actions.map(({ href, label, description, icon }) => (
                 <AdminQuickAction
                   key={href}
@@ -62,7 +62,7 @@ export function AdminModuleHub({
         {groups.map((group) => (
           <section key={group.title} className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-widest text-navy-500">{group.title}</h2>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {group.links.map(({ href, label, description, icon: Icon }) => (
                 <Link
                   key={href}

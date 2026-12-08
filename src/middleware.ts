@@ -134,9 +134,13 @@ export async function middleware(req: NextRequest) {
 
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set('x-locale', locale);
+  requestHeaders.set('x-site-path', pathname);
   // Readable admin URLs have native [id]/[slug] pages. Rewriting those URLs
   // back into this server adds a proxy hop that can time out during compilation.
   const res = NextResponse.next({ request: { headers: requestHeaders } });
+  if (process.env.SITE_INDEXABLE !== 'true' || isProtectedPath(pathname) || isAuthPath(pathname) || pathname.endsWith('/portal/verify')) {
+    res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (isProtectedPath(pathname) || isAuthPath(pathname) || pathname.endsWith('/portal/verify')) {
     res.headers.set('Cache-Control', 'no-store');
     if (recovery || pathname.endsWith('/portal/verify')) res.headers.set('Referrer-Policy', 'no-referrer');

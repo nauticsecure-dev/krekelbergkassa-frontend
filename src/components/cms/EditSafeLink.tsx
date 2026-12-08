@@ -87,7 +87,7 @@ export function EditSafeLink({
   }
 
   return (
-    <Link href={href} className={look} aria-label={ariaLabel}>
+    <Link prefetch={false} href={href} className={look} aria-label={ariaLabel}>
       {content}
     </Link>
   );

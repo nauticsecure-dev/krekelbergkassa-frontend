@@ -1,4 +1,5 @@
 'use client';
+import { QuotationPanel } from '@/components/admin/QuotationPanel';
 
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { tEnum } from '@/i18n/admin-enums';
@@ -202,6 +203,7 @@ export default function InvoiceDetailPage() {
       URL.revokeObjectURL(url);
     });
 
+  if (invoice?.quotation_status) return <AdminContent><QuotationPanel id={invoiceId} /></AdminContent>;
   return (
     <>
       <AdminPageHeader

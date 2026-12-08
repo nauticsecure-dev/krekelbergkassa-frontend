@@ -1,23 +1,26 @@
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
-import { Inter, Cormorant_Garamond } from 'next/font/google';
+import localFont from 'next/font/local';
 import { RegisterSW } from '@/components/pwa/RegisterSW';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: '../../public/fonts/Inter-variable.ttf',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 });
 
-const display = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const display = localFont({
+  src: '../../public/fonts/CormorantGaramond-variable.ttf',
+  weight: '500 700',
   variable: '--font-display',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
+  // Private/auth routes inherit this. The public site layout opts in per page.
+  robots: { index: false, follow: false },
   title: {
     default: 'Krekelberg Nautic — Jachtwerf in Roermond',
     template: '%s · Krekelberg Nautic',
@@ -45,12 +48,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const locale = headers().get('x-locale');
+  const locale = (await headers()).get('x-locale');
   const lang = locale === 'en' || locale === 'de' || locale === 'fr' ? locale : 'nl';
 
   return (
