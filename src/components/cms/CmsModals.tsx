@@ -276,12 +276,12 @@ export function TextEditModal({
       <ModalHeader title={t('cms.editText')} desc={blockKey} />
       <div className="space-y-4 overflow-y-auto px-6 py-5">
         {reviewLocales.length > 0 && <p role="status" className="rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-          {blockKey}: controleer de vertalingen ({reviewLocales.join(', ')}) tegen de huidige Nederlandse brontekst. Bestaande publicaties blijven behouden.
+          {t('cmsEditorCopy.reviewTranslations', { key: blockKey, locales: reviewLocales.join(', ') })}
         </p>}
         {Object.entries(values).map(([tag, value]) => {
           const tokens = unsupportedStaticVariables(blockKey, value ?? '');
           return tokens.length ? <p key={tag} role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
-            {blockKey} ({tag}): niet-ondersteunde variabelen {tokens.join(', ')}. Corrigeer deze tekst voordat u opslaat of publiceert.
+            {t('cmsEditorCopy.unsupportedVariables', { key: blockKey, locale: tag, tokens: tokens.join(', ') })}
           </p> : null;
         })}
         <LocaleTabs active={active} onChange={(tag) => {
@@ -290,8 +290,8 @@ export function TextEditModal({
           setAiPending(false); setActive(tag);
         }} />
         <div className="flex gap-1" aria-label="Weergave">
-          <button type="button" aria-pressed={!preview} className={cn('rounded px-3 py-1 text-sm', !preview && 'bg-navy-100')} onClick={() => setPreview(false)}>Bewerken</button>
-          <button type="button" aria-pressed={preview} className={cn('rounded px-3 py-1 text-sm', preview && 'bg-navy-100')} onClick={() => setPreview(true)}>Voorbeeld</button>
+          <button type="button" aria-pressed={!preview} className={cn('rounded px-3 py-1 text-sm', !preview && 'bg-navy-100')} onClick={() => setPreview(false)}>{t('cmsEditorCopy.edit')}</button>
+          <button type="button" aria-pressed={preview} className={cn('rounded px-3 py-1 text-sm', preview && 'bg-navy-100')} onClick={() => setPreview(true)}>{t('cmsEditorCopy.preview')}</button>
         </div>
         {preview && (isLong ? <div data-cms-preview className="cms-rich-text min-h-[230px] rounded-lg border p-4" dangerouslySetInnerHTML={{ __html: safeRichHtml(values[active] ?? '') }} />
           : <p data-cms-preview className="whitespace-pre-wrap rounded-lg border p-4">{values[active] ?? ''}</p>)}
@@ -312,7 +312,7 @@ export function TextEditModal({
         </div>
         <WritingAssistant key={`assistant:${blockKey}:${active}`} value={values[active] ?? ''} locale={active} rich={isLong} disabled={busy}
           onPendingChange={setAiPending} onApply={text => { setValues(v => ({ ...v, [active]: text })); if (active === 'nl-NL') setTranslationPrompt(true); }} />
-        {translationPrompt && <p className="text-sm font-semibold">Ook vertalen naar andere talen? Selecteer hieronder de gewenste talen.</p>}
+        {translationPrompt && <p className="text-sm font-semibold">{t('cmsEditorCopy.chooseLanguages')}</p>}
 
         {/* Auto-translate checkbox */}
         <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-navy-100 bg-navy-50 px-3 py-2.5 text-sm text-navy-700 transition hover:bg-navy-100">
@@ -324,7 +324,7 @@ export function TextEditModal({
             className="h-4 w-4 cursor-pointer accent-navy-900"
           />
           <Languages className="h-4 w-4 shrink-0 text-navy-500" />
-          <span>Vertalen naar andere talen</span>
+          <span>{t('cmsEditorCopy.otherLanguages')}</span>
           {autoTranslate && (
             <span className="ml-auto rounded bg-gold-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-gold-700">
               {t('cms.aiLabel')}
@@ -332,8 +332,8 @@ export function TextEditModal({
           )}
         </label>
         {autoTranslate && <fieldset className="space-y-2 rounded-lg border p-3 text-sm">
-          <legend>Vertalen met ChatGPT</legend>
-          <p className="text-xs text-navy-500">Selecteer talen en vertaal. Controleer daarna de taaltabs. Zelf bewerkte teksten blijven behouden; opslaan en publiceren blijven aparte stappen.</p>
+          <legend>{t('cmsEditorCopy.translate')}</legend>
+          <p className="text-xs text-navy-500">{t('cmsEditorCopy.translateHelp')}</p>
           {otherLocales.map(tag => <label key={tag} className="mr-4 inline-flex items-center gap-2">
             <input type="checkbox" disabled={busy} checked={selectedLocales.includes(tag)} onChange={e => setSelectedLocales(current => e.target.checked ? [...current, tag] : current.filter(value => value !== tag))} />
             {TAG_LABEL[tag]}{base[tag] ? ' (bestaand)' : ''}

@@ -6371,5 +6371,22 @@
     "5b481dc060d674fd": "Keine Verlagerung",
     "093cf1ec738f1654": "Rechnungsentwurf",
     "4e58da1c507e803d": "Rechnung"
+  },
+  "cmsEditorCopy": {
+    "edit": "Bearbeiten",
+    "preview": "Vorschau",
+    "apply": "Übernehmen",
+    "cancel": "Abbrechen",
+    "reviewTranslations": "{key}: Prüfen Sie die Übersetzungen ({locales}) anhand des aktuellen niederländischen Originals. Veröffentlichte Versionen bleiben erhalten.",
+    "unsupportedVariables": "{key} ({locale}): nicht unterstützte Variablen {tokens}. Korrigieren Sie den Text vor dem Speichern oder Veröffentlichen.",
+    "chooseLanguages": "Auch in andere Sprachen übersetzen? Wählen Sie unten die gewünschten Sprachen.",
+    "otherLanguages": "In andere Sprachen übersetzen",
+    "translate": "Mit ChatGPT übersetzen",
+    "translateHelp": "Wählen Sie Sprachen aus und übersetzen Sie. Prüfen Sie anschließend die Sprachregister. Ihre Änderungen bleiben erhalten. Speichern und Veröffentlichen sind separate Schritte.",
+    "writing": "ChatGPT erstellt einen Vorschlag. Sie können weiter bearbeiten.",
+    "original": "Original",
+    "suggestion": "KI-Vorschlag",
+    "reviewSuggestion": "Prüfen Sie Fakten, Bedingungen und Kontaktdaten vor der Übernahme. Speichern Sie Ihre Änderungen separat.",
+    "retry": "Erneut versuchen"
   }
 }

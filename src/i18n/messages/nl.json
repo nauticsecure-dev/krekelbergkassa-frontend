@@ -6371,5 +6371,22 @@
     "5b481dc060d674fd": "Geen verplaatsing",
     "093cf1ec738f1654": "Conceptfactuur",
     "4e58da1c507e803d": "Factuur"
+  },
+  "cmsEditorCopy": {
+    "edit": "Bewerken",
+    "preview": "Voorbeeld",
+    "apply": "Toepassen",
+    "cancel": "Annuleren",
+    "reviewTranslations": "{key}: controleer de vertalingen ({locales}) tegen de huidige Nederlandse brontekst. Bestaande publicaties blijven behouden.",
+    "unsupportedVariables": "{key} ({locale}): niet-ondersteunde variabelen {tokens}. Corrigeer deze tekst voordat u opslaat of publiceert.",
+    "chooseLanguages": "Ook vertalen naar andere talen? Selecteer hieronder de gewenste talen.",
+    "otherLanguages": "Vertalen naar andere talen",
+    "translate": "Vertalen met ChatGPT",
+    "translateHelp": "Selecteer talen en vertaal. Controleer daarna de taaltabs. Zelf bewerkte teksten blijven behouden; opslaan en publiceren blijven aparte stappen.",
+    "writing": "ChatGPT schrijft een voorstel. U kunt verder bewerken.",
+    "original": "Origineel",
+    "suggestion": "AI-voorstel",
+    "reviewSuggestion": "Controleer feiten, voorwaarden en contactgegevens voordat u toepast. Opslaan blijft een aparte stap.",
+    "retry": "Opnieuw"
   }
 }

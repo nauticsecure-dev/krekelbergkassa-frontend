@@ -6371,5 +6371,22 @@
     "5b481dc060d674fd": "Aucun déplacement",
     "093cf1ec738f1654": "Brouillon de facture",
     "4e58da1c507e803d": "Facture"
+  },
+  "cmsEditorCopy": {
+    "edit": "Modifier",
+    "preview": "Aperçu",
+    "apply": "Appliquer",
+    "cancel": "Annuler",
+    "reviewTranslations": "{key} : vérifiez les traductions ({locales}) par rapport au texte source néerlandais actuel. Les versions publiées sont conservées.",
+    "unsupportedVariables": "{key} ({locale}) : variables non prises en charge {tokens}. Corrigez ce texte avant de l’enregistrer ou de le publier.",
+    "chooseLanguages": "Traduire dans d’autres langues ? Sélectionnez les langues ci-dessous.",
+    "otherLanguages": "Traduire dans d’autres langues",
+    "translate": "Traduire avec ChatGPT",
+    "translateHelp": "Sélectionnez les langues et traduisez. Vérifiez ensuite chaque onglet de langue. Vos modifications sont conservées. L’enregistrement et la publication sont deux étapes distinctes.",
+    "writing": "ChatGPT rédige une proposition. Vous pouvez continuer à modifier le texte.",
+    "original": "Original",
+    "suggestion": "Proposition de l’IA",
+    "reviewSuggestion": "Vérifiez les faits, les conditions et les coordonnées avant d’appliquer la proposition. Enregistrez vos modifications séparément.",
+    "retry": "Réessayer"
   }
 }

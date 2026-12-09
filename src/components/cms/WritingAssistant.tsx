@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import * as React from 'react';
 import { cmsService } from '@/lib/services';
 import { RichTextField } from './RichTextField';
@@ -19,6 +20,7 @@ export function WritingAssistant({ value, locale, rich, disabled, onApply, onPen
   value: string; locale: string; rich: boolean; disabled: boolean;
   onApply: (text: string) => void; onPendingChange: (pending: boolean) => void;
 }) {
+  const { t } = useIntl();
   const [menu, setMenu] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [action, setAction] = React.useState<string>('structure');
@@ -54,19 +56,19 @@ export function WritingAssistant({ value, locale, rich, disabled, onApply, onPen
         </button>)}
       </div>}
     </div>
-    {loading && <div role="status" className="text-sm">ChatGPT schrijft een voorstel. U kunt verder bewerken. <button type="button" className="underline" onClick={cancel}>Annuleren</button></div>}
+    {loading && <div role="status" className="text-sm">{t('cmsEditorCopy.writing')} <button type="button" className="underline" onClick={cancel}>{t('cmsEditorCopy.cancel')}</button></div>}
     {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
     {proposal && <section aria-label="AI-voorstel" className="space-y-3 rounded-xl border border-violet-200 p-3">
       <div className="grid gap-4 md:grid-cols-2">
-        <div><h3 className="mb-2 font-semibold">Origineel</h3>
+        <div><h3 className="mb-2 font-semibold">{t('cmsEditorCopy.original')}</h3>
           {rich ? <div className="cms-rich-text rounded-lg bg-navy-50 p-3" dangerouslySetInnerHTML={{ __html: safeRichHtml(proposal.original) }} /> : <p className="whitespace-pre-wrap">{proposal.original}</p>}
         </div>
-        <div><h3 className="mb-2 font-semibold">AI-voorstel</h3>
+        <div><h3 className="mb-2 font-semibold">{t('cmsEditorCopy.suggestion')}</h3>
           {rich ? <RichTextField label="AI-voorstel bewerken" value={proposal.text} onChange={text => setProposal({ ...proposal, text })} />
             : <textarea aria-label="AI-voorstel bewerken" rows={8} className="w-full rounded border p-3" value={proposal.text} onChange={e => setProposal({ ...proposal, text: e.target.value })} />}
         </div>
       </div>
-      <p className="text-xs text-navy-600">Controleer feiten, voorwaarden en contactgegevens voordat u toepast. Opslaan blijft een aparte stap.</p>
+      <p className="text-xs text-navy-600">{t('cmsEditorCopy.reviewSuggestion')}</p>
       {proposal.warnings.map((warning, index) => <p key={index} role="status" className="text-sm text-amber-800">{warning}</p>)}
       <div className="flex flex-wrap gap-3 text-sm">
         <button type="button" disabled={loading || disabled || !proposal.text.trim()} className="rounded bg-navy-900 px-3 py-2 text-white" onClick={() => {
@@ -75,9 +77,9 @@ export function WritingAssistant({ value, locale, rich, disabled, onApply, onPen
             setError('Het bewerkte voorstel wijzigt cijfers, contactgegevens, links of variabelen. Herstel deze voordat u toepast.'); return;
           }
           onApply(proposal.text); setProposal(null); setError('');
-        }}>✓ Toepassen</button>
-        <button type="button" disabled={loading || disabled} onClick={() => void generate()}>↻ Opnieuw</button>
-        <button type="button" onClick={cancel}>Annuleren</button>
+        }}>✓ {t('cmsEditorCopy.apply')}</button>
+        <button type="button" disabled={loading || disabled} onClick={() => void generate()}>↻ {t('cmsEditorCopy.retry')}</button>
+        <button type="button" onClick={cancel}>{t('cmsEditorCopy.cancel')}</button>
       </div>
     </section>}
   </div>;

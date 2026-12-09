@@ -151,7 +151,7 @@ export default function PortalDocumentsPage() {
         <PortalSectionCard title={t('adminNew.portal.stalling.title')} icon={FileText}>
           {contracts.loading && <LoadingState label={t('adminNew.portal.stalling.loading')} variant="list" />}
           {contracts.error && <ErrorState message={contracts.error} onRetry={() => void contracts.refetch()} />}
-          {!contracts.loading && !contracts.error && !contracts.data?.some(contract => contract.has_signed_pdf) && <p>{t('portalAccount.noDocuments')}</p>}
+          {!contracts.loading && !contracts.error && !contracts.data?.some(contract => contract.has_signed_pdf) && <p><TranslatedText textKey="portalAccount.noDocuments" /></p>}
           {contracts.data?.filter(contract => contract.has_signed_pdf).map(contract => <div key={contract.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><span>{contract.contract_number}</span><SignedContractButton id={contract.id} /></div>)}
         </PortalSectionCard>
         <PortalSectionCard

@@ -6371,5 +6371,22 @@
     "5b481dc060d674fd": "No move",
     "093cf1ec738f1654": "Draft invoice",
     "4e58da1c507e803d": "Invoice"
+  },
+  "cmsEditorCopy": {
+    "edit": "Edit",
+    "preview": "Preview",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "reviewTranslations": "{key}: review the translations ({locales}) against the current Dutch source. Existing published versions are preserved.",
+    "unsupportedVariables": "{key} ({locale}): unsupported variables {tokens}. Correct this text before saving or publishing.",
+    "chooseLanguages": "Translate into other languages? Select the languages below.",
+    "otherLanguages": "Translate into other languages",
+    "translate": "Translate with ChatGPT",
+    "translateHelp": "Select languages and translate. Then review each language tab. Your edits are preserved. Saving and publishing are separate steps.",
+    "writing": "ChatGPT is drafting a suggestion. You can keep editing.",
+    "original": "Original",
+    "suggestion": "AI suggestion",
+    "reviewSuggestion": "Check facts, terms, and contact details before applying. Save your changes separately.",
+    "retry": "Try again"
   }
 }

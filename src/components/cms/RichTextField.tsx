@@ -1,5 +1,6 @@
 'use client';
 
+import { useIntl } from '@/i18n/IntlProvider';
 import * as React from 'react';
 import { EditorContent, useEditor, type Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
@@ -10,6 +11,7 @@ import { safeLink, safeRichHtml } from './rich-text';
 export function RichTextField({ value, onChange, disabled, label, id, fieldKey }: {
   value: string; onChange: (value: string) => void; disabled?: boolean; label: string; id?: string; fieldKey?: string;
 }) {
+  const { t } = useIntl();
   const [linkOpen, setLinkOpen] = React.useState(false);
   const [url, setUrl] = React.useState('');
   const [error, setError] = React.useState('');
@@ -99,8 +101,8 @@ export function RichTextField({ value, onChange, disabled, label, id, fieldKey }
         if (editor.state.selection.empty && !editor.isActive('link')) chain.insertContent({ type: 'text', text: url, marks: [{ type: 'link', attrs: { href: url } }] }).run();
         else chain.extendMarkRange('link').setLink({ href: url }).run();
         setLinkOpen(false); setUrl('');
-      }}>Toepassen</button>
-      <button type="button" onClick={() => setLinkOpen(false)}>Annuleren</button>
+      }}>{t('cmsEditorCopy.apply')}</button>
+      <button type="button" onClick={() => setLinkOpen(false)}>{t('cmsEditorCopy.cancel')}</button>
       {error && <p role="alert" className="w-full text-sm text-red-700">{error}</p>}
     </div>}
     <EditorContent editor={editor} />

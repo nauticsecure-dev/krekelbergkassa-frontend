@@ -109,7 +109,7 @@ export default function PortalBoatsPage() {
           icon={Ship}
           action={
             <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => setAdding(true)}>{t('portalAccount.addBoat')}</Button>
+            <Button variant="outline" size="sm" onClick={() => setAdding(true)}><TranslatedText textKey="portalAccount.addBoat" /></Button>
             <Link href={`/${locale}/kraanafspraak`}>
               <Button variant="gold" size="sm">{<TranslatedText textKey={'adminNew.portal.boats.planService'} />}</Button>
             </Link>
@@ -176,7 +176,7 @@ export default function PortalBoatsPage() {
               subtitle={selected.registration_number || t('adminNew.portal.boats.noRegistration')}
             />
             <PortalModalBody>
-              {editing ? <BoatDetailsForm key={selected.id} boat={selected} onCancel={() => setEditing(false)} onSaved={async updated => { await boats.refetch(); setSelected(updated); setEditing(false); }} /> : <Button variant="outline" onClick={() => setEditing(true)}>{t('portalAccount.editBoat')}</Button>}
+              {editing ? <BoatDetailsForm key={selected.id} boat={selected} onCancel={() => setEditing(false)} onSaved={async updated => { await boats.refetch(); setSelected(updated); setEditing(false); }} /> : <Button variant="outline" onClick={() => setEditing(true)}><TranslatedText textKey="portalAccount.editBoat" /></Button>}
               <div className="aspect-[16/7] overflow-hidden rounded-xl">
                 <BoatPhoto boat={selected} />
               </div>

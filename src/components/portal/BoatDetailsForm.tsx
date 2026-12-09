@@ -1,5 +1,6 @@
 'use client';
 
+import { TranslatedText } from '@/components/cms/TranslatedText';
 import * as React from 'react';
 import { useIntl } from '@/i18n/IntlProvider';
 import { Button } from '@/components/ui/Button';
@@ -25,13 +26,13 @@ export function BoatDetailsForm({ boat, onSaved, onCancel }: { boat?: PortalBoat
   }
   return <form onSubmit={submit} className="space-y-4">
     <div className="grid gap-4 sm:grid-cols-2">
-      {fields.map(key => <label key={key} className="block text-sm font-semibold">{t('portalAccount.' + key)}
+      {fields.map(key => <label key={key} className="block text-sm font-semibold"><TranslatedText textKey={`portalAccount.${key}`} />
         <input name={key} defaultValue={boat?.[key] ?? ''} type={limits[key] ? 'number' : 'text'}
           min={limits[key]?.[0]} max={limits[key]?.[1]} step={limits[key] ? 1 : undefined} maxLength={key === 'name' ? 255 : 100}
           required={['name', 'length_cm', 'width_cm'].includes(key)}
           className="mt-2 min-h-12 w-full rounded-lg border border-navy-200 px-3 text-base" />
       </label>)}
-      <label className="block text-sm font-semibold">{t('portalAccount.type')}
+      <label className="block text-sm font-semibold"><TranslatedText textKey="portalAccount.type" />
         <select name="type" defaultValue={boat?.type ?? 'motor'} className="mt-2 min-h-12 w-full rounded-lg border border-navy-200 px-3 text-base">
           {['motor', 'sail', 'rib', 'trailer', 'other'].map(type => <option key={type} value={type}>{t('portalAccount.types.' + type)}</option>)}
         </select>
@@ -39,8 +40,8 @@ export function BoatDetailsForm({ boat, onSaved, onCancel }: { boat?: PortalBoat
     </div>
     {error && <p role="alert" className="text-rose-700">{error}</p>}
     <div className="flex flex-wrap gap-3">
-      <Button type="submit" variant="gold" disabled={busy}>{t('portalAccount.save')}</Button>
-      <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>{t('adminNew.common.cancel')}</Button>
+      <Button type="submit" variant="gold" disabled={busy}><TranslatedText textKey="portalAccount.save" /></Button>
+      <Button type="button" variant="outline" onClick={onCancel} disabled={busy}><TranslatedText textKey="adminNew.common.cancel" /></Button>
     </div>
   </form>;
 }

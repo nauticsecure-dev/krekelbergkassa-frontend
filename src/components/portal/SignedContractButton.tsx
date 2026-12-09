@@ -1,5 +1,6 @@
 'use client';
 
+import { TranslatedText } from '@/components/cms/TranslatedText';
 import * as React from 'react';
 import { Button } from '@/components/ui/Button';
 import { portalService } from '@/lib/services';
@@ -21,6 +22,6 @@ export function SignedContractButton({ id }: { id: string }) {
     } catch (err) { setError(getApiErrorMessage(err, t('login.requestFailed'))); }
     finally { setBusy(false); }
   }
-  return <div><Button variant="gold" disabled={busy} onClick={() => void download()}>{t('portalAccount.signedPdf')}</Button>
+  return <div><Button variant="gold" disabled={busy} onClick={() => void download()}><TranslatedText textKey="portalAccount.signedPdf" /></Button>
     {error && <p role="alert" className="mt-2 text-rose-700">{error}</p>}</div>;
 }

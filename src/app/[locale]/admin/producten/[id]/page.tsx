@@ -937,10 +937,10 @@ export default function ProductDetailPage() {
             />
             <p className="text-xs text-navy-400">{<TranslatedText textKey={'adminNew.products.ai.hint'} />}</p>
             {aiProposal && <div className="mt-4 grid grid-cols-2 gap-4" aria-label={t('cms.desktopPreview')}>
-              <figure><figcaption className="mb-2 text-sm">{t('cms.existingImage')}</figcaption>
+              <figure><figcaption className="mb-2 text-sm"><TranslatedText textKey="cms.existingImage" /></figcaption>
                 {aiProposal.original && <img src={aiProposal.original} alt={t('cms.existingImage')} className="h-40 w-full rounded object-contain" />}
               </figure>
-              <figure><figcaption className="mb-2 text-sm">{t('adminNew.products.ai.imageTitle')}</figcaption>
+              <figure><figcaption className="mb-2 text-sm"><TranslatedText textKey="adminNew.products.ai.imageTitle" /></figcaption>
                 <img src={aiProposal.url} alt={t('adminNew.products.ai.imageTitle')} className="h-40 w-full rounded object-contain" />
               </figure>
             </div>}
@@ -949,7 +949,7 @@ export default function ProductDetailPage() {
             <Button type="button" variant="ghost" disabled={updateProduct.loading} onClick={closeAi}>
               {<TranslatedText textKey={'adminNew.common.cancel'} />}
             </Button>
-            {aiProposal && <Button type="button" variant="gold" disabled={generateImage.loading || updateProduct.loading} onClick={() => void onApplyAiImage()}>{t('adminNew.common.save')}</Button>}
+            {aiProposal && <Button type="button" variant="gold" disabled={generateImage.loading || updateProduct.loading} onClick={() => void onApplyAiImage()}><TranslatedText textKey="adminNew.common.save" /></Button>}
             <Button type="submit" variant="outline" disabled={generateImage.loading || updateProduct.loading}>
               {generateImage.loading ? <TranslatedText textKey={'adminNew.products.ai.generating'} /> : <TranslatedText textKey={'adminNew.products.ai.generate'} />}
             </Button>
