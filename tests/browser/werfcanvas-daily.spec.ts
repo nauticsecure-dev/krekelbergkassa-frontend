@@ -669,7 +669,7 @@ async function transparentMapPhoto(page: Page) {
 test('overview scene refreshes after selection and restores SVG detail and keyboard focus', async ({ page, browser }) => {
   await workspace(page, () => yard());
   const map = await openCanvas(page);
-  const raster = map.locator('..').locator('canvas[data-yard-scene-raster]');
+  const raster = map.locator('..').locator('..').locator('canvas[data-yard-scene-raster]');
   await expect(raster).toHaveAttribute('data-state', 'ready');
   await expect(raster).toBeVisible();
   const pixels = await raster.evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL());
@@ -696,15 +696,18 @@ test('overview scene refreshes after selection and restores SVG detail and keybo
     const densePage = await retina.newPage();
     await workspace(densePage, () => yard());
     const denseMap = await openCanvas(densePage);
-    const denseRaster = denseMap.locator('..').locator('canvas[data-yard-scene-raster]');
+    const denseRaster = denseMap.locator('..').locator('..').locator('canvas[data-yard-scene-raster]');
     await expect(denseRaster).toHaveAttribute('data-state', 'ready');
     await expect(denseRaster).toBeVisible();
     const size = await denseMap.evaluate(svg => {
-      const canvas = svg.parentElement!.querySelector<HTMLCanvasElement>('canvas[data-yard-scene-raster]')!;
+      const canvas = svg.closest('[data-yard-viewport]')!.querySelector<HTMLCanvasElement>('canvas[data-yard-scene-raster]')!;
       return { density: window.devicePixelRatio, width: svg.clientWidth, height: svg.clientHeight,
-        rasterWidth: canvas.width, rasterHeight: canvas.height };
+        rasterWidth: Number(canvas.dataset.artworkWidth), rasterHeight: Number(canvas.dataset.artworkHeight),
+        viewportWidth: canvas.width, viewportHeight: canvas.height };
     });
     expect(size.density).toBe(2);
+    expect(size.viewportWidth).toBe(Math.ceil(size.width * 2));
+    expect(size.viewportHeight).toBe(Math.ceil(size.height * 2));
     expect(size.rasterWidth).toBe(Math.ceil(size.width * 4));
     expect(size.rasterHeight).toBe(Math.ceil(size.height * 4));
     expect(size.rasterWidth * size.rasterHeight).toBeLessThanOrEqual(16_777_216);
@@ -764,7 +767,7 @@ test('a photo without canvas CORS permission remains visible through its origina
     await expect(photo).toHaveAttribute('href', url);
     await expect(photo).toHaveAttribute('data-yard-photo-mode', 'original');
     await expect(photo).toHaveAttribute('data-fallback-loaded', 'true');
-    await expect(map.locator('..').locator('canvas[data-yard-scene-raster]')).toHaveAttribute('data-state', 'fallback');
+    await expect(map.locator('..').locator('..').locator('canvas[data-yard-scene-raster]')).toHaveAttribute('data-state', 'fallback');
     await expect(map).not.toHaveCSS('opacity', '0');
   } finally {
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
@@ -1055,7 +1058,7 @@ test('250-boat photographic map meets load, zoom, search and concurrent planning
       })))) });
     throw error;
   });
-  const sceneRaster = map.locator('..').locator('canvas[data-yard-scene-raster]');
+  const sceneRaster = map.locator('..').locator('..').locator('canvas[data-yard-scene-raster]');
   await expect(sceneRaster).toHaveAttribute('data-state', 'ready');
   await expect(sceneRaster).toBeVisible();
   const loadMs = await page.evaluate(async () => {

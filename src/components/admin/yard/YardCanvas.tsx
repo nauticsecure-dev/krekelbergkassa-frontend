@@ -1126,7 +1126,8 @@ export default function YardCanvas({ locale }: { locale: string }) {
           </button>
           {selected && <button className={`${control} absolute right-2 top-14 z-10 lg:hidden`} aria-label="Acties voor geselecteerde boot"
             onClick={() => setMenu(menu ? undefined : { boat: selected })}>⋯</button>}
-          <YardViewport cameraRef={camera} store={cameraState} projection={projection} className={expanded ? 'h-full' : undefined}>
+          <YardViewport cameraRef={camera} store={cameraState} projection={projection} className={expanded ? 'h-full' : undefined}
+            overlay={projection.ready && <YardSceneRaster scene={svg} camera={cameraState} projection={projection} />}>
           <svg ref={svg} tabIndex={0} aria-label="Interactieve werfkaart"
             className={`block w-full touch-none select-none ${expanded ? 'h-full' : 'h-[min(74dvh,65vw)] min-h-[340px]'}`}
             viewBox={`0 0 ${yard.width} ${yard.height}`}>
@@ -1201,7 +1202,6 @@ export default function YardCanvas({ locale }: { locale: string }) {
               })}
             </g>
           </svg>
-          {projection.ready && <YardSceneRaster scene={svg} camera={cameraState} projection={projection} />}
           </YardViewport>
           {labels && <YardBoatLabels scene={svg} camera={cameraState} projection={projection} candidates={visible.flatMap(boat => {
               const draftPosition = draft?.id === boat.id ? draft.position : groupDestinations.find(member => member.id === boat.id)?.position;
