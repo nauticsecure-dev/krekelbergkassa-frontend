@@ -53,6 +53,7 @@ function confTone(pct: number): React.ComponentProps<typeof Badge>['tone'] {
 }
 
 export default function InvoiceImportReviewPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const params = useParams();
@@ -269,7 +270,7 @@ export default function InvoiceImportReviewPage() {
             ) : pdfUrl ? (
               <div className="overflow-auto rounded-lg border border-navy-100 bg-sand-50" style={{ maxHeight: 600 }}>
                 <iframe
-                  title="source-pdf"
+                  title={adminText('adminCopy.b98860f32f7b6873')}
                   src={pdfUrl}
                   className="origin-top-left border-0"
                   style={{
@@ -485,7 +486,7 @@ export default function InvoiceImportReviewPage() {
 
             {/* accounting suggestions */}
             {Array.isArray(data.accounting_suggestions) && (data.accounting_suggestions as Rec[]).length > 0 ? (
-              <AdminSectionCard title="Boekhoudkundige suggesties" icon={BookOpen}>
+              <AdminSectionCard title={adminText('adminCopy.96d5d0767442e594')} icon={BookOpen}>
                 <ul className="space-y-1.5">
                   {(data.accounting_suggestions as Rec[]).map((s, i) => (
                     <li key={i} className="rounded-lg border border-navy-50 bg-sand-50/40 px-3 py-2 text-sm">
@@ -577,7 +578,7 @@ export default function InvoiceImportReviewPage() {
           const items = ((resolvedItems.data as Rec | null)?.items ?? []) as Rec[];
           if (items.length === 0) return null;
           return (
-            <AdminSectionCard title="Gekoppelde producten" icon={ScanText} className="mt-5">
+            <AdminSectionCard title={adminText('adminCopy.7b30e340802ee20f')} icon={ScanText} className="mt-5">
               <AdminTableCard>
                 <AdminTable minWidth={680}>
                   <AdminTableHead>
@@ -632,7 +633,7 @@ export default function InvoiceImportReviewPage() {
       </AdminContent>
 
       {['supplier_invoice', 'purchase_invoice'].includes(str(data, 'document_type')) ? (
-        <label className="block p-4"><input type="checkbox" checked={bankChangeConfirmed} onChange={(event) => setBankChangeConfirmed(event.target.checked)} /> Gewijzigde bankgegevens onafhankelijk gecontroleerd</label>
+        <label className="block p-4"><input type="checkbox" checked={bankChangeConfirmed} onChange={(event) => setBankChangeConfirmed(event.target.checked)} />  {adminText('adminCopy.74b550eb0d7b75ae')}</label>
       ) : null}
       <AdminConfirmModal
         open={approveOpen}
@@ -677,7 +678,7 @@ export default function InvoiceImportReviewPage() {
         open={linkWorkbonOpen}
         onClose={() => setLinkWorkbonOpen(false)}
         onConfirm={() => act('Werkbon gekoppeld', () => linkWorkbonM.mutate(linkWorkbonId), () => setLinkWorkbonOpen(false))}
-        title="Koppelen aan werkbon"
+        title={adminText('adminCopy.44ba3d227d99a98e')}
         message={`Weet u zeker dat u dit document wilt koppelen aan werkbon ${
           (() => {
             const p = proposals.find((pr) => str(pr, 'work_order_id', 'id') === linkWorkbonId);

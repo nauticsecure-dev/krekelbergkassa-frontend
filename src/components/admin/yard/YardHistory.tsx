@@ -4,6 +4,8 @@ import { TranslatedText } from '@/components/cms/TranslatedText';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
+import { useIntl } from '@/i18n/IntlProvider';
+import { tEnum } from '@/i18n/admin-enums';
 
 export const yardEndpoint = '/v1/admin/yard-canvas';
 
@@ -33,6 +35,7 @@ type HistoryEvent = {
 };
 
 export function YardHistory({ locale, boatId, revision, initialSource = '' }: { locale: string; boatId?: string; revision: number; initialSource?: string }) {
+  const { t } = useIntl();
   const [filters, setFilters] = useState<Record<string, string>>({ source: initialSource });
   const [page, setPage] = useState(1);
   const [history, setHistory] = useState<HistoryResult>();
@@ -70,7 +73,7 @@ export function YardHistory({ locale, boatId, revision, initialSource = '' }: { 
         <tbody>{Array.from(new Set([...Object.keys(history.coverage.sources), ...Object.keys(history.coverage.unattributed.sources)])).map(source => {
           const totals = history.coverage!.sources[source];
           return <tr key={source}>
-          <td><TranslatedText textKey={`yardHistory.sources.${source}`} fallbackText={source} /></td>
+          <td>{tEnum(t, 'yardHistorySource', source)}</td>
           <td>{totals?.available_events ?? 0}</td><td>{totals?.observed_snapshots ?? 0}</td><td>{totals?.unlinked_events ?? 0}</td>
           <td>{history.coverage!.unattributed.sources[source] ?? 0}</td>
         </tr>; })}</tbody>

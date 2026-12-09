@@ -15,6 +15,24 @@ const boatName = 'Synthetic Aurora';
 const position = { x: 60, y: 45, scale: 1, rotation: 0 };
 const placement = { actual: position, planned: null, previous: null, presence: 'arrived', version: 1 };
 
+for (const [locale, labels] of Object.entries({
+  nl: ['Interactieve werfkaart', 'Werfcanvas werkbalk', 'Inzoomen', 'Zoomniveau'],
+  en: ['Interactive yard map', 'Yard map toolbar', 'Zoom in', 'Zoom level'],
+  de: ['Interaktive Werftkarte', 'Werftkarten-Werkzeugleiste', 'Vergrößern', 'Zoomstufe'],
+  fr: ['Plan interactif du chantier', 'Barre d’outils du plan du chantier', 'Zoomer', 'Niveau de zoom'],
+})) {
+  test(`yard controls expose translated accessible names and retain zoom behavior in ${locale}`, async ({ page }) => {
+    await workspace(page, () => yard());
+    await page.goto(canvasPath.replace('/nl/', `/${locale}/`));
+    await expect(page.getByLabel(labels[0], { exact: true })).toBeVisible();
+    const toolbar = page.getByRole('group', { name: labels[1], exact: true });
+    await expect(toolbar).toBeVisible();
+    await expect(page.getByLabel(labels[3], { exact: true })).toHaveText('100%');
+    await toolbar.getByRole('button', { name: labels[2], exact: true }).click();
+    await expect(page.getByLabel(labels[3], { exact: true })).toHaveText('125%');
+  });
+}
+
 test('service board drag uses guarded transitions and retains cards after a rejected drop', async ({ page }) => {
   await workspace(page, () => ({ ...yard(), can_execute: true }));
   const columns = ['open', 'in_progress', 'done', 'cancelled'].map((state, index) => ({
@@ -669,7 +687,7 @@ async function transparentMapPhoto(page: Page) {
 test('overview scene refreshes after selection and restores SVG detail and keyboard focus', async ({ page, browser }) => {
   await workspace(page, () => yard());
   const map = await openCanvas(page);
-  const raster = map.locator('..').locator('canvas[data-yard-scene-raster]');
+  const raster = map.locator('..').locator('..').locator('canvas[data-yard-scene-raster]');
   await expect(raster).toHaveAttribute('data-state', 'ready');
   await expect(raster).toBeVisible();
   const pixels = await raster.evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL());
@@ -696,15 +714,18 @@ test('overview scene refreshes after selection and restores SVG detail and keybo
     const densePage = await retina.newPage();
     await workspace(densePage, () => yard());
     const denseMap = await openCanvas(densePage);
-    const denseRaster = denseMap.locator('..').locator('canvas[data-yard-scene-raster]');
+    const denseRaster = denseMap.locator('..').locator('..').locator('canvas[data-yard-scene-raster]');
     await expect(denseRaster).toHaveAttribute('data-state', 'ready');
     await expect(denseRaster).toBeVisible();
     const size = await denseMap.evaluate(svg => {
-      const canvas = svg.parentElement!.querySelector<HTMLCanvasElement>('canvas[data-yard-scene-raster]')!;
+      const canvas = svg.closest('[data-yard-viewport]')!.querySelector<HTMLCanvasElement>('canvas[data-yard-scene-raster]')!;
       return { density: window.devicePixelRatio, width: svg.clientWidth, height: svg.clientHeight,
-        rasterWidth: canvas.width, rasterHeight: canvas.height };
+        rasterWidth: Number(canvas.dataset.artworkWidth), rasterHeight: Number(canvas.dataset.artworkHeight),
+        viewportWidth: canvas.width, viewportHeight: canvas.height };
     });
     expect(size.density).toBe(2);
+    expect(size.viewportWidth).toBe(Math.ceil(size.width * 2));
+    expect(size.viewportHeight).toBe(Math.ceil(size.height * 2));
     expect(size.rasterWidth).toBe(Math.ceil(size.width * 4));
     expect(size.rasterHeight).toBe(Math.ceil(size.height * 4));
     expect(size.rasterWidth * size.rasterHeight).toBeLessThanOrEqual(16_777_216);
@@ -764,7 +785,7 @@ test('a photo without canvas CORS permission remains visible through its origina
     await expect(photo).toHaveAttribute('href', url);
     await expect(photo).toHaveAttribute('data-yard-photo-mode', 'original');
     await expect(photo).toHaveAttribute('data-fallback-loaded', 'true');
-    await expect(map.locator('..').locator('canvas[data-yard-scene-raster]')).toHaveAttribute('data-state', 'fallback');
+    await expect(map.locator('..').locator('..').locator('canvas[data-yard-scene-raster]')).toHaveAttribute('data-state', 'fallback');
     await expect(map).not.toHaveCSS('opacity', '0');
   } finally {
     await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
@@ -1055,7 +1076,7 @@ test('250-boat photographic map meets load, zoom, search and concurrent planning
       })))) });
     throw error;
   });
-  const sceneRaster = map.locator('..').locator('canvas[data-yard-scene-raster]');
+  const sceneRaster = map.locator('..').locator('..').locator('canvas[data-yard-scene-raster]');
   await expect(sceneRaster).toHaveAttribute('data-state', 'ready');
   await expect(sceneRaster).toBeVisible();
   const loadMs = await page.evaluate(async () => {

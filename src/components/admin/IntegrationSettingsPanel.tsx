@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/Badge';
 import { getApiErrorMessage } from '@/lib/api-error';
 
 export function IntegrationSettingsPanel() {
+  const { t: adminText } = useIntl();
   const { t, locale } = useIntl();
   const { can } = usePermission();
   const query = useQuery(['settings-integrations'], settingsService.integrations);
@@ -83,7 +84,7 @@ export function IntegrationSettingsPanel() {
             className="text-sm underline"
             onClick={() => setShowAdvanced((v) => !v)}
           >
-            {showAdvanced ? 'Geavanceerd verbergen' : 'Geavanceerd (OCR-model)'}
+            {showAdvanced ? adminText('adminCopy.0ee387bdab7caf2f') : adminText('adminCopy.36a3bea666c7bc5f')}
           </button>
           {showAdvanced ? (
             <div className="mt-2">

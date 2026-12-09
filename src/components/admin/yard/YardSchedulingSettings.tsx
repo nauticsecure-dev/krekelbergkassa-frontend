@@ -92,7 +92,7 @@ export function YardSchedulingSettings({ onSaved }: { onSaved: () => void }) {
             <option value="leave"><TranslatedText textKey="yardSchedule.leave" inline={false} /></option>
           </select>
         </label>
-        {(['start', 'end'] as const).map(field => <label key={field} className="grid"><TranslatedText textKey={`yardSchedule.${field}`} inline={false} />
+        {(['start', 'end'] as const).map(field => <label key={field} className="grid"><TranslatedText textKey={field === 'start' ? 'yardSchedule.start' : 'yardSchedule.end'} inline={false} />
           <input className={control} type="datetime-local" required value={inputTime(slot[field])} onChange={event => change({ availability: draft.availability.map((row, i) => i === index ? { ...row, [field]: event.target.value } : row) })} />
         </label>)}
         <button className={control} type="button" onClick={() => change({ availability: draft.availability.filter((_, i) => i !== index) })}><TranslatedText textKey="yardSchedule.remove" inline={false} /></button>

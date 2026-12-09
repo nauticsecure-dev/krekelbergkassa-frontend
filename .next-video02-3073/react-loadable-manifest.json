@@ -1,0 +1,14 @@
+{
+  "components\\cms\\CmsToolbar.tsx -> ./CmsToolbarContent": {
+    "id": "components\\cms\\CmsToolbar.tsx -> ./CmsToolbarContent",
+    "files": [
+      "static/chunks/_app-pages-browser_src_components_cms_CmsToolbarContent_tsx.js"
+    ]
+  },
+  "components\\cms\\LazyCmsModals.tsx -> ./CmsModals": {
+    "id": "components\\cms\\LazyCmsModals.tsx -> ./CmsModals",
+    "files": [
+      "static/chunks/_app-pages-browser_src_components_cms_CmsModals_tsx.js"
+    ]
+  }
+}

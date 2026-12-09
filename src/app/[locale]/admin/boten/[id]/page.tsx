@@ -46,6 +46,7 @@ import { getApiErrorMessage } from '@/lib/api-error';
 import { usePermission } from '@/lib/permissions';
 
 export default function BoatDossierPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const { can } = usePermission();
@@ -433,7 +434,7 @@ export default function BoatDossierPage() {
                             src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
                               String(qr.scan_url ?? qr.dossier_url ?? qr.payload ?? boat.qr_code ?? '')
                             )}`}
-                            alt="Boat QR"
+                            alt={adminText('adminCopy.28a0bf92d43b7d9c')}
                             className="h-40 w-40"
                           />
                           <div className="font-mono text-xs text-navy-600">{String(qr.payload ?? boat.qr_code ?? '')}</div>
@@ -446,7 +447,7 @@ export default function BoatDossierPage() {
                           src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(
                             String(qr.scan_url ?? qr.dossier_url ?? qr.payload ?? boat.qr_code ?? '')
                           )}`}
-                          alt="Boat QR"
+                          alt={adminText('adminCopy.28a0bf92d43b7d9c')}
                           className="rounded-lg border border-navy-100 print:hidden"
                         />
                         <div className="font-mono text-sm text-navy-700 print:hidden">
@@ -886,7 +887,7 @@ export default function BoatDossierPage() {
                 ))}
               </SearchSelect>
             </div>
-            <Input label={t('adminNew.boats.transferReason')} value={transferForm.transfer_reason} onChange={(e) => setTransferForm({ ...transferForm, transfer_reason: e.target.value })} placeholder="sale" />
+            <Input label={t('adminNew.boats.transferReason')} value={transferForm.transfer_reason} onChange={(e) => setTransferForm({ ...transferForm, transfer_reason: e.target.value })} placeholder={adminText('adminCopy.1f7101fe71011ba0')} />
             <div>
               <label className="mb-1.5 block text-sm font-medium text-navy-800">{<TranslatedText textKey={'adminNew.boats.ownershipNotes'} />}</label>
               <textarea className="input-base min-h-20 w-full" value={transferForm.ownership_notes} onChange={(e) => setTransferForm({ ...transferForm, ownership_notes: e.target.value })} />

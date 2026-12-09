@@ -26,6 +26,7 @@ function EditorRouter() {
 }
 
 function EditorInner() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const router = useRouter();
@@ -157,10 +158,10 @@ function EditorInner() {
               required
             />
             <Input
-              label="Leveranciersnaam"
+              label={adminText('adminCopy.8bb1493bd085f4e8')}
               value={vendorName}
               onChange={(e) => setVendorName(e.target.value)}
-              placeholder="bijv. Jansen Marine BV"
+              placeholder={adminText('adminCopy.6af572e67e284381')}
             />
             <div>
               <label className="mb-1.5 block text-sm font-medium text-navy-800">

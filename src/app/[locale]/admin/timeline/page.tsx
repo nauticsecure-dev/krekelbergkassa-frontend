@@ -143,6 +143,7 @@ function presetDates(id: DatePreset): { from: string; to: string } {
 }
 
 export default function TimelinePage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const dateLocale = intlLocale(locale);
@@ -532,7 +533,7 @@ export default function TimelinePage() {
                             >
                               <MessageSquare className="h-3 w-3" />
                               {comments.length > 0 ? comments.length : ''}
-                              {isExpanded ? ' Sluiten' : ' Reactie'}
+                              {isExpanded ? adminText('adminCopy.5a468430f8781796') : adminText('adminCopy.9b65ce842d85df00')}
                             </button>
                           )}
                         </div>
@@ -569,7 +570,7 @@ export default function TimelinePage() {
                           <div className="flex gap-2">
                             <textarea
                               className="input-base min-h-[60px] flex-1 resize-none text-sm"
-                              placeholder="Reactie toevoegen…"
+                              placeholder={adminText('adminCopy.977c13827d37b9b4')}
                               value={commentText}
                               onChange={(e) => setCommentText(e.target.value)}
                             />
@@ -628,7 +629,7 @@ export default function TimelinePage() {
             <Input
               value={msgCustomerId}
               onChange={(e) => setMsgCustomerId(e.target.value)}
-              placeholder="UUID van klant"
+              placeholder={adminText('adminCopy.91f3d03d5d35b281')}
             />
           </div>
           <div>
@@ -637,7 +638,7 @@ export default function TimelinePage() {
             <Input
               value={msgTitle}
               onChange={(e) => setMsgTitle(e.target.value)}
-              placeholder="Onderwerp"
+              placeholder={adminText('adminCopy.b7ffff09e5668510')}
             />
           </div>
           <div>
@@ -647,7 +648,7 @@ export default function TimelinePage() {
               className="input-base min-h-[100px] w-full resize-none text-sm"
               value={msgBody}
               onChange={(e) => setMsgBody(e.target.value)}
-              placeholder="Typ het bericht hier…"
+              placeholder={adminText('adminCopy.9d9f1e6046621ded')}
             />
           </div>
           <div className="flex gap-3">

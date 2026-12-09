@@ -1,0 +1,2 @@
+import fs from 'node:fs';import path from 'node:path';import{spawnSync}from'node:child_process';
+const r=JSON.parse(fs.readFileSync('artifacts/video02-focused-retest-20261206/runtime.json'));const env=JSON.parse(fs.readFileSync(path.join(r.runtime,'environment.json')));const result=spawnSync('php',process.argv.slice(2),{cwd:path.resolve('../krekelbergkassa-backend'),env,encoding:'utf8',windowsHide:true,maxBuffer:20*1024*1024});process.stdout.write(result.stdout??'');process.stderr.write(result.stderr??'');process.exitCode=result.status??1;

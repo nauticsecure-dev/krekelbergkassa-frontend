@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import { useEffect, useState } from 'react';
@@ -11,6 +12,7 @@ const position = (point?: YardPoint | null) => point ? point.location_code || `$
 const amsterdam = { timeZone: 'Europe/Amsterdam' };
 
 export function YardDailyPlan({ date, refreshRevision, onClose }: { date: string; refreshRevision: number; onClose: () => void }) {
+  const { t: adminText } = useIntl();
   const [day, setDay] = useState(date);
   const [plan, setPlan] = useState<YardPlan>();
   const [error, setError] = useState('');
@@ -25,7 +27,7 @@ export function YardDailyPlan({ date, refreshRevision, onClose }: { date: string
     return () => { active = false; };
   }, [day, retry, refreshRevision]);
 
-  return <div role="dialog" aria-label="Dagplanning" className="absolute inset-0 z-40 overflow-auto bg-slate-950 p-4 text-white" data-yard-print-wrapper>
+  return <div role="dialog" aria-label={adminText('adminCopy.a4d9b713d53c347c')} className="absolute inset-0 z-40 overflow-auto bg-slate-950 p-4 text-white" data-yard-print-wrapper>
     <style>{`@media print {
       body:has([data-yard-print]) :not(:has([data-yard-print])):not([data-yard-print]):not([data-yard-print] *) { display: none !important; }
       body:has([data-yard-print]) :has([data-yard-print]) { position: static !important; display: block !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
@@ -49,7 +51,7 @@ export function YardDailyPlan({ date, refreshRevision, onClose }: { date: string
         {job.photo_url && <img src={job.photo_url} alt={job.boat} className="float-right ml-3 h-16 w-24 rounded object-cover" />}
         <h3 className="font-semibold">{job.boat} · {job.title}</h3>
         <p><TranslatedText textKey="siteCopy.80a785b8bd17d230" fallbackText={"Huidig ·"} />{' '}{position(job.actual)}{' '}<TranslatedText textKey="siteCopy.2afdb98ae5c18c70" fallbackText={"| Voorgesteld ·"} />{' '}{position(job.planned)}</p>
-        <p>{job.due_at ? new Date(job.due_at).toLocaleTimeString('nl-NL', { ...amsterdam, hour: '2-digit', minute: '2-digit' }) : 'Tijd onbekend'} · {job.assigned_to ?? 'Niet toegewezen'} · {job.priority} · {job.status}</p>
+        <p>{job.due_at ? new Date(job.due_at).toLocaleTimeString('nl-NL', { ...amsterdam, hour: '2-digit', minute: '2-digit' }) : adminText('adminCopy.4367b61c0a12985e')} · {job.assigned_to ?? adminText('adminCopy.9a1fb53ba810a429')} · {job.priority} · {job.status}</p>
         {job.equipment && <p><TranslatedText textKey="siteCopy.42877f2e39850810" fallbackText={"Materieel ·"} />{' '}{job.equipment}</p>}
         {job.instructions && <p className="whitespace-pre-wrap">{job.instructions}</p>}
       </article>)}

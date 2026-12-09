@@ -87,6 +87,7 @@ function isOverdue(row: Record<string, unknown>): boolean {
 }
 
 export default function WorkOrdersPage({ embedded = false }: { embedded?: boolean }) {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const [page, setPage] = React.useState(1);
@@ -338,7 +339,7 @@ export default function WorkOrdersPage({ embedded = false }: { embedded?: boolea
                             {String(row.number ?? row.id)}
                           </Link>
                           {overdue ? (
-                            <AlertCircle className="ml-1.5 inline h-3.5 w-3.5 text-rose-500" aria-label="Te laat" />
+                            <AlertCircle className="ml-1.5 inline h-3.5 w-3.5 text-rose-500" aria-label={adminText('adminCopy.375b32af07d8daad')} />
                           ) : null}
                         </AdminTableCell>
                         <AdminTableCell className="text-sm">

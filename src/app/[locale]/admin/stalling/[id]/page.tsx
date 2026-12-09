@@ -86,6 +86,7 @@ const RESPONSE_STATUS_LABEL: Record<string, string> = {
 };
 
 export default function StallingDetailPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const params = useParams();
@@ -237,7 +238,7 @@ export default function StallingDetailPage() {
         {!dossier.loading && !dossier.error ? (
           <>
             <div className="grid gap-5 lg:grid-cols-2">
-              <AdminSectionCard title={t('adminNew.stalling.tabs.overview') ?? 'Overview'} icon={Warehouse}>
+              <AdminSectionCard title={t('adminNew.stalling.tabs.overview') ?? adminText('adminCopy.d4b1ea5708dd5329')} icon={Warehouse}>
                 <div className="grid grid-cols-2 gap-3 text-sm">
                   <Field label={t('adminNew.stalling.columns.type')} value={str(contract, 'type') || '—'} />
                   <Field label={t('adminNew.stalling.fields.startDate')} value={str(contract, 'start_date') ? formatDate(str(contract, 'start_date'), dateLocale) : '—'} />
@@ -245,15 +246,15 @@ export default function StallingDetailPage() {
                   <Field label={t('adminNew.stalling.columns.paidUntil')} value={str(contract, 'paid_until') ? formatDate(str(contract, 'paid_until'), dateLocale) : '—'} />
                   <Field label={t('adminNew.stalling.fields.location')} value={str(contract, 'location_code') || '—'} />
                   <Field label={t('adminNew.stalling.fields.bokNumber')} value={str(contract, 'bok_number') || '—'} />
-                  {str(contract, 'notes') ? <Field label="Notities" value={str(contract, 'notes')} /> : null}
+                  {str(contract, 'notes') ? <Field label={adminText('adminCopy.12321a95f734f7e5')} value={str(contract, 'notes')} /> : null}
                 </div>
               </AdminSectionCard>
 
               <AdminSectionCard title={t('adminNew.stalling.columns.customer')} icon={Ship}>
                 <div className="space-y-2 text-sm">
                   <Field label={t('adminNew.common.name')} value={str(customer, 'name') || '—'} />
-                  {str(customer, 'email') ? <Field label="Email" value={<a href={`mailto:${str(customer, 'email')}`} className="text-marine-700 hover:underline">{str(customer, 'email')}</a>} /> : null}
-                  {str(customer, 'phone') ? <Field label="Telefoon" value={str(customer, 'phone')} /> : null}
+                  {str(customer, 'email') ? <Field label={adminText('adminCopy.969ccbd3cf6300ec')} value={<a href={`mailto:${str(customer, 'email')}`} className="text-marine-700 hover:underline">{str(customer, 'email')}</a>} /> : null}
+                  {str(customer, 'phone') ? <Field label={adminText('adminCopy.5d54efb51f2c6aec')} value={str(customer, 'phone')} /> : null}
                   {customer.id ? (
                     <Link href={adminRecordHref(locale, 'klanten', customer)} className="mt-2 block text-sm font-semibold text-marine-700 hover:text-marine-900">
                       {<TranslatedText textKey={'adminNew.customers.details'} />} →
@@ -313,7 +314,7 @@ export default function StallingDetailPage() {
                 <LoadingState label={t('adminNew.common.loading')} variant="table" />
               ) : formRows.length === 0 ? (
                 <EmptyState
-                  title="Geen formulieren"
+                  title={adminText('adminCopy.cc34bac950e7beb8')}
                   message="Stuur een checklist of formulier naar de klant of medewerker."
                   action={
                     <Button variant="gold" size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} onClick={() => setShowSendForm(true)}>
@@ -473,7 +474,7 @@ export default function StallingDetailPage() {
       {/* Edit modal */}
       <Modal open={showEdit} onClose={() => setShowEdit(false)}>
         <form onSubmit={onSaveEdit}>
-          <AdminModalHeader title="Stalling bewerken" />
+          <AdminModalHeader title={adminText('adminCopy.9d81a01e2be8a5fb')} />
           <AdminModalBody>
             <div className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -512,7 +513,7 @@ export default function StallingDetailPage() {
                   rows={3}
                   value={editForm.notes}
                   onChange={(e) => setEditForm((f) => ({ ...f, notes: e.target.value }))}
-                  placeholder="Interne notities..."
+                  placeholder={adminText('adminCopy.9cc0a4e3c93c66df')}
                 />
               </div>
             </div>
@@ -520,7 +521,7 @@ export default function StallingDetailPage() {
           <AdminModalFooter>
             <Button variant="outline" size="sm" type="button" onClick={() => setShowEdit(false)}><TranslatedText textKey="siteCopy.0fe730908667e0d2" fallbackText={"Annuleren"} /></Button>
             <Button variant="gold" size="sm" type="submit" disabled={updateContract.loading} leftIcon={<Save className="h-3.5 w-3.5" />}>
-              {updateContract.loading ? 'Opslaan...' : 'Opslaan'}
+              {updateContract.loading ? adminText('adminCopy.2d3def4aa1181d73') : adminText('adminCopy.3caa6d88a258af55')}
             </Button>
           </AdminModalFooter>
         </form>
@@ -529,7 +530,7 @@ export default function StallingDetailPage() {
       {/* Send form modal */}
       <Modal open={showSendForm} onClose={() => setShowSendForm(false)}>
         <form onSubmit={onSendForm}>
-          <AdminModalHeader title="Formulier versturen" />
+          <AdminModalHeader title={adminText('adminCopy.8ee093919d08e5a5')} />
           <AdminModalBody>
             <div className="space-y-4">
               <div>
@@ -565,7 +566,7 @@ export default function StallingDetailPage() {
           <AdminModalFooter>
             <Button variant="outline" size="sm" type="button" onClick={() => setShowSendForm(false)}><TranslatedText textKey="siteCopy.0fe730908667e0d2" fallbackText={"Annuleren"} /></Button>
             <Button variant="gold" size="sm" type="submit" disabled={sendForm.loading || !selectedTemplateId} leftIcon={<Send className="h-3.5 w-3.5" />}>
-              {sendForm.loading ? 'Versturen...' : 'Versturen'}
+              {sendForm.loading ? adminText('adminCopy.e1ce2d2d3f705980') : adminText('adminCopy.6799c6af929f231a')}
             </Button>
           </AdminModalFooter>
         </form>

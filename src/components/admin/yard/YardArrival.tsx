@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import { useEffect, useState } from 'react';
@@ -15,6 +16,7 @@ type Context = {
 export function YardArrival({ boatId, name, version, onSaved, onClose }: {
   boatId: string; name: string; version: number; onSaved: () => void; onClose: () => void;
 }) {
+  const { t: adminText } = useIntl();
   const [context, setContext] = useState<Context>();
   const [appointment, setAppointment] = useState('');
   const [service, setService] = useState('');
@@ -31,7 +33,7 @@ export function YardArrival({ boatId, name, version, onSaved, onClose }: {
     return () => { active = false; };
   }, [path]);
 
-  return <form aria-label="Aankomst registreren" className="grid gap-2 rounded border border-slate-700 p-3 text-sm"
+  return <form aria-label={adminText('adminCopy.1ae2635621d07b59')} className="grid gap-2 rounded border border-slate-700 p-3 text-sm"
     onSubmit={async event => {
       event.preventDefault();
       if (busy) return;

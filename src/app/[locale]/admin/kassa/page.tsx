@@ -106,6 +106,7 @@ function catalogIcon(name: string): LucideIcon {
 }
 
 export default function KassaPage() {
+  const { t: adminText } = useIntl();
   const catalogStatus = useCatalogUpdates();
   const { can } = usePermission();
   const { user } = useAuth();
@@ -1747,7 +1748,7 @@ export default function KassaPage() {
                         <input
                           type="email"
                           className="flex-1 rounded border border-navy-200 px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-marine-500"
-                          placeholder="E-mailadres"
+                          placeholder={adminText('adminCopy.ca351133d550c4ae')}
                           value={qrEmailInput}
                           onChange={(e) => setQrEmailInput(e.target.value)}
                           onKeyDown={(e) => { if (e.key === 'Enter') void sendEmail(qrEmailInput); }}
@@ -1765,7 +1766,7 @@ export default function KassaPage() {
                         <input
                           type="tel"
                           className="flex-1 rounded border border-navy-200 px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-marine-500"
-                          placeholder="Telefoonnummer"
+                          placeholder={adminText('adminCopy.c4156e4506c6b180')}
                           value={qrPhoneInput}
                           onChange={(e) => setQrPhoneInput(e.target.value)}
                           onKeyDown={(e) => { if (e.key === 'Enter') void sendWhatsApp(qrPhoneInput); }}

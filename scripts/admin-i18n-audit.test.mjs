@@ -2,6 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { translationCalls, checkCalls, hardcodedCopy } from './lib/admin-i18n-audit.mjs';
 
+test('renamed useIntl translators still enforce locale coverage', () => {
+  const calls = translationCalls("function Panel() { const { t: adminText } = useIntl(); return <button aria-label={adminText('adminCopy.label')}>{adminText('adminCopy.title')}</button>; }");
+  assert.deepEqual(calls.map(call => call.patterns), [['adminCopy.label'], ['adminCopy.title']]);
+  const result = checkCalls(calls, { en: { adminCopy: { label: 'Edit', title: 'Panel' } }, fr: { adminCopy: { label: 'Modifier' } } });
+  assert.deepEqual(result.missing.map(item => [item.key, item.locales]), [['adminCopy.title', ['fr']]]);
+});
+
+test('component text keys and conditional variants enforce locale coverage despite fallback copy', () => {
+  const calls = translationCalls(`<><TranslatedText textKey="panel.title" fallbackText="Visible fallback" /><TranslatedText textKey={active ? 'state.active' : 'state.inactive'} /></>`);
+  assert.deepEqual(calls.map(call => call.patterns), [['panel.title'], ['state.active', 'state.inactive']]);
+  const result = checkCalls(calls, { en: { panel: { title: 'Title' }, state: { active: 'Active', inactive: 'Inactive' } }, fr: { panel: { title: 'Titre' }, state: { active: 'Actif' } } });
+  assert.deepEqual(result.missing.map(item => [item.key, item.locales]), [['state.inactive', ['fr']]]);
+});
+
 test('copy review finds JSX text and accessible labels without CSS/comments or translated copy', () => {
   const hits = hardcodedCopy(`// Ignore this comment\nconst x = <div className="grid grid-cols-2"><button aria-label="Collapse sidebar">Save</button><input placeholder={t('search')} /><p>{'Visible text'}</p></div>;`);
   assert.deepEqual(hits.map(hit => hit.text), ['Collapse sidebar', 'Save', 'Visible text']);

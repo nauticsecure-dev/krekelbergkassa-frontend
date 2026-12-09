@@ -36,6 +36,7 @@ const SORT_OPTIONS = [
 ];
 
 export default function ProductStatsPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const dateLocale = intlLocale(locale);
   const [sort, setSort] = React.useState('revenue');
@@ -212,7 +213,7 @@ export default function ProductStatsPage() {
                             </AdminTableCell>
                             <AdminTableCell className="tabular-nums text-sm">{String(row.times_sold ?? 0)}</AdminTableCell>
                             <AdminTableCell className="whitespace-nowrap text-xs text-navy-500">
-                              {row.last_sale_at ? formatDate(String(row.last_sale_at), dateLocale) : 'Nooit'}
+                              {row.last_sale_at ? formatDate(String(row.last_sale_at), dateLocale) : adminText('adminCopy.4eebf6f624daa7bc')}
                             </AdminTableCell>
                           </AdminTableRow>
                         ))}

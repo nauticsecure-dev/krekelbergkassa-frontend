@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 
 import { useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
@@ -9,6 +10,7 @@ type VisibleTile = { key: string; level: number; x: number; y: number; width: nu
 export function YardPhotoTiles({ path, metadata, viewport }: {
   path: string; metadata: YardTileMetadata; viewport: React.RefObject<HTMLDivElement>;
 }) {
+  const { t: adminText } = useIntl();
   const layer = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState<VisibleTile[]>([]);
 
@@ -45,7 +47,7 @@ export function YardPhotoTiles({ path, metadata, viewport }: {
   }, [metadata, viewport]);
 
   const tile = metadata.tile_size!;
-  return <div ref={layer} className="absolute inset-0 overflow-hidden bg-navy-100" role="img" aria-label="Gegenereerde lege werf">
+  return <div ref={layer} className="absolute inset-0 overflow-hidden bg-navy-100" role="img" aria-label={adminText('adminCopy.ae5736756abc676b')}>
     {visible.map(item => <Tile key={item.key} path={path + '/tiles/' + item.key} style={{
       left: item.x * tile / item.width * 100 + '%', top: item.y * tile / item.height * 100 + '%',
       width: Math.min(tile, item.width - item.x * tile) / item.width * 100 + '%',

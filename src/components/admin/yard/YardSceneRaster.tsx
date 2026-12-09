@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type RefObject } from 'react';
-import { yardRasterDimensions, type YardCameraState, type YardProjection } from './yardViewport';
+import { yardCameraTransform, yardRasterDimensions, type YardCameraState, type YardProjection } from './yardViewport';
 
 /** Cache the unchanged SVG artwork at overview scale; the SVG retains all hit targets. */
 export function YardSceneRaster({ scene, camera, projection }: {
@@ -17,6 +17,8 @@ export function YardSceneRaster({ scene, camera, projection }: {
     let disposed = false;
     let scheduled = 0;
     let pending: AbortController | undefined;
+    const artwork = document.createElement('canvas');
+    const density = window.devicePixelRatio;
     const activePointers = new Set<number>();
     let keyboardFocus = document.activeElement?.matches(':focus-visible') ?? false;
     const visibility = () => {
@@ -24,6 +26,17 @@ export function YardSceneRaster({ scene, camera, projection }: {
       const useRaster = ready && camera.getSnapshot().scale < 2 && !focused;
       canvas.hidden = !useRaster;
       svg.style.opacity = useRaster ? '0' : '';
+      svg.toggleAttribute('data-yard-raster-active', useRaster);
+      if (useRaster) {
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        const transform = new DOMMatrix(yardCameraTransform(camera.getSnapshot(), projection));
+        context.resetTransform();
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        context.setTransform(transform.a * density, 0, 0, transform.d * density,
+          transform.e * density, transform.f * density);
+        context.drawImage(artwork, 0, 0, svg.clientWidth, svg.clientHeight);
+      }
     };
     const rebuild = async () => {
       const version = ++generation;
@@ -60,10 +73,13 @@ export function YardSceneRaster({ scene, camera, projection }: {
         image.src = objectUrl;
         await image.decode();
         if (disposed || version !== generation) return;
-        canvas.width = dimensions.width; canvas.height = dimensions.height;
-        const context = canvas.getContext('2d');
+        artwork.width = dimensions.width; artwork.height = dimensions.height;
+        const context = artwork.getContext('2d');
         if (!context) throw new Error('Raster drawing is unavailable');
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, artwork.width, artwork.height);
+        canvas.width = Math.ceil(width * density); canvas.height = Math.ceil(height * density);
+        canvas.dataset.artworkWidth = String(artwork.width);
+        canvas.dataset.artworkHeight = String(artwork.height);
         ready = true; canvas.dataset.state = 'ready'; visibility();
       } catch {
         if (!disposed && version === generation) { canvas.dataset.state = 'fallback'; visibility(); }
@@ -106,7 +122,9 @@ export function YardSceneRaster({ scene, camera, projection }: {
     return () => {
       disposed = true; generation++; pending?.abort(); cancelAnimationFrame(scheduled);
       observer.disconnect(); unsubscribe(); svg.style.opacity = '';
+      svg.removeAttribute('data-yard-raster-active');
       canvas.hidden = true; canvas.width = 0; canvas.height = 0;
+      artwork.width = 0; artwork.height = 0;
       svg.removeEventListener('focusin', focus); svg.removeEventListener('focusout', focus);
       document.removeEventListener('pointerdown', pointer, true);
       document.removeEventListener('pointerup', release, true);

@@ -9,14 +9,17 @@ function useCamera(store: YardCameraState) {
   return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
 }
 
-export function YardViewport({ store, projection, cameraRef, className, children }: {
-  store: YardCameraState; projection: YardProjection; cameraRef: Ref<HTMLDivElement>; className?: string; children: ReactNode;
+export function YardViewport({ store, projection, cameraRef, className, children, overlay }: {
+  store: YardCameraState; projection: YardProjection; cameraRef: Ref<HTMLDivElement>; className?: string; children: ReactNode; overlay?: ReactNode;
 }) {
   const view = useCamera(store);
   useLayoutEffect(() => { store.committed.current = view; }, [store, view]);
-  return <div ref={cameraRef} data-yard-camera className={className}
+  return <div className={`relative ${className ?? ''}`} data-yard-viewport>
+    <div ref={cameraRef} data-yard-camera className={className}
     style={{ transform: yardCameraTransform(view, projection), transformOrigin: '0 0', willChange: 'transform' }}>
     {children}
+    </div>
+    {overlay}
   </div>;
 }
 

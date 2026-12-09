@@ -32,7 +32,9 @@ export function YardMapPhoto({ url, length, width, pixelsPerMeter, camera }: {
         const context = canvas.getContext('2d');
         if (!context) { fallback(); return; }
         context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/webp', .9));
+        // These tiny, temporary rasters need fast encoding and exact alpha;
+        // lossy photo compression adds work without a network transfer.
+        const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) { fallback(); return; }
         if (!cancelled) { owned = URL.createObjectURL(blob); setPreview(owned); }
       } catch { fallback(); }

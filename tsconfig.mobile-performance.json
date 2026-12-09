@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next-mobile-performance-responsive-20261206/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

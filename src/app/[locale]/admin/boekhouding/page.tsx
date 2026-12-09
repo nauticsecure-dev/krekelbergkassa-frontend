@@ -46,6 +46,7 @@ const num = (r: Rec, ...keys: string[]): number => {
 };
 
 export default function AccountingPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const dateLocale = intlLocale(locale);
@@ -90,7 +91,7 @@ export default function AccountingPage() {
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
               className="input-base h-9 w-36 text-sm"
-              aria-label="Van datum"
+              aria-label={adminText('adminCopy.77abf179a4f534a6')}
             />
             <span className="text-navy-400">–</span>
             <input
@@ -98,7 +99,7 @@ export default function AccountingPage() {
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
               className="input-base h-9 w-36 text-sm"
-              aria-label="Tot datum"
+              aria-label={adminText('adminCopy.5eb6c161f4dacc2e')}
             />
             <Link href={`/${locale}/admin/leveranciers`}>
               <Button variant="outline" size="sm" leftIcon={<Building2 className="h-4 w-4" />}>

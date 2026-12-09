@@ -1,0 +1,44 @@
+{
+  "app\\[locale]\\admin\\planning\\page.tsx -> @/components/admin/AppointmentsPage": {
+    "id": 32562,
+    "files": [
+      "static/chunks/2562-f2fdf85be93c4839.js"
+    ]
+  },
+  "app\\[locale]\\admin\\planning\\page.tsx -> @/components/admin/CalendarAdminPage": {
+    "id": 80347,
+    "files": [
+      "static/chunks/1476-933e43ce046762f3.js",
+      "static/chunks/347-ee82ed3867e54b0a.js",
+      "static/chunks/7830.42313b980736598d.js"
+    ]
+  },
+  "app\\[locale]\\admin\\planning\\page.tsx -> @/components/admin/WorkOrdersPage": {
+    "id": 95903,
+    "files": [
+      "static/chunks/5903-cc4dacd0120d4253.js",
+      "static/chunks/4115.95a29b3dbfd1f7df.js"
+    ]
+  },
+  "components\\admin\\AppointmentsPage.tsx -> @/components/admin/AppointmentScheduler": {
+    "id": 11622,
+    "files": [
+      "static/chunks/a6eb9415.f7a232d57afbce83.js",
+      "static/chunks/1874.6826c7655446d42f.js",
+      "static/chunks/1622.413301289156cf4f.js"
+    ]
+  },
+  "components\\admin\\BarcodeScannerModal.tsx -> @zxing/browser": {
+    "id": 43254,
+    "files": [
+      "static/chunks/3254.e30aa9fc5f8d4cf2.js"
+    ]
+  },
+  "components\\admin\\DocumentZoneEditor.tsx -> pdfjs-dist": {
+    "id": 27781,
+    "files": [
+      "static/chunks/9b0008ae.6b1ec13d5dafa240.js",
+      "static/chunks/6434.095e520989c0a453.js"
+    ]
+  }
+}
