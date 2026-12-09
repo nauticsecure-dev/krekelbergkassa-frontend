@@ -25,7 +25,16 @@ export function classifyCopy(candidates, decisions) {
 export function translationCalls(source, filename = 'page.tsx', enums = enumRegistry) {
   const file = ts.createSourceFile(filename, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const constants = new Map();
+  const translatorNames = new Set(['t']);
   function collect(node) {
+    if (ts.isVariableDeclaration(node) && ts.isObjectBindingPattern(node.name)
+        && node.initializer && ts.isCallExpression(node.initializer)
+        && ts.isIdentifier(node.initializer.expression) && node.initializer.expression.text === 'useIntl') {
+      for (const binding of node.name.elements) {
+        if (ts.isIdentifier(binding.name) && (binding.propertyName?.getText(file) ?? binding.name.text) === 't')
+          translatorNames.add(binding.name.text);
+      }
+    }
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer &&
         ts.isVariableDeclarationList(node.parent) && (node.parent.flags & ts.NodeFlags.Const)) {
       const entries = constants.get(node.name.text) ?? [];
@@ -62,17 +71,24 @@ export function translationCalls(source, filename = 'page.tsx', enums = enumRegi
   }
   const calls = [];
   function visit(node) {
+    if (ts.isJsxAttribute(node) && node.name.getText(file) === 'textKey' && node.initializer) {
+      const expression = ts.isJsxExpression(node.initializer) ? node.initializer.expression : node.initializer;
+      if (expression) {
+        const { line } = file.getLineAndCharacterOfPosition(node.getStart(file));
+        calls.push({ line: line + 1, expression: expression.getText(file), patterns: resolve(expression) });
+      }
+    }
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'tEnum') {
       const family = node.arguments[1];
       const keys = family && ts.isStringLiteral(family) ? enums[family.text] : undefined;
       const { line } = file.getLineAndCharacterOfPosition(node.getStart(file));
       calls.push({ line: line + 1, expression: node.getText(file), patterns: keys && Object.keys(keys).length ? unique(Object.values(keys)) : [UNKNOWN] });
     }
-    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't' && node.arguments[0]) {
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && translatorNames.has(node.expression.text) && node.arguments[0]) {
       const { line } = file.getLineAndCharacterOfPosition(node.getStart(file));
       let prefix = '';
       for (let scope = node; scope; scope = scope.parent) {
-        const declaration = (constants.get('t') ?? []).find(item => item.parent.parent.parent === scope);
+        const declaration = (constants.get(node.expression.text) ?? []).find(item => item.parent.parent.parent === scope);
         if (!declaration) continue;
         if (ts.isCallExpression(declaration.initializer) && ts.isIdentifier(declaration.initializer.expression)) prefix = translationAdapters[declaration.initializer.expression.text] ?? '';
         break;

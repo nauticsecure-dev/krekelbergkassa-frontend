@@ -153,6 +153,7 @@ function GlobalTopbar({
   onMenuClick: () => void;
   onSearchClick: () => void;
 }) {
+  const { t: adminText } = useIntl();
   const { t, locale } = useIntl();
   const { user } = useAuth();
   const pathname = usePathname();
@@ -443,7 +444,7 @@ function GlobalTopbar({
               <div className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border border-navy-100 bg-white shadow-elev anim-zoom">
                 <div className="border-b border-navy-100 px-4 py-3">
                   <div className="text-sm font-semibold text-navy-900">
-                    {user?.name ?? 'Admin'}
+                    {user?.name ?? adminText('adminCopy.c1c224b03cd9bc7b')}
                   </div>
                   <div className="truncate text-xs text-navy-400">
                     {user?.email ?? 'admin@krekelberg.nl'}

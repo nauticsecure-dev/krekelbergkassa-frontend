@@ -115,11 +115,11 @@ export function YardServicePlan({ boatId, services, onClose, onSaved }: {
     }} /><TranslatedText textKey="siteCopy.6bb0cf89de82c3bd" fallbackText={"Verplaatsing → kraan → wassen → stalling"} /></label>}
     <fieldset disabled={busy} className="flex flex-wrap gap-2">
       {([
-        ['appointment_id', 'yardSchedule.appointment', context?.appointments?.map(row => [row.id, `${row.appointment_date.slice(0, 10)} ${row.start_time} · ${row.status}`])],
-        ['contract_id', 'yardSchedule.contract', context?.contracts?.map(row => [row.id, `${row.contract_number} · ${row.status}`])],
-        ['move_task_id', 'yardSchedule.move', context?.moves?.map(row => [row.id, `${row.title} · ${new Date(row.due_at).toLocaleString(undefined, { timeZone: 'Europe/Amsterdam' })}`])],
+        ['appointment_id', <TranslatedText key="appointment" textKey="yardSchedule.appointment" inline={false} />, context?.appointments?.map(row => [row.id, `${row.appointment_date.slice(0, 10)} ${row.start_time} · ${row.status}`])],
+        ['contract_id', <TranslatedText key="contract" textKey="yardSchedule.contract" inline={false} />, context?.contracts?.map(row => [row.id, `${row.contract_number} · ${row.status}`])],
+        ['move_task_id', <TranslatedText key="move" textKey="yardSchedule.move" inline={false} />, context?.moves?.map(row => [row.id, `${row.title} · ${new Date(row.due_at).toLocaleString(undefined, { timeZone: 'Europe/Amsterdam' })}`])],
       ] as const).filter(([, , choices]) => choices?.length).map(([field, label, choices]) => <label key={field} className="grid">
-        <TranslatedText textKey={label} inline={false} />
+        {label}
         <select className={control} required={workflow || kind === 'add' && field === 'appointment_id' || terminating && field === 'contract_id'} value={links[field]} onChange={event => {
           setLinks({ ...links, [field]: event.target.value });
           if (field === 'move_task_id') { setMoveStart(''); setInstructions(''); }

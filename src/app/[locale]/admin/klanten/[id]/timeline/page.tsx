@@ -36,6 +36,7 @@ const str = (r: Rec, ...keys: string[]): string => {
 };
 
 export default function CustomerTimelinePage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const params = useParams<{ id: string }>();
@@ -254,7 +255,7 @@ export default function CustomerTimelinePage() {
                               {comments.map((c, ci) => (
                                 <div key={str(c, 'id') || String(ci)} className="text-xs text-navy-600">
                                   <span className="font-semibold">
-                                    {str((c.created_by as Rec | undefined) ?? {}, 'name') || str(c, 'actor_type') || 'Staff'}:
+                                    {str((c.created_by as Rec | undefined) ?? {}, 'name') || str(c, 'actor_type') || adminText('adminCopy.681927e34b77e4b9')}:
                                   </span>{' '}
                                   {str(c, 'message')}
                                   <span className="ml-1 text-navy-400">{str(c, 'created_at') ? formatDate(str(c, 'created_at')) : ''}</span>

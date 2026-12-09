@@ -17,6 +17,7 @@ type Original = { id: string; filename: string; category?: string; metadata: { w
 type Detail = { session: Session; images: Original[]; outputs?: Original[]; analysis: YardAnalysis | null };
 
 function PhotoQuality({ path, images, source }: { path: string; images: Original[]; source: string }) {
+  const { t: adminText } = useIntl();
   const [comparison, setComparison] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -46,8 +47,8 @@ function PhotoQuality({ path, images, source }: { path: string; images: Original
       <dt><TranslatedText textKey="siteCopy.b15ce6b68f9e3c0c" fallbackText={"Scherpte (variantie)"} /></dt><dd>{quality.blur_variance}</dd>
       <dt><TranslatedText textKey="siteCopy.9a666038f458c03d" fallbackText={"Ontbrekende pixels"} /></dt><dd>{percent(quality.missing_regions.missing_fraction)}</dd>
       {comparison && <>
-        <dt><TranslatedText textKey="siteCopy.0fbb38319b64f736" fallbackText={"Geschatte overlap"} /></dt><dd>{percent(quality.pair.overlap_fraction)}{quality.pair.overlap_warning ? ' · Laag' : ''}</dd>
-        <dt><TranslatedText textKey="siteCopy.5b5769ff4fc2b2e4" fallbackText={"Perspectief (randverhouding)"} /></dt><dd>{quality.pair.opposite_edge_ratio ?? 'Onvoldoende overeenkomsten'}{quality.pair.perspective_warning ? ' · Afwijking' : ''}</dd>
+        <dt><TranslatedText textKey="siteCopy.0fbb38319b64f736" fallbackText={"Geschatte overlap"} /></dt><dd>{percent(quality.pair.overlap_fraction)}{quality.pair.overlap_warning ? adminText('adminCopy.cc2d581451a9d70e') : ''}</dd>
+        <dt><TranslatedText textKey="siteCopy.5b5769ff4fc2b2e4" fallbackText={"Perspectief (randverhouding)"} /></dt><dd>{quality.pair.opposite_edge_ratio ?? adminText('adminCopy.ca4a107366cb4030')}{quality.pair.perspective_warning ? adminText('adminCopy.3031fff632a03195') : ''}</dd>
       </>}
     </dl>}
   </details>;
@@ -99,6 +100,7 @@ function OriginalPreview({ path, filename, onRemove, busy }: { path: string; fil
 
 export function YardPhotoSessions({ onPublish, onPlacement }: { onPublish?: (file: File, outputId: string) => void;
   onPlacement?: (boat: string, proposal: PhotoPlacement) => Promise<void> }) {
+  const { t: adminText } = useIntl();
   const intl = useIntl();
   const [sessions, setSessions] = useState<Page<Session>>();
   const [detail, setDetail] = useState<Detail>();
@@ -297,8 +299,8 @@ export function YardPhotoSessions({ onPublish, onPlacement }: { onPublish?: (fil
           key={detail.analysis?.image_id ?? image?.id} path={endpoint + '/' + detail.session.id}
           images={detail.images} source={(detail.analysis?.image_id ?? image?.id)!} />}
         {processingSession ? <div className="space-y-2" role="status">
-          <p><TranslatedText textKey="siteCopy.7c6f9816f7da118c" fallbackText={"Verwerking: "} />{detail.session.processing?.state ?? 'queued'}<TranslatedText textKey="siteCopy.4aaa1287f6f5ae0d" fallbackText={". Je kunt deze pagina sluiten en later terugkomen."} /></p>
-          <progress aria-label="Voortgang verwerking" max={100} value={detail.session.processing?.progress ?? 0} />
+          <p><TranslatedText textKey="siteCopy.7c6f9816f7da118c" fallbackText={"Verwerking: "} />{detail.session.processing?.state ?? adminText('adminCopy.d36be6494248ee06')}<TranslatedText textKey="siteCopy.4aaa1287f6f5ae0d" fallbackText={". Je kunt deze pagina sluiten en later terugkomen."} /></p>
+          <progress aria-label={adminText('adminCopy.68e30f7422c7f1dd')} max={100} value={detail.session.processing?.progress ?? 0} />
           <button className={control} disabled={busy} onClick={async () => {
             setBusy(true);
             try { await api(endpoint + '/' + processingSession + '/cancel-processing', { method: 'POST' }); setDetail(await api<Detail>(endpoint + '/' + processingSession)); }

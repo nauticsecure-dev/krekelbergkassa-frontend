@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -84,6 +85,7 @@ export function YardPhotoWorkflow({ path, analysis, images = [], outputs = [], o
   onRemove?: () => void;
   deleting?: boolean;
 }) {
+  const { t: adminText } = useIntl();
   const [review, setReview] = useState(analysis);
   const [selected, setSelected] = useState(0);
   const [drawing, setDrawing] = useState<{ index: number; points: Point[] }>();
@@ -188,11 +190,11 @@ export function YardPhotoWorkflow({ path, analysis, images = [], outputs = [], o
   const currentStage = output ? 4 : 3;
 
   return <section className="space-y-3">
-    <ol aria-label="Verwerkingsstappen" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+    <ol aria-label={adminText('adminCopy.b58fec5ebc823367')} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
       {stages.map((stage, index) => <li key={stage} aria-current={index === currentStage ? 'step' : undefined}
         className={'flex items-center gap-2 rounded-full border px-2 py-1.5 text-xs font-medium sm:text-sm ' + (index === currentStage ? 'border-blue-600 bg-navy-900 text-white' : 'border-navy-200 bg-white text-navy-900')}>
         <span className={'grid size-7 shrink-0 place-items-center rounded-full text-white ' + (index < currentStage ? 'bg-green-700' : index === currentStage ? 'bg-blue-700' : 'bg-slate-600')}>{index + 1}</span>
-        {index === 2 && analysis.mode === 'manual' ? 'Handmatig' : stage}
+        {index === 2 && analysis.mode === 'manual' ? adminText('adminCopy.0eee47064cd09bc0') : stage}
         {index < currentStage && <span className="text-green-700" aria-hidden="true">✓</span>}
       </li>)}
     </ol>
@@ -203,12 +205,12 @@ export function YardPhotoWorkflow({ path, analysis, images = [], outputs = [], o
         <div ref={viewport} className="max-h-[68vh] min-h-32 overflow-auto bg-navy-100">
           <div className="relative" style={{ width: zoom * 100 + '%' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {photoUrl && <img ref={photo} onLoad={() => setLoaded(true)} alt="Orthofoto van de werf" src={photoUrl} className="block w-full" />}
+            {photoUrl && <img ref={photo} onLoad={() => setLoaded(true)} alt={adminText('adminCopy.a4115123f37e0c97')} src={photoUrl} className="block w-full" />}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {showEmpty && emptyUrl && !outputMetadata?.tile_size && <img alt="Gegenereerde lege werf" src={emptyUrl} className="absolute inset-0 size-full" />}
+            {showEmpty && emptyUrl && !outputMetadata?.tile_size && <img alt={adminText('adminCopy.ae5736756abc676b')} src={emptyUrl} className="absolute inset-0 size-full" />}
             {showEmpty && outputMetadata?.tile_size && <YardPhotoTiles key={outputId} path={path + '/outputs/' + outputId} metadata={outputMetadata} viewport={viewport} />}
             {(view === 'review' || view === 'interactive') && loaded && <svg className={'absolute inset-0 size-full ' + (drawing ? 'cursor-crosshair' : '')}
-              viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Bootmaskers op de orthofoto"
+              viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label={adminText('adminCopy.027a845c377085a1')}
               onClick={(event) => {
                 if (!drawing || drawing.points.length >= 200) return;
                 const bounds = event.currentTarget.getBoundingClientRect();
@@ -238,8 +240,8 @@ export function YardPhotoWorkflow({ path, analysis, images = [], outputs = [], o
           </div>
         </div>
         <div className="absolute left-2 top-2 grid gap-1">
-          <button className={control} aria-label="Inzoomen" disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.5)}>+</button>
-          <button className={control} aria-label="Uitzoomen" disabled={zoom <= 1} onClick={() => setZoom(zoom - 0.5)}>−</button>
+          <button className={control} aria-label={adminText('adminCopy.f4aa1974f15883cf')} disabled={zoom >= 3} onClick={() => setZoom(zoom + 0.5)}>+</button>
+          <button className={control} aria-label={adminText('adminCopy.5900f7e322fa2074')} disabled={zoom <= 1} onClick={() => setZoom(zoom - 0.5)}>−</button>
         </div>
         {view === 'review' && <ul className="pointer-events-none absolute bottom-0 right-0 flex flex-wrap gap-x-3 gap-y-1 rounded-tl-lg bg-navy-950/90 px-3 py-2 text-xs text-white">
           {(['approved', 'pending', 'rejected'] as const).map(status => <li key={status} className="flex items-center gap-1.5">
@@ -253,15 +255,15 @@ export function YardPhotoWorkflow({ path, analysis, images = [], outputs = [], o
         <div className={panel}>
           <h4 className="text-lg font-semibold">{detection ? <><TranslatedText textKey="siteCopy.00a3512d6254f6ad" fallbackText="Detectie #" />{selected + 1}</> : <TranslatedText textKey="siteCopy.8437afe2a6822c8f" fallbackText={"Bootdetecties"} />}</h4>
           {detection && <>
-            <select aria-label="Detectie" className={control + ' w-full'} value={selected} disabled={!!drawing}
+            <select aria-label={adminText('adminCopy.078759f9cf5c9443')} className={control + ' w-full'} value={selected} disabled={!!drawing}
               onChange={(event) => { setSelected(Number(event.target.value)); setView('review'); }}>
               {review.detections.map(({ status }, index) => <option key={index} value={index}><TranslatedText textKey="siteCopy.00a3512d6254f6ad" fallbackText={"Detectie #"} inline={false} />{index + 1} · {labels[status]}</option>)}
             </select>
             <div className="grid grid-cols-2 items-center gap-3">
               <div className="grid min-h-24 place-items-center overflow-hidden rounded bg-slate-100 [background-image:conic-gradient(#cbd5e1_25%,transparent_0_50%,#cbd5e1_0_75%,transparent_0)] [background-size:16px_16px]">
-                <canvas ref={cutout} aria-label="Transparante bootuitsnede" className="max-h-40 max-w-full" />
+                <canvas ref={cutout} aria-label={adminText('adminCopy.1343f82dafc15cf9')} className="max-h-40 max-w-full" />
               </div>
-              <p className="text-sm text-slate-200">{detection.confidence === null ? 'Handmatig masker' : 'AI-confidence ' + Math.round(detection.confidence * 100) + '%'}</p>
+              <p className="text-sm text-slate-200">{detection.confidence === null ? adminText('adminCopy.71089515b4086eb4') : 'AI-confidence ' + Math.round(detection.confidence * 100) + '%'}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button className={control + ' !bg-green-700'} disabled={busy || !!drawing}

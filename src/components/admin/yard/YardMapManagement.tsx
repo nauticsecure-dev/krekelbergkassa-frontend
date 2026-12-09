@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 import { useEffect, useState } from 'react';
 import { api, type ApiError } from '@/lib/api';
@@ -12,6 +13,7 @@ type Safety = { id: string; boat_id: string; state: string; reason: string; crea
 const message = (e: unknown) => (e as ApiError).message || 'Opslaan mislukt.';
 
 export function YardMapManagement({ initial, version, prepared, onPublished, onGeometryChanged }: { initial: YardGeometry; version: number; prepared?: { file: File; outputId: string }; onPublished: () => void; onGeometryChanged: () => void }) {
+  const { t: adminText } = useIntl();
   const { user } = useAuth();
   const reviewer = user?.role === 'super_admin';
   const [geometry, setGeometry] = useState(initial);
@@ -37,10 +39,10 @@ export function YardMapManagement({ initial, version, prepared, onPublished, onG
     setError(''); setNotice(''); setBusy(true);
     try { await action(); await refresh(); } catch (e) { setError(message(e)); } finally { setBusy(false); }
   }
-  return <section aria-label="Kaartbeheer en veiligheidsbeoordeling" className="space-y-4 rounded border border-slate-600 bg-slate-900 p-3 text-sm">
+  return <section aria-label={adminText('adminCopy.a10f33e1c5613ed2')} className="space-y-4 rounded border border-slate-600 bg-slate-900 p-3 text-sm">
     <h2 className="font-semibold"><TranslatedText textKey="siteCopy.d14bbccffdbc9c3a" fallbackText={"Gemeten werfkaart en onafhankelijke beoordeling"} /></h2>
     {error && <p role="alert" className="text-red-200">{error}</p>}{notice && <p role="status">{notice}</p>}
-    <p><TranslatedText textKey="siteCopy.400b9f81cc488481" fallbackText={"Geometrieversie "} />{geometry.version} · {geometry.verified ? 'Gemeten grens vastgelegd' : 'Nog geen gemeten werfgrens'} <TranslatedText textKey="siteCopy.0a739fbc72e0369f" fallbackText={" · Vrije ruimte "} />{geometry.clearance_m} <TranslatedText textKey="siteCopy.7290de83248b262e" fallbackText={" m"} /></p>
+    <p><TranslatedText textKey="siteCopy.400b9f81cc488481" fallbackText={"Geometrieversie "} />{geometry.version} · {geometry.verified ? adminText('adminCopy.6b28db071d262fbb') : adminText('adminCopy.6bff4cb8f933fa20')} <TranslatedText textKey="siteCopy.0a739fbc72e0369f" fallbackText={" · Vrije ruimte "} />{geometry.clearance_m} <TranslatedText textKey="siteCopy.7290de83248b262e" fallbackText={" m"} /></p>
     {reviewer && <details><summary className={control}><TranslatedText textKey="siteCopy.2bdd1be2f8f9f57a" fallbackText={"Werfgrens en zones instellen"} /></summary>
       <form className="mt-2 grid gap-2" onSubmit={e => { e.preventDefault(); void run(async () => {
         const result = await api<YardGeometry>(yardEndpoint + '/geometry', { method: 'PUT', body: { ...geometry, boundary: boundary.split('\n').filter(v => v.trim()).map(v => v.split(',').map(Number)), confirmed: true } });
@@ -68,7 +70,7 @@ export function YardMapManagement({ initial, version, prepared, onPublished, onG
     }); }}>
       <h3 className="font-semibold"><TranslatedText textKey="siteCopy.5f9da522758e376e" fallbackText={"Nieuwe fotokalibratie"} /></h3>
       <label><TranslatedText textKey="siteCopy.ab4c893aa66b609d" fallbackText={"Luchtfoto"} /><input type="file" accept="image/png,image/jpeg,image/webp" required={!selectedFile} onChange={e => setFile(e.target.files?.[0])} />{selectedFile?.name}</label>
-      {preview && <img src={preview} alt="Bronfoto voor meetpunten" className="max-h-72 max-w-full object-contain" />}
+      {preview && <img src={preview} alt={adminText('adminCopy.90f094b7e66cfbd2')} className="max-h-72 max-w-full object-contain" />}
       <p><TranslatedText textKey="siteCopy.575c58abfdd8ab9e" fallbackText={"Gebruik minstens vier verspreide, onafhankelijk gemeten punten. Fotocoördinaten lopen van 0 tot 1; werfcoördinaten zijn meters. Maximale afwijking: 0,25 m."} /></p>
       <label className="grid"><TranslatedText textKey="siteCopy.17ac96254ab4e9b0" fallbackText={"Meetrapport / referentie"} /><input className={control} required minLength={3} value={reference} onChange={e => setReference(e.target.value)} /></label>
       <div className="overflow-x-auto"><table><thead><tr>{['Punt', 'Foto X (0–1)', 'Foto Y (0–1)', 'Werf X (m)', 'Werf Y (m)'].map(v => <th key={v}>{v}</th>)}</tr></thead><tbody>{points.map((point, i) => <tr key={i}>{(Object.keys(point) as (keyof typeof point)[]).map(key => <td key={key}><input aria-label={`Meetpunt ${i + 1} ${key}`} className={`${control} w-28`} required type={key === 'label' ? 'text' : 'number'} step="any" min={key.startsWith('image_') ? 0 : undefined} max={key.startsWith('image_') ? 1 : undefined} value={point[key]} onChange={e => setPoints(points.map((p, j) => i === j ? { ...p, [key]: e.target.value } : p))} /></td>)}</tr>)}</tbody></table></div>
@@ -79,7 +81,7 @@ export function YardMapManagement({ initial, version, prepared, onPublished, onG
     {calibrations.map(c => <article key={c.id} className="space-y-2 border-t border-slate-600 pt-2">
       <p><TranslatedText textKey="siteCopy.db922f4608ac2965" fallbackText={"Kalibratie "} />{c.id} · {c.state} <TranslatedText textKey="siteCopy.d4986a91027a1fe6" fallbackText={" · geometrie "} />{c.geometry_version}</p>
       <p><TranslatedText textKey="siteCopy.99dc02d4d83a3fbd" fallbackText={"Meetrapport: "} />{c.evidence.survey_reference} <TranslatedText textKey="siteCopy.25c290e5859acac0" fallbackText={" · Gemiddelde afwijking "} />{Number(c.evidence.rms_error_m).toFixed(3)} <TranslatedText textKey="siteCopy.3b41f732b253d8e5" fallbackText={" m · Maximum "} />{Number(c.evidence.max_error_m).toFixed(3)} <TranslatedText textKey="siteCopy.7290de83248b262e" fallbackText={" m"} /></p>
-      <details><summary><TranslatedText textKey="siteCopy.68a9bba9818381e6" fallbackText={"Controlepunten en bronbewijs"} /></summary><p className="break-all"><TranslatedText textKey="siteCopy.59a0a0d9ae890575" fallbackText={"SHA-256: "} />{c.image_sha256}</p><pre className="overflow-x-auto text-xs">{JSON.stringify(c.evidence.points, null, 2)}</pre><p><TranslatedText textKey="siteCopy.5670d00eb43a4a6c" fallbackText={"Maker: "} />{c.created_by} <TranslatedText textKey="siteCopy.52303f87111c1966" fallbackText={" · Goedkeurder: "} />{c.approved_by ?? 'Nog niet beoordeeld'}</p><button className={control} onClick={() => void run(async () => { const blob = await api<Blob>(`${yardEndpoint}/calibrations/${c.id}/image`); const url = URL.createObjectURL(blob); window.open(url, '_blank', 'noopener,noreferrer'); setTimeout(() => URL.revokeObjectURL(url), 60000); })}><TranslatedText textKey="siteCopy.46d285c424b63b0e" fallbackText={"Bronfoto bekijken"} /></button></details>
+      <details><summary><TranslatedText textKey="siteCopy.68a9bba9818381e6" fallbackText={"Controlepunten en bronbewijs"} /></summary><p className="break-all"><TranslatedText textKey="siteCopy.59a0a0d9ae890575" fallbackText={"SHA-256: "} />{c.image_sha256}</p><pre className="overflow-x-auto text-xs">{JSON.stringify(c.evidence.points, null, 2)}</pre><p><TranslatedText textKey="siteCopy.5670d00eb43a4a6c" fallbackText={"Maker: "} />{c.created_by} <TranslatedText textKey="siteCopy.52303f87111c1966" fallbackText={" · Goedkeurder: "} />{c.approved_by ?? adminText('adminCopy.e0639f9aae67e50b')}</p><button className={control} onClick={() => void run(async () => { const blob = await api<Blob>(`${yardEndpoint}/calibrations/${c.id}/image`); const url = URL.createObjectURL(blob); window.open(url, '_blank', 'noopener,noreferrer'); setTimeout(() => URL.revokeObjectURL(url), 60000); })}><TranslatedText textKey="siteCopy.46d285c424b63b0e" fallbackText={"Bronfoto bekijken"} /></button></details>
       {reviewer && c.state === 'pending' && c.created_by !== user?.id && <button className={control} disabled={busy} onClick={() => { if (window.confirm('Bronfoto, meetpunten en afwijkingen onafhankelijk gecontroleerd?')) void run(() => api(`${yardEndpoint}/calibrations/${c.id}/approve`, { method: 'POST', body: { confirmed: true } })); }}><TranslatedText textKey="siteCopy.da5ab232f9f4455a" fallbackText={"Kalibratie goedkeuren"} /></button>}
       {c.state === 'approved' && c.geometry_version === geometry.version && <button className={control} disabled={busy} onClick={() => { if (window.confirm('Deze goedgekeurde kaart publiceren? Bootposities blijven behouden.')) void run(async () => { await api(yardEndpoint + '/background', { method: 'POST', body: { version, calibration_id: c.id, calibrated: true } }); onPublished(); }); }}><TranslatedText textKey="siteCopy.af482a4099cdc3b0" fallbackText={"Goedgekeurde kaart publiceren"} /></button>}
     </article>)}

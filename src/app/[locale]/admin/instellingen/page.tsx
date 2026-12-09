@@ -85,6 +85,7 @@ function statusTone(status?: string): 'success' | 'warning' | 'danger' | 'navy' 
 }
 
 export default function SettingsPage() {
+  const { t: adminText } = useIntl();
   const { push } = useToast();
   const { t, locale } = useIntl();
   const { can } = usePermission();
@@ -333,7 +334,7 @@ export default function SettingsPage() {
           label={t('settingsHub.search')}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Mollie, IBAN, 7 dagen, WhatsApp…"
+          placeholder={adminText('adminCopy.9ac49c3e5efb92c8')}
         />
 
         {saveState !== 'idle' ? (

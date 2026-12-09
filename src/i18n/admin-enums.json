@@ -522,5 +522,18 @@
     "accepted": "quotation.status.accepted",
     "rejected": "quotation.status.rejected",
     "converted": "quotation.status.converted"
+  },
+  "yardHistorySource": {
+    "boat": "yardHistory.sources.boat",
+    "stallingcontract": "yardHistory.sources.stallingcontract",
+    "appointment": "yardHistory.sources.appointment",
+    "workorder": "yardHistory.sources.workorder",
+    "invoice": "yardHistory.sources.invoice",
+    "payment": "yardHistory.sources.payment",
+    "calculatorrecord": "yardHistory.sources.calculatorrecord",
+    "task": "yardHistory.sources.task",
+    "timeline": "yardHistory.sources.timeline",
+    "appointmentemail": "yardHistory.sources.appointmentemail",
+    "deliveryevent": "yardHistory.sources.deliveryevent"
   }
 }

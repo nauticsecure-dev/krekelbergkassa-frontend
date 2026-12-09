@@ -70,6 +70,7 @@ const EMPTY_QUESTION = {
 };
 
 export default function FormBuilderPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { can } = usePermission();
   const canManage = can('settings.update');
@@ -266,7 +267,7 @@ export default function FormBuilderPage() {
                 rows={4}
                 value={questionForm.options}
                 onChange={(e) => setQuestionForm((f) => ({ ...f, options: e.target.value }))}
-                placeholder={"good|Goed\ndamage|Schade\nunknown|Onbekend"}
+                placeholder={adminText('adminCopy.98c73989d58dea17')}
               />
             </div>
           ) : null}
@@ -278,7 +279,7 @@ export default function FormBuilderPage() {
           ) : null}
           <div>
             <label className="mb-1 block text-xs font-semibold uppercase tracking-widest text-navy-400"><TranslatedText textKey="siteCopy.1d2693f451f89920" fallbackText={"Helptext (NL)"} /></label>
-            <Input value={questionForm.help_nl} onChange={(e) => setQuestionForm((f) => ({ ...f, help_nl: e.target.value }))} placeholder="Extra uitleg bij de vraag..." />
+            <Input value={questionForm.help_nl} onChange={(e) => setQuestionForm((f) => ({ ...f, help_nl: e.target.value }))} placeholder={adminText('adminCopy.5dfd0a88b3c89f99')} />
           </div>
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={questionForm.required} onChange={(e) => setQuestionForm((f) => ({ ...f, required: e.target.checked }))} />
@@ -288,7 +289,7 @@ export default function FormBuilderPage() {
       <AdminModalFooter>
         <Button variant="outline" size="sm" type="button" onClick={() => { setShowAddQuestion(false); setEditQuestion(null); setQuestionForm(EMPTY_QUESTION); }}><TranslatedText textKey="siteCopy.a14f3f7e6f76d344" fallbackText={"Annuleren"} /></Button>
         <Button variant="gold" size="sm" type="submit" disabled={loading || !questionForm.label_nl.trim()}>
-          {loading ? 'Opslaan...' : 'Opslaan'}
+          {loading ? adminText('adminCopy.2d3def4aa1181d73') : adminText('adminCopy.3caa6d88a258af55')}
         </Button>
       </AdminModalFooter>
     </form>
@@ -297,7 +298,7 @@ export default function FormBuilderPage() {
   return (
     <>
       <AdminPageHeader
-        title={tmpl?.name_json?.nl ?? 'Formulier builder'}
+        title={tmpl?.name_json?.nl ?? adminText('adminCopy.77c465a88f2b6101')}
         subtitle={`${questions.length} vragen · ${tmpl?.category ?? ''}`}
         rightSlot={
           <div className="flex items-center gap-2">
@@ -323,7 +324,7 @@ export default function FormBuilderPage() {
           <>
             {/* Meta card */}
             <AdminSectionCard
-              title="Formulier instellingen"
+              title={adminText('adminCopy.22a6cc999c894c78')}
               icon={FileText}
               action={
                 !canManage || editMeta ? null : (
@@ -374,7 +375,7 @@ export default function FormBuilderPage() {
                     <TranslatedText textKey="siteCopy.11e7f9bc556c946b" fallbackText={"Offline beschikbaar (PWA / geen internet nodig)"} /></label>
                   <div className="flex gap-2">
                     <Button type="submit" variant="gold" size="sm" disabled={updateTemplate.loading} leftIcon={<Save className="h-3.5 w-3.5" />}>
-                      {updateTemplate.loading ? 'Opslaan...' : 'Opslaan'}
+                      {updateTemplate.loading ? adminText('adminCopy.2d3def4aa1181d73') : adminText('adminCopy.3caa6d88a258af55')}
                     </Button>
                     <Button type="button" variant="outline" size="sm" onClick={() => setEditMeta(false)}><TranslatedText textKey="siteCopy.a14f3f7e6f76d344" fallbackText={"Annuleren"} /></Button>
                   </div>
@@ -395,7 +396,7 @@ export default function FormBuilderPage() {
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-widest text-navy-400"><TranslatedText textKey="siteCopy.d1d5540bf692e7ef" fallbackText={"Offline"} /></div>
-                    <div className="font-medium">{tmpl.offline_enabled ? 'Ja' : 'Nee'}</div>
+                    <div className="font-medium">{tmpl.offline_enabled ? adminText('adminCopy.cde9e58a9a4e1f36') : adminText('adminCopy.bec455afe13123ea')}</div>
                   </div>
                 </div>
               )}
@@ -413,7 +414,7 @@ export default function FormBuilderPage() {
             >
               {questions.length === 0 ? (
                 <EmptyState
-                  title="Geen vragen"
+                  title={adminText('adminCopy.b50a373a5544454a')}
                   message="Voeg vragen toe om dit formulier compleet te maken."
                   action={canManage ? <Button variant="gold" size="sm" onClick={() => setShowAddQuestion(true)}><TranslatedText textKey="siteCopy.32e396f0040c9aac" fallbackText={"Eerste vraag toevoegen"} /></Button> : undefined}
                 />
@@ -471,19 +472,19 @@ export default function FormBuilderPage() {
 
       {/* Add question modal */}
       <Modal open={canManage && showAddQuestion} onClose={() => { setShowAddQuestion(false); setQuestionForm(EMPTY_QUESTION); }}>
-        <AdminModalHeader title="Vraag toevoegen" />
+        <AdminModalHeader title={adminText('adminCopy.3bcd5176991d0336')} />
         <QuestionForm onSubmit={onAddQuestion} loading={addQuestion.loading} />
       </Modal>
 
       {/* Edit question modal */}
       <Modal open={canManage && !!editQuestion} onClose={() => { setEditQuestion(null); setQuestionForm(EMPTY_QUESTION); }}>
-        <AdminModalHeader title="Vraag bewerken" />
+        <AdminModalHeader title={adminText('adminCopy.4f1742ed42218083')} />
         <QuestionForm onSubmit={onSaveQuestion} loading={updateQuestion.loading} />
       </Modal>
 
       <AdminConfirmModal
         open={canManage && !!deleteQuestionId}
-        title="Vraag verwijderen"
+        title={adminText('adminCopy.d7ffc77311c1d403')}
         message="Weet je zeker dat je deze vraag wilt verwijderen?"
         confirmLabel="Verwijderen"
         onConfirm={onDeleteQuestion}

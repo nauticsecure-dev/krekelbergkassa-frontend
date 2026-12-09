@@ -57,6 +57,7 @@ function statusTone(s: string) {
 }
 
 export default function FormsPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { can } = usePermission();
   const canManage = can('settings.update');
@@ -130,8 +131,8 @@ export default function FormsPage() {
   return (
     <>
       <AdminPageHeader
-        title="Formulieren & Checklists"
-        subtitle="Beheer dynamische formulieren, checklists en inspecties"
+        title={adminText('adminCopy.eeb909de20bb8f6e')}
+        subtitle={adminText('adminCopy.aa37415e53948af5')}
         rightSlot={canManage &&
           <Button variant="gold" size="sm" leftIcon={<Plus className="h-4 w-4" />} onClick={() => setShowCreate(true)}>
             <TranslatedText textKey="siteCopy.0cf2dcd0f75b6d94" fallbackText={"Nieuw formulier"} /></Button>
@@ -144,9 +145,9 @@ export default function FormsPage() {
       />
 
       <AdminContent>
-        <AdminSectionCard title="Formulier templates" icon={FileText}>
+        <AdminSectionCard title={adminText('adminCopy.74bc512b0d4abfef')} icon={FileText}>
           <AdminToolbar className="mb-4 border-0 bg-transparent p-0 shadow-none">
-            <AdminSearchInput value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder="Zoek formulier..." />
+            <AdminSearchInput value={search} onChange={(v) => { setSearch(v); setPage(1); }} placeholder={adminText('adminCopy.251eb6fba622930e')} />
             <AdminSelect value={categoryFilter} onChange={(v) => { setCategoryFilter(v); setPage(1); }}>
               <option value=""><TranslatedText textKey="siteCopy.3df80980ab5feaf9" fallbackText={"Alle categorieën"} inline={false} /></option>
               {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
@@ -159,7 +160,7 @@ export default function FormsPage() {
           {!templates.loading && !templates.error ? (
             rows.length === 0 ? (
               <EmptyState
-                title="Geen formulieren gevonden"
+                title={adminText('adminCopy.cb499ac67b255a58')}
                 message="Maak een nieuw formulier aan om te beginnen."
                 action={canManage ? <Button variant="gold" size="sm" onClick={() => setShowCreate(true)}><TranslatedText textKey="siteCopy.0cf2dcd0f75b6d94" fallbackText={"Nieuw formulier"} /></Button> : undefined}
               />
@@ -243,7 +244,7 @@ export default function FormsPage() {
       {/* Create modal */}
       <Modal open={canManage && showCreate} onClose={() => setShowCreate(false)}>
         <form onSubmit={onCreate}>
-          <AdminModalHeader title="Nieuw formulier" />
+          <AdminModalHeader title={adminText('adminCopy.68e0f8338262c16f')} />
           <AdminModalBody>
             <div className="space-y-4">
               <div>
@@ -272,7 +273,7 @@ export default function FormsPage() {
           <AdminModalFooter>
             <Button variant="outline" size="sm" type="button" onClick={() => setShowCreate(false)}><TranslatedText textKey="siteCopy.35c0046e79ff1fcd" fallbackText={"Annuleren"} /></Button>
             <Button variant="gold" size="sm" type="submit" disabled={createTemplate.loading || !form.name_nl.trim()}>
-              {createTemplate.loading ? 'Aanmaken...' : 'Aanmaken'}
+              {createTemplate.loading ? adminText('adminCopy.1c3745751cd90a3c') : adminText('adminCopy.20094fdb4eefdb03')}
             </Button>
           </AdminModalFooter>
         </form>
@@ -280,7 +281,7 @@ export default function FormsPage() {
 
       <AdminConfirmModal
         open={canManage && !!deleteTarget}
-        title="Formulier verwijderen"
+        title={adminText('adminCopy.5c166766bd977d80')}
         message="Weet je zeker dat je dit formulier wilt verwijderen? Alle vragen en logica worden ook verwijderd."
         confirmLabel="Verwijderen"
         onConfirm={onDelete}

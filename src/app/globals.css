@@ -311,6 +311,15 @@
 }
 
 /* Keep mobile scrolling and compositing inexpensive on public pages. */
+/* The overview canvas supplies the paint; SVG groups retain their accessible
+   names and geometry for pointer interaction until detail or keyboard focus. */
+svg[data-yard-raster-active] :is(path, image, rect, polygon, line, circle) {
+  visibility: hidden;
+}
+svg[data-yard-raster-active] :is([role="button"], a) {
+  pointer-events: all;
+}
+
 @media (max-width: 767px) {
   .public-site [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none;

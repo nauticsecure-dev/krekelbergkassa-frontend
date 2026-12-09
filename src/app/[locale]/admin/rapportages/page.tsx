@@ -94,6 +94,7 @@ const n = (v: unknown): number => (typeof v === 'number' ? v : Number(v) || 0);
 const str = (v: unknown): string => (v == null ? '' : String(v));
 
 export default function ReportsPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
   const dateLocale = intlLocale(locale);
@@ -233,7 +234,7 @@ export default function ReportsPage() {
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
               className="input-base h-9 w-36 text-sm"
-              aria-label="Van datum"
+              aria-label={adminText('adminCopy.77abf179a4f534a6')}
             />
             <span className="text-navy-400">–</span>
             <input
@@ -241,7 +242,7 @@ export default function ReportsPage() {
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
               className="input-base h-9 w-36 text-sm"
-              aria-label="Tot datum"
+              aria-label={adminText('adminCopy.5eb6c161f4dacc2e')}
             />
             <Link href={`/${locale}/admin/kassa/dagafsluiting`}>
               <Button variant="outline" size="sm" leftIcon={<Wallet className="h-4 w-4" />}>

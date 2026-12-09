@@ -41,6 +41,7 @@ export function ProductForm({
   /** Existing product id — enables image upload (needs an id to POST to). */
   productId?: string;
 }) {
+  const { t: adminText } = useIntl();
   const { t, locale } = useIntl();
   const { push } = useToast();
   const dateLocale = intlLocale(locale);
@@ -114,7 +115,7 @@ export function ProductForm({
             label={t('adminNew.products.fields.slug', { defaultValue: 'Slug (service-pagina)' })}
             value={form.slug}
             onChange={(e) => set({ slug: slugifyProductName(e.target.value) })}
-            placeholder="bijv. afspuiten"
+            placeholder={adminText('adminCopy.576fd448f3b8f74b')}
           />
           <div className="sm:col-span-2 xl:col-span-3">
             <label className="mb-1.5 block text-sm font-medium text-navy-800">

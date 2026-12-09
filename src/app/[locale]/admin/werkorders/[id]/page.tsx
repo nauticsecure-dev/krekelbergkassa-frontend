@@ -118,6 +118,7 @@ function statusTone(status: string): React.ComponentProps<typeof Badge>['tone'] 
 }
 
 export default function WorkOrderDetailPage() {
+  const { t: adminText } = useIntl();
   const params = useParams<{ id: string }>();
   const id = params?.id ?? '';
   const { locale, t } = useIntl();
@@ -489,7 +490,7 @@ export default function WorkOrderDetailPage() {
                     </Button>
                     {!availableActions.generate_invoice ? (
                       <p className="text-xs text-navy-400">
-                        {order.invoice_id ? 'Factuur al aangemaakt.' : 'Zet opdracht eerst op Afgerond.'}
+                        {order.invoice_id ? adminText('adminCopy.f64bdc806e433b83') : adminText('adminCopy.e07f6842d40dbac0')}
                       </p>
                     ) : null}
                   </div>
@@ -1032,7 +1033,7 @@ export default function WorkOrderDetailPage() {
             });
           }}
         >
-          <AdminModalHeader title="Wachtstatus instellen" subtitle="Selecteer de reden van wachten" />
+          <AdminModalHeader title={adminText('adminCopy.9a867c0d73ce1fc4')} subtitle={adminText('adminCopy.74525bad0fc8d4c5')} />
           <AdminModalBody>
             <div>
               <label className="mb-1.5 block text-sm font-medium text-navy-800"><TranslatedText textKey="siteCopy.69d60af66b0856ea" fallbackText={"Status"} /></label>
@@ -1056,14 +1057,14 @@ export default function WorkOrderDetailPage() {
 
       {/* QR code modal */}
       <Modal open={showQr} onClose={() => setShowQr(false)} size="sm">
-        <AdminModalHeader title="QR-code" subtitle={str(qrData ?? {}, 'number', 'label')} />
+        <AdminModalHeader title={adminText('adminCopy.d060f6ab21cad2b8')} subtitle={str(qrData ?? {}, 'number', 'label')} />
         <AdminModalBody>
           {qrData?.qr_url ? (
             <div className="flex flex-col items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={String(qrData.qr_url)}
-                alt="QR code"
+                alt={adminText('adminCopy.2c24d35a117c162d')}
                 className="h-48 w-48 rounded-lg border border-navy-100"
               />
               <p className="text-sm text-navy-600">{str(qrData ?? {}, 'label')}</p>

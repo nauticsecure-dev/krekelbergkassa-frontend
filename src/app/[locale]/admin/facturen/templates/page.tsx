@@ -30,6 +30,7 @@ import { useToast } from '@/components/ui/ToastProvider';
 import { getApiErrorMessage } from '@/lib/api-error';
 
 export default function ExtractionTemplatesPage() {
+  const { t: adminText } = useIntl();
   const companyInfo = useCompanyContact();
   const { locale, t } = useIntl();
   const { push } = useToast();
@@ -146,7 +147,7 @@ export default function ExtractionTemplatesPage() {
                       </AdminTableCell>
                       <AdminTableCell>
                         <Badge tone={tpl.active !== false ? 'success' : 'neutral'}>
-                          {tpl.active !== false ? 'Actief' : 'Inactief'}
+                          {tpl.active !== false ? adminText('adminCopy.de9f5d2dd16fa56b') : adminText('adminCopy.4a36690353147158')}
                         </Badge>
                       </AdminTableCell>
                       <AdminTableCell>{tpl.field_zones?.length ?? 0}</AdminTableCell>
@@ -187,7 +188,7 @@ export default function ExtractionTemplatesPage() {
                               () => toggleActiveM.mutate({ id: tpl.id, active: tpl.active === false })
                             )}
                           >
-                            {tpl.active !== false ? 'Deactiveren' : 'Activeren'}
+                            {tpl.active !== false ? adminText('adminCopy.1278d385c003d2a4') : adminText('adminCopy.aaf8ae68c6a33ef0')}
                           </Button>
                           {tpl.active === false ? (
                             <Button
@@ -218,7 +219,7 @@ export default function ExtractionTemplatesPage() {
           await act('Template verwijderd', () => deleteM.mutate(deleteTarget.id));
           setDeleteTarget(null);
         }}
-        title="Template verwijderen"
+        title={adminText('adminCopy.bc3300e2c1c45d4e')}
         message={`Weet u zeker dat u template "${deleteTarget?.name ?? ''}" wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.`}
         confirmLabel="Verwijderen"
         cancelLabel={t('adminNew.common.cancel')}

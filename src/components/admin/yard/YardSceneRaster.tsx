@@ -26,6 +26,7 @@ export function YardSceneRaster({ scene, camera, projection }: {
       const useRaster = ready && camera.getSnapshot().scale < 2 && !focused;
       canvas.hidden = !useRaster;
       svg.style.opacity = useRaster ? '0' : '';
+      svg.toggleAttribute('data-yard-raster-active', useRaster);
       if (useRaster) {
         const context = canvas.getContext('2d');
         if (!context) return;
@@ -121,6 +122,7 @@ export function YardSceneRaster({ scene, camera, projection }: {
     return () => {
       disposed = true; generation++; pending?.abort(); cancelAnimationFrame(scheduled);
       observer.disconnect(); unsubscribe(); svg.style.opacity = '';
+      svg.removeAttribute('data-yard-raster-active');
       canvas.hidden = true; canvas.width = 0; canvas.height = 0;
       artwork.width = 0; artwork.height = 0;
       svg.removeEventListener('focusin', focus); svg.removeEventListener('focusout', focus);

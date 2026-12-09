@@ -26,6 +26,7 @@ import { cn } from '@/lib/cn';
 const SERVICE_IDS = ['afspuiten', 'kranen', 'stalling', 'hal'];
 
 export default function CalculatorPage() {
+  const { t: adminText } = useIntl();
   const { locale, t } = useIntl();
   const { push } = useToast();
 
@@ -545,7 +546,7 @@ export default function CalculatorPage() {
           icon={Calculator}
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <Input label="Prijsdatum" type="date" value={pricingDate} onChange={(e) => setPricingDate(e.target.value)} />
+            <Input label={adminText('adminCopy.3e055fea04517954')} type="date" value={pricingDate} onChange={(e) => setPricingDate(e.target.value)} />
             <Input
               label={t('adminNew.calculator.lengthCm')}
               value={lengthCm}

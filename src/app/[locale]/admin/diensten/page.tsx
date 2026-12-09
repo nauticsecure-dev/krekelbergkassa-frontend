@@ -30,6 +30,7 @@ const KNOWN_SLUGS = [
 ];
 
 export default function DienstenAdminPage() {
+  const { t: adminText } = useIntl();
   const { locale } = useIntl();
 
   const catalogQueries = KNOWN_SLUGS.map((s) =>
@@ -45,12 +46,12 @@ export default function DienstenAdminPage() {
   return (
     <>
       <AdminPageHeader
-        title="Diensten & Tarieven"
-        subtitle="Overzicht van alle servicepagina's — producten, zichtbaarheid en live tarieven"
+        title={adminText('adminCopy.f17cc39107993f54')}
+        subtitle={adminText('adminCopy.72131d28baa4558d')}
       />
       <AdminContent>
-        <AdminSectionCard title="Service catalog" icon={Layers}>
-          {loading ? <LoadingState label="Laden..." variant="table" /> : null}
+        <AdminSectionCard title={adminText('adminCopy.4d47ca74cc658c52')} icon={Layers}>
+          {loading ? <LoadingState label={adminText('adminCopy.b89b8cdb9d6d6fd9')} variant="table" /> : null}
           {!loading && error ? <ErrorState message={error} /> : null}
           {!loading && !error ? (
             <AdminTableCard>

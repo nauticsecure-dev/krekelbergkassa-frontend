@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import Link from 'next/link';
@@ -38,11 +39,12 @@ type Zone = Point & { name: string; type: 'building' | 'restricted' | 'route'; w
 type Conflict = Placement & { assignment?: { assignee_id?: string; due_at?: string; state?: string; instructions?: string; equipment?: string; priority?: string } | null };
 
 function ConflictDetails({ placement }: { placement: Conflict }) {
+  const { t: adminText } = useIntl();
   return <div role="status" className="space-y-1 text-xs text-red-200">
     <p><TranslatedText textKey="siteCopy.1701ec7efd5347f4" fallbackText={"Serverversie "} />{placement.version} <TranslatedText textKey="siteCopy.c02aea2b3fc96563" fallbackText={" · Actueel: "} />{describePosition(placement.actual)}</p>
     <p><TranslatedText textKey="siteCopy.0a2ff586ab739698" fallbackText={"Gepland: "} />{describePosition(placement.planned)}</p>
     {placement.assignment && <p><TranslatedText textKey="siteCopy.27c1d56b137c3f82" fallbackText={"Opdracht: "} />{placement.assignment.state} · {placement.assignment.due_at
-      ? new Date(placement.assignment.due_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' }) : 'Geen tijd'} <TranslatedText textKey="siteCopy.06e40c58ac4673b6" fallbackText={" · Medewerker: "} />{placement.assignment.assignee_id ?? 'Niet toegewezen'}</p>}
+      ? new Date(placement.assignment.due_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' }) : adminText('adminCopy.807a29ad27209eae')} <TranslatedText textKey="siteCopy.06e40c58ac4673b6" fallbackText={" · Medewerker: "} />{placement.assignment.assignee_id ?? adminText('adminCopy.9a1fb53ba810a429')}</p>}
     {placement.assignment?.equipment && <p><TranslatedText textKey="siteCopy.4013efec84bab539" fallbackText={"Materieel · "} />{placement.assignment.equipment}</p>}
     {placement.assignment?.priority && <p><TranslatedText textKey="siteCopy.05a9da16dc0d9c6b" fallbackText={"Prioriteit · "} />{placement.assignment.priority}</p>}
     {placement.assignment?.instructions && <p className="whitespace-pre-wrap">{placement.assignment.instructions}</p>}
@@ -152,6 +154,7 @@ function errorMessage(error: ApiError) {
 }
 
 export default function YardCanvas({ locale }: { locale: string }) {
+  const { t: adminText } = useIntl();
   const photoCopy = useYardPhotoCopy();
   const root = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -843,26 +846,26 @@ export default function YardCanvas({ locale }: { locale: string }) {
         </label>)}
       </fieldset>
     </details>
-    <select aria-label="Status" className={filterClass} value={status} onChange={(event) => { setStatus(event.target.value); if (event.target.value === 'unplaced') { setPicker(true); setDrawer(true); } }}>
+    <select aria-label={adminText('adminCopy.920e413c7d411b61')} className={filterClass} value={status} onChange={(event) => { setStatus(event.target.value); if (event.target.value === 'unplaced') { setPicker(true); setDrawer(true); } }}>
       <option value=""><TranslatedText textKey="siteCopy.1d49e6efaad311c2" fallbackText={"Status"} inline={false} /></option><option value="present"><TranslatedText textKey="siteCopy.59cca9dc7fe5e84b" fallbackText={"Aanwezig"} inline={false} /></option><option value="unplaced"><TranslatedText textKey="siteCopy.079b2beaae30ce21" fallbackText={"Zonder locatie"} inline={false} /></option>
       {Object.entries(statuses).map(([key, entry]) => <option key={key} value={key}>{entry.label}</option>)}
     </select>
-    <select aria-label="Dienst" className={filterClass} value={service} onChange={(event) => setService(event.target.value)}>
+    <select aria-label={adminText('adminCopy.ecc4f77cf2131334')} className={filterClass} value={service} onChange={(event) => setService(event.target.value)}>
       <option value=""><TranslatedText textKey="siteCopy.91a00622ca50d449" fallbackText={"Dienst"} inline={false} /></option><option value="storage"><TranslatedText textKey="siteCopy.544693826c575665" fallbackText={"Stalling"} inline={false} /></option><option value="planning"><TranslatedText textKey="siteCopy.1d770bfec6de665a" fallbackText={"Kraan"} inline={false} /></option><option value="washing"><TranslatedText textKey="siteCopy.1b2da18622f0fd6f" fallbackText={"Afspuiten"} inline={false} /></option>
       <option value="maintenance"><TranslatedText textKey="siteCopy.7a4dff0dab80c669" fallbackText={"Onderhoud"} inline={false} /></option><option value="sale"><TranslatedText textKey="siteCopy.cf0a315c87c47c28" fallbackText={"Makelaardij"} inline={false} /></option>
     </select>
-    <select aria-label="Zone" className={filterClass} value={zone} onChange={(event) => setZone(event.target.value)}>
+    <select aria-label={adminText('adminCopy.a8a06e4a5695553c')} className={filterClass} value={zone} onChange={(event) => setZone(event.target.value)}>
       <option value=""><TranslatedText textKey="siteCopy.58f5bb7037370572" fallbackText={"Zone"} inline={false} /></option>{zones.map((name) => <option key={name}>{name}</option>)}
     </select>
-    {!!assignees.length && <select aria-label="Medewerker filter" className={filterClass} value={employee} onChange={(event) => setEmployee(event.target.value)}>
+    {!!assignees.length && <select aria-label={adminText('adminCopy.49ffb6ae5ab18641')} className={filterClass} value={employee} onChange={(event) => setEmployee(event.target.value)}>
       <option value=""><TranslatedText textKey="siteCopy.03398e24efecaa86" fallbackText={"Medewerker"} inline={false} /></option>{assignees.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
     </select>}
-    <details className="relative"><summary className={control} title="Datum">{date ? (date === 'week' ? 'Volgende week' : date) : 'Datum'}</summary>
+    <details className="relative"><summary className={control} title={adminText('adminCopy.9135882d323cd839')}>{date ? (date === 'week' ? adminText('adminCopy.49d6c9762dbedd36') : date) : adminText('adminCopy.9135882d323cd839')}</summary>
       <div className={`${panel} absolute right-0 z-30 grid gap-1`}>
         {[['', 'Alle datums'], [yardDay(0), 'Vandaag'], [yardDay(1), 'Morgen'], ['week', 'Volgende week']].map(([value, name]) =>
           <button key={name} className={control} onClick={() => setDate(value)}>{name}</button>)}
-        <input className={control} aria-label="Eigen datum" type="date" value={date === 'week' ? '' : date} onChange={(event) => setDate(event.target.value)} />
-        <select className={control} aria-label="Positieweergave" value={positionMode} onChange={(event) => setPositionMode(event.target.value)}>
+        <input className={control} aria-label={adminText('adminCopy.864302c44381fb65')} type="date" value={date === 'week' ? '' : date} onChange={(event) => setDate(event.target.value)} />
+        <select className={control} aria-label={adminText('adminCopy.8e455d490a6d0a9c')} value={positionMode} onChange={(event) => setPositionMode(event.target.value)}>
           <option value="both"><TranslatedText textKey="siteCopy.d2e0a4f9769eb713" fallbackText={"Beide"} inline={false} /></option><option value="current"><TranslatedText textKey="siteCopy.dc5c0d7ea4a97d34" fallbackText={"Huidig"} inline={false} /></option><option value="planned"><TranslatedText textKey="siteCopy.2ea57609a547e473" fallbackText={"Gepland"} inline={false} /></option>
         </select>
       </div>
@@ -884,18 +887,18 @@ export default function YardCanvas({ locale }: { locale: string }) {
         <label><input type="checkbox" checked={showZones} onChange={(event) => setShowZones(event.target.checked)} />{' '}<TranslatedText textKey="siteCopy.8eca586be5d8f621" fallbackText={"Werfgrenzen en zones"} /></label>
       </div>
     </details>
-    <details className="sm:relative"><summary className={control} title="Kaartacties">⋯</summary>
+    <details className="sm:relative"><summary className={control} title={adminText('adminCopy.91d1619264d6dd6c')}>⋯</summary>
       <div className={`${panel} absolute inset-x-0 top-full z-30 grid gap-1 sm:left-auto sm:top-auto sm:w-52`}>
         <div className="flex gap-1 sm:hidden">
-          <YardZoomButton store={cameraState} direction="out" className={control} aria-label="Uitzoomen" onClick={() => zoom(.8)}>−</YardZoomButton>
+          <YardZoomButton store={cameraState} direction="out" className={control} aria-label={adminText('adminCopy.5900f7e322fa2074')} onClick={() => zoom(.8)}>−</YardZoomButton>
           <YardZoomLevel store={cameraState} className="self-center text-xs" />
-          <YardZoomButton store={cameraState} direction="in" className={control} aria-label="Inzoomen" onClick={() => zoom(1.25)}>+</YardZoomButton>
+          <YardZoomButton store={cameraState} direction="in" className={control} aria-label={adminText('adminCopy.f4aa1974f15883cf')} onClick={() => zoom(1.25)}>+</YardZoomButton>
         </div>
         <button className={control} onClick={resetView}><TranslatedText textKey="siteCopy.9f72119288369982" fallbackText={"Herstel weergave"} /></button>
         <button className={control} disabled={!selected?.placement.actual} onClick={() => selected && choose(selected, true)}><TranslatedText textKey="siteCopy.7f817140987baff1" fallbackText={"Zoom naar selectie"} /></button>
         {yard?.can_plan && yard.can_edit && selected?.placement.actual && selectedIds.length > 1 && !draft && !locked &&
           <button className={control} onClick={() => beginMove(selected, true)}><TranslatedText textKey="siteCopy.641e87d739c266a2" fallbackText={"Groepsverplaatsing voorstellen"} /></button>}
-        <button className={control} aria-pressed={locked} onClick={() => setLocked(!locked)}>{locked ? 'Plaatsingen ontgrendelen' : 'Plaatsingen vergrendelen'}</button>
+        <button className={control} aria-pressed={locked} onClick={() => setLocked(!locked)}>{locked ? adminText('adminCopy.71e15d85f10ba114') : adminText('adminCopy.3bf64ae6edc18d8f')}</button>
         {yard?.can_view_daily_plan && <button className={control} onClick={() => setDailyPlan(true)}><TranslatedText textKey="siteCopy.8e6b2b7e2defe8a8" fallbackText={"Dagplanning afdrukken"} /></button>}
         <button className={control} onClick={() => setHelp(!help)}><TranslatedText textKey="siteCopy.23c55ee28a553ad5" fallbackText={"Sneltoetsen"} /></button>
       </div>
@@ -911,7 +914,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
     }}><option value="">—</option>{scheduleResources.teams.map(team => <option key={team.id} value={team.id}>{team.label}</option>)}</select>
   </label> : null;
 
-  return <section ref={root} aria-label="Werfcanvas"
+  return <section ref={root} aria-label={adminText('adminCopy.a92c1cc018a9df8e')}
     className={`p-2 ${tab === 'photos' && !expanded ? 'bg-transparent text-navy-950' : 'bg-[#07192b] text-white'} ${expanded ? 'fixed inset-0 z-[100] flex h-[100dvh] w-screen flex-col gap-2 overflow-hidden' : 'relative min-h-[70vh] space-y-3 rounded-2xl sm:p-4'}`}
     onKeyUp={(event) => { if (event.code === 'Space') space.current = false; }}
     onKeyDown={(event) => {
@@ -973,7 +976,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
       </div>
     </header>}
     <datalist id="yard-equipment-options">{scheduleResources?.equipment?.map(item => <option key={item.id} value={item.label} />)}</datalist>
-    <nav aria-label="Werfweergaven" className="flex flex-wrap gap-2">
+    <nav aria-label={adminText('adminCopy.44413ba36431a85a')} className="flex flex-wrap gap-2">
       {yard?.can_manage_photos && <button className={`${control} ${tab === 'photos' ? '!bg-blue-700' : ''}`} aria-pressed={tab === 'photos'} onClick={() => { if (canNavigate()) setTab('photos'); }}>{photoCopy('title')}</button>}
       {['Werfcanvas', 'Botenlijst', ...(yard?.can_plan || yard?.can_execute ? ['Verplaatsingen'] : []), ...(yard?.can_execute ? ['Mijn werk vandaag'] : []), ...(yard?.can_plan || yard?.can_execute ? ['Dienstenbord'] : []), 'Historie'].map((name) => <button key={name} className={`${control} ${tab === name ? '!bg-blue-800' : ''}`} aria-pressed={tab === name} onClick={() => { if (name === tab || canNavigate()) { setLinkedMoveId(undefined); setTab(name); setResultPage(1); } }}>{name}</button>)}
       {[['Taken', 'taken'], ['Planning', 'planning']].map(([name, route]) => <Link key={route} className={control} href={`${admin}/${route}`}>{name}</Link>)}
@@ -1019,43 +1022,43 @@ export default function YardCanvas({ locale }: { locale: string }) {
     {yard?.background && !yard.background.calibration_current && <p role="status" className="text-sm text-amber-200"><TranslatedText textKey="siteCopy.a76b7ecc54d95878" fallbackText={"De achtergrond heeft geen actuele goedgekeurde kalibratie en is verborgen. Laat de meetpunten opnieuw controleren."} /></p>}
     {editingMap && tab === 'Werfcanvas' && yard?.geometry && <YardMapManagement initial={yard.geometry} version={imageVersion ?? 0} prepared={preparedBackground} onGeometryChanged={() => setRevision(value => value + 1)} onPublished={() => { setEditingMap(false); setPreview(''); setPreparedBackground(undefined); setRevision(value => value + 1); }} />}
     {tab === 'Historie' ? <YardHistory locale={locale} revision={revision} /> : (tab === 'Werfcanvas' || tab === 'Botenlijst') && <>
-      <div className="relative z-20 flex min-w-0 shrink-0 flex-wrap items-center gap-1.5" role="group" aria-label="Werfcanvas werkbalk">
-        <input className={`${control} min-w-0 flex-[1_1_8rem]`} maxLength={120} aria-label="Zoek boot, klant, registratie of referentie" placeholder="Zoek boot, eigenaar, registratie…" value={search} onChange={(event) => {
+      <div className="relative z-20 flex min-w-0 shrink-0 flex-wrap items-center gap-1.5" role="group" aria-label={adminText('adminCopy.76edf588f01ceb03')}>
+        <input className={`${control} min-w-0 flex-[1_1_8rem]`} maxLength={120} aria-label={adminText('adminCopy.28b55df764cbd0eb')} placeholder={adminText('adminCopy.4db78402bd904f54')} value={search} onChange={(event) => {
           setSearch(event.target.value); setResultPage(1);
           if (!event.target.value && !draft) { setSelected(undefined); setSelectedIds([]); }
         }} />
         {tab === 'Werfcanvas' && <>
           <div className="hidden min-w-0 flex-wrap items-center gap-1 2xl:flex">{filterControls}</div>
-          <details className="relative shrink-0 2xl:hidden"><summary className={control} title="Meer filters en kaartbediening"><TranslatedText textKey="siteCopy.ee9a49b95bf97698" fallbackText={"Meer"} /><span className="hidden sm:inline">{' '}<TranslatedText textKey="siteCopy.f2519a295fc4192a" fallbackText={"filters"} /></span></summary>
+          <details className="relative shrink-0 2xl:hidden"><summary className={control} title={adminText('adminCopy.cbdfa9c4fbe0c8a2')}><TranslatedText textKey="siteCopy.ee9a49b95bf97698" fallbackText={"Meer"} /><span className="hidden sm:inline">{' '}<TranslatedText textKey="siteCopy.f2519a295fc4192a" fallbackText={"filters"} /></span></summary>
             <div className={`${panel} absolute right-0 top-full z-30 grid w-56 gap-2 shadow-xl`}>
               {filterControls}
               <div className="flex flex-wrap gap-1">{secondaryControls}</div>
             </div>
           </details>
           <div className="hidden shrink-0 items-center gap-1 sm:flex">
-            <YardZoomButton store={cameraState} direction="out" className={control} title="Uitzoomen" aria-label="Uitzoomen" onClick={() => zoom(.8)}><Minus size={15} /></YardZoomButton>
-            <YardZoomLevel store={cameraState} aria-label="Zoomniveau" className="px-1 text-xs tabular-nums" />
-            <YardZoomButton store={cameraState} direction="in" className={control} title="Inzoomen" aria-label="Inzoomen" onClick={() => zoom(1.25)}><Plus size={15} /></YardZoomButton>
+            <YardZoomButton store={cameraState} direction="out" className={control} title={adminText('adminCopy.5900f7e322fa2074')} aria-label={adminText('adminCopy.5900f7e322fa2074')} onClick={() => zoom(.8)}><Minus size={15} /></YardZoomButton>
+            <YardZoomLevel store={cameraState} aria-label={adminText('adminCopy.b81835bc2d755550')} className="px-1 text-xs tabular-nums" />
+            <YardZoomButton store={cameraState} direction="in" className={control} title={adminText('adminCopy.f4aa1974f15883cf')} aria-label={adminText('adminCopy.f4aa1974f15883cf')} onClick={() => zoom(1.25)}><Plus size={15} /></YardZoomButton>
           </div>
           <div className="hidden shrink-0 items-center gap-1 2xl:flex">{secondaryControls}</div>
-          <button className={`${control} hidden md:inline-flex`} title="Ongedaan maken" aria-label="Ongedaan maken" disabled={!undo.length || busy} onClick={undoEdit}><Undo2 size={15} /></button>
-          <button className={`${control} hidden md:inline-flex`} title="Opnieuw" aria-label="Opnieuw" disabled={!redo.length || busy} onClick={redoEdit}><Redo2 size={15} /></button>
+          <button className={`${control} hidden md:inline-flex`} title={adminText('adminCopy.7548a6bd52d43eae')} aria-label={adminText('adminCopy.7548a6bd52d43eae')} disabled={!undo.length || busy} onClick={undoEdit}><Undo2 size={15} /></button>
+          <button className={`${control} hidden md:inline-flex`} title={adminText('adminCopy.bd996efd4a923afb')} aria-label={adminText('adminCopy.bd996efd4a923afb')} disabled={!redo.length || busy} onClick={redoEdit}><Redo2 size={15} /></button>
           <button className={`${control} shrink-0 !bg-blue-800`} disabled={!draft || busy || conflict !== undefined} onClick={saveDraft}><TranslatedText textKey="siteCopy.acd554c217434dee" fallbackText={"Opslaan"} />{draft && ' •'}</button>
-          <button ref={fullscreenButton} className={`${control} flex shrink-0 items-center gap-1`} title={expanded ? 'Volledig scherm sluiten' : 'Volledig scherm'}
-            aria-label={expanded ? 'Volledig scherm sluiten' : 'Volledig scherm'} aria-pressed={expanded} onClick={() => void toggleFullscreen()}>
+          <button ref={fullscreenButton} className={`${control} flex shrink-0 items-center gap-1`} title={expanded ? adminText('adminCopy.a7a49424a8c35866') : adminText('adminCopy.28411cc8f952c014')}
+            aria-label={expanded ? adminText('adminCopy.a7a49424a8c35866') : adminText('adminCopy.28411cc8f952c014')} aria-pressed={expanded} onClick={() => void toggleFullscreen()}>
             {expanded ? <X size={16} /> : <Expand size={16} />}
           </button>
         </>}
       </div>
-      {showResults && <section aria-label="Zoekresultaten" className={`${panel} shrink-0 space-y-2 ${expanded ? 'max-h-[28dvh] overflow-auto' : ''}`}>
+      {showResults && <section aria-label={adminText('adminCopy.823eaa1013a584dd')} className={`${panel} shrink-0 space-y-2 ${expanded ? 'max-h-[28dvh] overflow-auto' : ''}`}>
         {tab === 'Botenlijst' && <div className="flex flex-wrap items-center gap-2">
           <strong><TranslatedText textKey="siteCopy.b13b9455a25d232b" fallbackText={"Botenlijst"} /></strong>
-          <input aria-label="Lengte in centimeter" placeholder="Lengte (cm)" type="number" min={1} className={`${control} w-32`} value={length} onChange={(event) => { setLength(event.target.value); setResultPage(1); }} />
-          <select aria-label="Stallingsstatus" className={control} value={storage} onChange={(event) => { setStorage(event.target.value); setResultPage(1); }}>
+          <input aria-label={adminText('adminCopy.c51077bb77c0f12b')} placeholder={adminText('adminCopy.1a0424d1b7da9670')} type="number" min={1} className={`${control} w-32`} value={length} onChange={(event) => { setLength(event.target.value); setResultPage(1); }} />
+          <select aria-label={adminText('adminCopy.75c345415546b121')} className={control} value={storage} onChange={(event) => { setStorage(event.target.value); setResultPage(1); }}>
             <option value=""><TranslatedText textKey="siteCopy.7bef68bd4fa025b7" fallbackText={"Alle stallingsstatussen"} inline={false} /></option><option value="active"><TranslatedText textKey="siteCopy.d9f04e0ac12a1198" fallbackText={"Actieve stalling"} inline={false} /></option><option value="inactive"><TranslatedText textKey="siteCopy.40ea435262fcb934" fallbackText={"Geen actieve stalling"} inline={false} /></option>
             <option value="winter"><TranslatedText textKey="siteCopy.0904aea9db28d26b" fallbackText={"Winterstalling"} inline={false} /></option><option value="summer"><TranslatedText textKey="siteCopy.fb365893e693dc00" fallbackText={"Zomerstalling"} inline={false} /></option>
           </select>
-          <select aria-label="Plaatsingsstatus" className={control} value={site} onChange={(event) => { setSite(event.target.value); setResultPage(1); }}>
+          <select aria-label={adminText('adminCopy.8bd76349c0d9c881')} className={control} value={site} onChange={(event) => { setSite(event.target.value); setResultPage(1); }}>
             <option value=""><TranslatedText textKey="siteCopy.780a86c56cf6bf9e" fallbackText={"Alle boten"} inline={false} /></option><option value="1"><TranslatedText textKey="siteCopy.ec090ba499b00c9b" fallbackText={"Op werfkaart"} inline={false} /></option><option value="0"><TranslatedText textKey="siteCopy.b548337ec8301215" fallbackText={"Zonder plaatsing"} inline={false} /></option>
             <option value="unplaced-arrival"><TranslatedText textKey="siteCopy.b566b5ff41fda2f5" fallbackText={"Aangekomen — Nog plaatsen"} inline={false} /></option>
             <option value="registered_not_arrived"><TranslatedText textKey="siteCopy.8dd4bc08845fe308" fallbackText={"Geregistreerd — nog niet aangekomen"} inline={false} /></option><option value="temporarily_removed"><TranslatedText textKey="siteCopy.463093ffdbc0d969" fallbackText={"Tijdelijk van de kaart verwijderd"} inline={false} /></option><option value="departed"><TranslatedText textKey="siteCopy.1039528f29ca3b57" fallbackText={"Vertrokken"} inline={false} /></option>
@@ -1122,13 +1125,13 @@ export default function YardCanvas({ locale }: { locale: string }) {
             if (x >= 0 && y >= 0 && x <= yard.width && y <= yard.height) placeDraft(boat, { x, y });
           }}>
           <button className={`${control} absolute right-2 top-2 z-10`} aria-expanded={drawer} onClick={() => setDrawer(!drawer)}>
-            {drawer ? 'Paneel sluiten' : 'Boten en details'}
+            {drawer ? adminText('adminCopy.bdd17e9cb3048270') : adminText('adminCopy.475e8772125ad21d')}
           </button>
-          {selected && <button className={`${control} absolute right-2 top-14 z-10 lg:hidden`} aria-label="Acties voor geselecteerde boot"
+          {selected && <button className={`${control} absolute right-2 top-14 z-10 lg:hidden`} aria-label={adminText('adminCopy.84c430b541da6e09')}
             onClick={() => setMenu(menu ? undefined : { boat: selected })}>⋯</button>}
           <YardViewport cameraRef={camera} store={cameraState} projection={projection} className={expanded ? 'h-full' : undefined}
             overlay={projection.ready && <YardSceneRaster scene={svg} camera={cameraState} projection={projection} />}>
-          <svg ref={svg} tabIndex={0} aria-label="Interactieve werfkaart"
+          <svg ref={svg} tabIndex={0} aria-label={adminText('adminCopy.6db179b4a44927c5')}
             className={`block w-full touch-none select-none ${expanded ? 'h-full' : 'h-[min(74dvh,65vw)] min-h-[340px]'}`}
             viewBox={`0 0 ${yard.width} ${yard.height}`}>
             <defs>
@@ -1216,7 +1219,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
           </p>
           {menu && <div aria-label={`Acties voor ${menu.boat.name}`} className={`${panel} absolute z-20 grid max-h-[95%] w-56 max-w-[95%] gap-1 overflow-auto shadow-xl`}
             style={{ left: menu.x ?? 8, top: menu.y ?? 8 }}>
-            <div className="flex items-center justify-between gap-1"><strong>{menu.boat.name}</strong><button className={control} aria-label="Bootacties sluiten" onClick={() => setMenu(undefined)}>×</button></div>
+            <div className="flex items-center justify-between gap-1"><strong>{menu.boat.name}</strong><button className={control} aria-label={adminText('adminCopy.cfc80cf10a74540c')} onClick={() => setMenu(undefined)}>×</button></div>
             <Link className={control} href={`${admin}/boten/${menu.boat.id}`}><TranslatedText textKey="siteCopy.0898f330d8a25890" fallbackText={"Bekijk boot"} /></Link>
             {yard.can_edit && !draft && menu.boat.placement.version > 0 && <button className={control} disabled={busy} onClick={async () => {
               const boat = menu.boat;
@@ -1228,7 +1231,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
                 setSelected({ ...boat, placement }); setRevision((value) => value + 1); setMenu(undefined);
               } catch (err) { setError(errorMessage(err as ApiError)); }
               finally { setBusy(false); }
-            }}>{menu.boat.placement.interaction_locked ? 'Deze boot ontgrendelen' : 'Deze boot vergrendelen'}</button>}
+            }}>{menu.boat.placement.interaction_locked ? adminText('adminCopy.b42c4105c13e22bc') : adminText('adminCopy.35a2e5801b562963')}</button>}
             {yard.can_edit && yard.can_plan && !locked && !draft && menu.boat.placement.actual && !menu.boat.placement.planned && <>
               <button className={control} onClick={() => { beginMove(menu.boat); setMenu(undefined); svg.current?.focus(); }}><TranslatedText textKey="siteCopy.8332fcf3c8de5a9a" fallbackText={"Verplaatsen"} /></button>
               <button className={control} onClick={() => { beginMove(menu.boat); setMenu(undefined); }}><TranslatedText textKey="siteCopy.f3e3c6978e22b786" fallbackText={"Verplaatsing plannen"} /></button>
@@ -1263,7 +1266,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
               {hover.statuses.maintenance && <Link className="text-blue-300" href={`${admin}/werkorders/${hover.statuses.maintenance}`}><TranslatedText textKey="siteCopy.76dd23c0158a8722" fallbackText={"Werkzaamheden"} /></Link>}</div>
           </div>}
         </div>
-        {drawer && <aside aria-label="Boten en details"
+        {drawer && <aside aria-label={adminText('adminCopy.475e8772125ad21d')}
           className={`${panel} min-w-0 space-y-3 overflow-auto overscroll-contain ${expanded ? 'absolute bottom-0 right-0 top-12 z-10 w-[min(22rem,85vw)] lg:static lg:w-auto' : 'lg:max-h-[min(74dvh,65vw)] lg:min-h-[340px]'}`}>
           <section className="rounded-lg border border-slate-600 bg-slate-800/60 p-2">
             <button className="w-full py-1 text-left font-semibold" aria-expanded={picker} onClick={() => setPicker(!picker)}><TranslatedText textKey="siteCopy.309d7709230a8d45" fallbackText={"Boten zonder locatie ("} />{unplaced?.total ?? '…'}) {picker ? '⌄' : '›'}
@@ -1278,7 +1281,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
                     event.dataTransfer.setData('application/x-yard-boat', boat.id);
                     event.dataTransfer.effectAllowed = 'move';
                   }} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2">
-                    <button className="min-w-0 text-left" title="Bekijk bootdetails" disabled={!!draft && draft.id !== boat.id} onClick={() => choose(boat)}><BoatIdentity boat={boat} compact /></button>
+                    <button className="min-w-0 text-left" title={adminText('adminCopy.81197e0580b50b71')} disabled={!!draft && draft.id !== boat.id} onClick={() => choose(boat)}><BoatIdentity boat={boat} compact /></button>
                     {canPlace && <button className={`${control} !bg-blue-800`} onClick={() => placeDraft(boat)}><TranslatedText textKey="siteCopy.6358429f392da139" fallbackText={"Plaatsen"} /></button>}
                   </li>;
                 })}
@@ -1293,11 +1296,11 @@ export default function YardCanvas({ locale }: { locale: string }) {
             </div>}
           </section>
           {!selected ? <p className="text-sm text-slate-300"><TranslatedText textKey="siteCopy.3f5d9a34b6f43053" fallbackText={"Selecteer een boot op de kaart of zoek een bestaande boot."} /></p> : <>
-            <button aria-expanded={drawer} className="w-full text-left font-semibold lg:hidden" onClick={() => setDrawer(!drawer)}>{selected.name} · {drawer ? 'Details sluiten' : 'Details openen'}</button>
+            <button aria-expanded={drawer} className="w-full text-left font-semibold lg:hidden" onClick={() => setDrawer(!drawer)}>{selected.name} · {drawer ? adminText('adminCopy.6d33378b21dbbcc1') : adminText('adminCopy.9ee3acc0dc69608a')}</button>
             <div className={`${drawer ? 'block' : 'hidden lg:block'} space-y-4`}>
               <div className="flex items-start justify-between gap-2">
                 <BoatIdentity boat={selected} />
-                <button aria-label="Bootacties" className={control} onClick={() => {
+                <button aria-label={adminText('adminCopy.51298f2f15bc039d')} className={control} onClick={() => {
                   setMenu(menu ? undefined : { boat: selected });
                   mapFrame.current?.scrollIntoView({ block: 'nearest' });
                 }}>⋯</button>
@@ -1327,7 +1330,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
                   <button type="button" className={control} onClick={() => setQuickTask(undefined)}><TranslatedText textKey="siteCopy.99d72c5cdafdc4a1" fallbackText={"Sluiten"} /></button></div>
               </form>}
               {selected.placement.presence && <p className="text-sm text-slate-300">
-                {selected.placement.presence === 'departed' ? 'Vertrokken' : selected.placement.actual ? 'Aangekomen' : 'Aangekomen — Nog plaatsen'}
+                {selected.placement.presence === 'departed' ? adminText('adminCopy.752d22f48bc229d9') : selected.placement.actual ? adminText('adminCopy.d6bcb73b7d11dc67') : adminText('adminCopy.c8798b7a9ed890c4')}
               </p>}
               {selected.placement.arrival && <div className="grid gap-1 text-sm">
                 {selected.placement.arrived_at && <time dateTime={selected.placement.arrived_at}>{new Date(selected.placement.arrived_at).toLocaleString(locale, { timeZone: 'Europe/Amsterdam' })}</time>}
@@ -1355,18 +1358,18 @@ export default function YardCanvas({ locale }: { locale: string }) {
                   return route ? <Link key={key} href={`${admin}/${route}`}>{label}</Link> : <span key={key}>{label}</span>;
                 })}
               </div>
-              {yard.can_edit && (draft || selected.placement.actual || selected.placement.previous) && <div aria-label={draft ? 'Plaatsingsconcept' : 'Plaatsingsacties'} className={draft ? 'space-y-2 rounded-lg border border-amber-400/50 bg-slate-950 p-3' : 'space-y-2 border-y border-slate-700 py-3'}>
+              {yard.can_edit && (draft || selected.placement.actual || selected.placement.previous) && <div aria-label={draft ? adminText('adminCopy.e1def04836185223') : adminText('adminCopy.2939450dd7374bff')} className={draft ? 'space-y-2 rounded-lg border border-amber-400/50 bg-slate-950 p-3' : 'space-y-2 border-y border-slate-700 py-3'}>
                 {selected.placement.planned?.appointment_id && selected.statuses.planning && <Link className="text-sm text-blue-300 underline"
                   href={`${admin}/afspraken?appointment_id=${selected.placement.planned.appointment_id}`}
                  ><TranslatedText textKey="siteCopy.f6db499e81d387f3" fallbackText={"Open gekoppelde afspraak"} /></Link>}
                 {draft && <>
-                  <h3 className="font-semibold">{selected.placement.actual ? `${selected.name} verplaatsen` : 'Plaatsingsconcept'}</h3>
+                  <h3 className="font-semibold">{selected.placement.actual ? `${selected.name} verplaatsen` : adminText('adminCopy.e1def04836185223')}</h3>
                   {!!draft.group?.length && <p className="text-xs">{draft.group.length + 1}{' '}<TranslatedText textKey="siteCopy.fabd9d96b445ff4a" fallbackText={"boten · opdrachten achter elkaar inplannen"} /></p>}
                   {selected.placement.actual && <p className="text-xs"><TranslatedText textKey="siteCopy.362f5033802d20fa" fallbackText={"Van ·"} />{' '}{describePosition(selected.placement.actual)}</p>}
                   <p className="text-xs text-amber-200"><TranslatedText textKey="siteCopy.2a92df4bba5d14cb" fallbackText={"Naar ·"} />{' '}{describePosition({ ...draft.position, location_code: location })}</p>
                   {conflict && <ConflictDetails placement={conflict} />}
                   {warnings && <div role="status" className={`text-xs ${warnings.length ? 'text-amber-200' : 'text-green-300'}`}>
-                    {warnings.length ? warnings.join(' ') : 'Geen conflict gevonden.'}
+                    {warnings.length ? warnings.join(' ') : adminText('adminCopy.ce9cfa769ff75b33')}
                     <p className="text-slate-300"><TranslatedText textKey="siteCopy.f695b8244170c384" fallbackText={"Kaartcontrole op basis van geregistreerde afmetingen en zones."} /></p>
                   </div>}
                   <div className="flex flex-wrap gap-2">
@@ -1383,7 +1386,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
                 {!draft && !selected.placement.actual && !selected.placement.planned && selected.placement.previous && selected.placement.presence !== 'departed' && <YardRestoreReview boatId={selected.id} version={selected.placement.version} position={selected.placement.previous} reason={reason} onApproved={setSafetyApproval} />}
                 {draft && assessment && <div role="status" className={`text-xs ${assessment.severity === 'red' ? 'text-red-200' : assessment.severity === 'orange' ? 'text-amber-200' : 'text-green-300'}`}>
                   <p><TranslatedText textKey="siteCopy.cd96a08b7717f313" fallbackText={"Controle: "} />{{ red: 'rood — onafhankelijke beoordeling vereist', orange: 'oranje — toelichting vereist', green: 'groen' }[assessment.severity]}</p>
-                  {assessment.details.map((d, i) => <p key={i}>{d.message} <TranslatedText textKey="siteCopy.b5568e9e25fc74da" fallbackText={" Vrije ruimte "} />{d.clearance_m == null ? 'onbekend' : d.clearance_m.toFixed(2)} <TranslatedText textKey="siteCopy.15117cda4eb10f75" fallbackText={" m · vereist "} />{d.required_clearance_m.toFixed(2)} <TranslatedText textKey="siteCopy.098bd218c4e7913b" fallbackText={" m."} /></p>)}
+                  {assessment.details.map((d, i) => <p key={i}>{d.message} <TranslatedText textKey="siteCopy.b5568e9e25fc74da" fallbackText={" Vrije ruimte "} />{d.clearance_m == null ? adminText('adminCopy.b12df4a5a07d2ef3') : d.clearance_m.toFixed(2)} <TranslatedText textKey="siteCopy.15117cda4eb10f75" fallbackText={" m · vereist "} />{d.required_clearance_m.toFixed(2)} <TranslatedText textKey="siteCopy.098bd218c4e7913b" fallbackText={" m."} /></p>)}
                   {assessment.requires_approval && assessment.details.every(d => d.overridable) && !draft.group?.length && <YardSafetyProposal onApproved={setSafetyApproval} proposal={{ boatId: selected.id, version: selected.placement.version, operation: selected.placement.actual ? selected.placement.planned ? 'replan' : 'plan' : 'place', reason, position: yardPosition(draft.position, location || null), ...(selected.placement.actual ? { due_at: offsetStart ?? dueAt, duration_minutes: Number(duration) } : {}) }} />}
                 </div>}
                 {yard.can_plan && selected.placement.actual && draft && !selected.placement.planned && <div className="grid gap-2">
@@ -1398,7 +1401,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
                   <label className="grid text-xs"><TranslatedText textKey="siteCopy.b14daa9867f1a0b0" fallbackText={"Instructies"} /><textarea className={control} maxLength={2000} value={instructions} onChange={(event) => setInstructions(event.target.value)} /></label>
                 </div>}
                 {yard.can_plan && ((draft && selected.placement.actual && !selected.placement.planned) || (!draft && selected.placement.planned?.task_id)) &&
-                  <>{teamSelect}<label className="grid text-xs"><TranslatedText textKey="siteCopy.03398e24efecaa86" fallbackText={"Medewerker"} /><select aria-label="Medewerker" className={control} value={assignee} onChange={(event) => setAssignee(event.target.value)}>
+                  <>{teamSelect}<label className="grid text-xs"><TranslatedText textKey="siteCopy.03398e24efecaa86" fallbackText={"Medewerker"} /><select aria-label={adminText('adminCopy.adc2ae20707a70ca')} className={control} value={assignee} onChange={(event) => setAssignee(event.target.value)}>
                     <option value=""><TranslatedText textKey="siteCopy.1185ca77d3256130" fallbackText={"Kies een medewerker"} inline={false} /></option>
                     {assignees.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
                   </select></label></>}
@@ -1420,7 +1423,7 @@ export default function YardCanvas({ locale }: { locale: string }) {
                   }}><TranslatedText textKey="siteCopy.1ac0cdd1719106eb" fallbackText={"Van kaart verwijderen"} /></button>}
                 </div>
               </div>}
-              <nav aria-label="Bootdetails" className="flex flex-wrap gap-1">
+              <nav aria-label={adminText('adminCopy.80062e458b784b68')} className="flex flex-wrap gap-1">
                 {['Overzicht', 'Diensten', 'Financieel', 'Historie'].map((name) => <button key={name} className={`${control} !px-2 ${detail === name ? '!bg-blue-800' : ''}`} onClick={() => setDetail(name)} aria-pressed={detail === name}>{name}</button>)}
               </nav>
               {detail === 'Historie' ? <YardHistory key={selected.id} locale={locale} boatId={selected.id} revision={revision} /> :
@@ -1493,14 +1496,15 @@ export default function YardCanvas({ locale }: { locale: string }) {
 }
 
 function BoatIdentity({ boat, compact = false }: { boat: Boat; compact?: boolean }) {
+  const { t: adminText } = useIntl();
   return <div className="flex items-start gap-3">
     {boat.photo_url && <img src={boat.photo_url} alt="" loading="lazy" className={compact ? 'h-9 w-12 shrink-0 rounded object-cover' : 'h-16 w-20 rounded-lg object-cover sm:h-20 sm:w-24'} />}
     <div className="min-w-0">
       <strong className="break-words text-base">{boat.name}</strong>
       <p className="text-sm text-slate-300">{[boat.registration_number, boat.customer?.name].filter(Boolean).join(' · ')}</p>
-      <p className="text-sm text-slate-300">{dimensions(boat)} · {boat.placement.actual?.location_code ?? boat.location_code ?? 'Locatie zonder code'}</p>
+      <p className="text-sm text-slate-300">{dimensions(boat)} · {boat.placement.actual?.location_code ?? boat.location_code ?? adminText('adminCopy.01585b7436e28529')}</p>
       {compact && <p className="text-xs text-slate-300">
-        {boat.placement.actual ? 'Op de kaart' : boat.placement.presence === 'departed' ? 'Vertrokken' : boat.placement.previous ? 'Van de kaart gehaald' : boat.placement.presence === 'arrived' ? 'Aangekomen · nog plaatsen' : 'Geregistreerd · aankomst onbevestigd'}
+        {boat.placement.actual ? adminText('adminCopy.eaf69f400416d779') : boat.placement.presence === 'departed' ? adminText('adminCopy.752d22f48bc229d9') : boat.placement.previous ? adminText('adminCopy.0056d7eff5048742') : boat.placement.presence === 'arrived' ? adminText('adminCopy.a1980fb3c5f0e5e4') : adminText('adminCopy.9361aae5e4c6a973')}
         {' · '}{statusKeys(boat).map((key) => <span key={key} title={statuses[key].label} style={{ color: statuses[key].color }}>● </span>)}
       </p>}
       {!compact && boat.storage && <p className="text-xs text-green-300"><TranslatedText textKey="siteCopy.674530df2688b9f7" fallbackText={"Actieve stalling ·"} />{' '}{boat.storage.start_date?.slice(0, 10)} – {boat.storage.end_date?.slice(0, 10)}</p>}

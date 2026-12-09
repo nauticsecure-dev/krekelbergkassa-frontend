@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -25,6 +26,7 @@ const labels: Record<string, string> = {
 };
 
 function PositionComparison({ move }: { move: Move }) {
+  const { t: adminText } = useIntl();
   const [view, setView] = useState('Beide');
   const from = move.metadata.from;
   const to = move.metadata.final ?? move.metadata.to;
@@ -33,11 +35,11 @@ function PositionComparison({ move }: { move: Move }) {
   const margin = length * Math.max(from.scale, to.scale) + 2;
   const describe = (p: Position) => [p.location_code, `${p.x.toFixed(1)} / ${p.y.toFixed(1)} m`, `${p.rotation}°`].filter(Boolean).join(' · ');
   return <figure className="space-y-1">
-    <div className="flex flex-wrap gap-1" aria-label="Positieweergave" role="group">
+    <div className="flex flex-wrap gap-1" aria-label={adminText('adminCopy.8e455d490a6d0a9c')} role="group">
       {['Voor', 'Na', 'Beide'].map((mode) => <button key={mode} type="button" aria-pressed={view === mode}
         className={`${control} ${view === mode ? '!bg-blue-800' : ''}`} onClick={() => setView(mode)}>{mode}</button>)}
     </div>
-    <svg className="h-28 w-full rounded bg-slate-950" role="img" aria-label="Voor- en napositie"
+    <svg className="h-28 w-full rounded bg-slate-950" role="img" aria-label={adminText('adminCopy.e1336e0a20004a5b')}
       viewBox={`${Math.min(from.x, to.x) - margin} ${Math.min(from.y, to.y) - margin} ${Math.abs(from.x - to.x) + margin * 2} ${Math.abs(from.y - to.y) + margin * 2}`}>
       {view === 'Beide' && <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="#facc15" strokeWidth=".35" strokeDasharray=".8 .5" />}
       {[from, to].map((p, index) => (view === 'Beide' || view === (index ? 'Na' : 'Voor')) && <ellipse key={index} transform={`translate(${p.x} ${p.y}) rotate(${p.rotation}) scale(${p.scale})`}
@@ -45,12 +47,13 @@ function PositionComparison({ move }: { move: Move }) {
         stroke={index ? '#facc15' : '#bfdbfe'} strokeWidth=".35" strokeDasharray={index && !move.metadata.final ? '.7 .4' : undefined} />)}
     </svg>
     <figcaption className="grid grid-cols-2 gap-2 text-xs">
-      <span><TranslatedText textKey="siteCopy.4ab6e7c8492c6a4a" fallbackText={"Voor ·"} />{' '}{describe(from)}</span><span>{move.metadata.final ? 'Werkelijk' : 'Gepland'} · {describe(to)}</span>
+      <span><TranslatedText textKey="siteCopy.4ab6e7c8492c6a4a" fallbackText={"Voor ·"} />{' '}{describe(from)}</span><span>{move.metadata.final ? adminText('adminCopy.3ef2b528c871c2e8') : adminText('adminCopy.2ee5238f6347910b')} · {describe(to)}</span>
     </figcaption>
   </figure>;
 }
 
 export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: boolean; taskId?: string; refreshRevision: number; onChange: () => void }) {
+  const { t: adminText } = useIntl();
   const { can } = usePermission();
   const { user } = useAuth();
   const owner = useRef(user?.id);
@@ -159,7 +162,7 @@ export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: b
 
   return <section className="relative space-y-3 rounded-xl border border-slate-700 p-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="font-semibold">{mine ? 'Mijn werk vandaag en komende opdrachten' : 'Verplaatsingen'}</h2>
+      <h2 className="font-semibold">{mine ? adminText('adminCopy.6b74c749cfb3a94d') : adminText('adminCopy.ffba888d3bf36b03')}</h2>
       <button className={control} onClick={() => { setAction(undefined); setError(''); setRevision((value) => value + 1); }}><TranslatedText textKey="siteCopy.d5b1379caf95e894" fallbackText={"Opdrachten vernieuwen"} /></button>
     </div>
     {!taskId && <form onSubmit={applyFilters} className="flex flex-wrap items-end gap-2">
@@ -195,7 +198,7 @@ export function YardMoves({ mine, taskId, refreshRevision, onChange }: { mine: b
           <header className="flex gap-3">
             {move.photo_url && <img className="h-14 w-20 rounded object-cover" src={move.photo_url} alt={move.boat_name} />}
             <div><h3 className="font-medium">{move.title}</h3>
-              <p className="text-sm text-slate-300">{labels[state] ?? state} · {move.assigned_to ?? 'Nog toe te wijzen'}</p>
+              <p className="text-sm text-slate-300">{labels[state] ?? state} · {move.assigned_to ?? adminText('adminCopy.3720a5726ac3ffb2')}</p>
               <time className="text-sm text-amber-200" dateTime={move.due_at}>
                 {new Date(move.due_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam', dateStyle: 'medium', timeStyle: 'short' })}
               </time>

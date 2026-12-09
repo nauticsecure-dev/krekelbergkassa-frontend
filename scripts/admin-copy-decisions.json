@@ -1240,5 +1240,3731 @@
     },
     "decision": "intentional",
     "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.audit.categories.planning",
+      "text": "Planning"
+    },
+    "decision": "intentional",
+    "reason": "Planning is the established Dutch scheduling noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminModules.hubs.management.audit",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is the Dutch administrative term used for this control log."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.calculator.linePrefix",
+      "text": "Calculator"
+    },
+    "decision": "intentional",
+    "reason": "Calculator is an accepted Dutch noun and the established pricing-module label."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.calculator.title",
+      "text": "Calculator"
+    },
+    "decision": "intentional",
+    "reason": "Calculator is an accepted Dutch noun and the established pricing-module label."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.stalling.type.winter",
+      "text": "Winter"
+    },
+    "decision": "intentional",
+    "reason": "Winter is the Dutch season name."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminModules.hubs.servicesPricing.calculator",
+      "text": "Calculator"
+    },
+    "decision": "intentional",
+    "reason": "Calculator is an accepted Dutch noun and the established pricing-module label."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoiceDetail.tabs.audit",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is the Dutch administrative term used for this control log."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoiceImports.sourceUpload",
+      "text": "Upload"
+    },
+    "decision": "intentional",
+    "reason": "Upload is the Dutch technical source label for an uploaded file."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoices.source.calculator",
+      "text": "Calculator"
+    },
+    "decision": "intentional",
+    "reason": "Calculator is an accepted Dutch noun and the established pricing-module label."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoices.source.import",
+      "text": "Import"
+    },
+    "decision": "intentional",
+    "reason": "Import is the Dutch source label for an imported record."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "settingsHub.company.website",
+      "text": "Website"
+    },
+    "decision": "intentional",
+    "reason": "Website is the Dutch noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.kassa.pos.scan",
+      "text": "Scan"
+    },
+    "decision": "intentional",
+    "reason": "Scan is the Dutch imperative used on the scanning action."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.sync.offline",
+      "text": "Offline"
+    },
+    "decision": "intentional",
+    "reason": "Offline is the Dutch connectivity state."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.sync.online",
+      "text": "Online"
+    },
+    "decision": "intentional",
+    "reason": "Online is the Dutch connectivity state."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.dashboard.brand",
+      "text": "KREKELBERG NAUTIC"
+    },
+    "decision": "intentional",
+    "reason": "Registered company/brand name; spelling is preserved in every locale."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.dashboard.calculatorCard.title",
+      "text": "Calculator"
+    },
+    "decision": "intentional",
+    "reason": "Calculator is an accepted Dutch noun and the established pricing-module label."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminModules.hubs.planning.title",
+      "text": "Planning"
+    },
+    "decision": "intentional",
+    "reason": "Planning is the established Dutch scheduling noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.products.fields.barcode",
+      "text": "Barcode"
+    },
+    "decision": "intentional",
+    "reason": "Barcode is an accepted Dutch technical identifier term."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.products.metaTitle",
+      "text": "Metadata"
+    },
+    "decision": "intentional",
+    "reason": "Metadata is the Dutch technical plural noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.reminders.entityLabels.planning",
+      "text": "Planning"
+    },
+    "decision": "intentional",
+    "reason": "Planning is the established Dutch scheduling noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.reminders.entities.planning",
+      "text": "Planning"
+    },
+    "decision": "intentional",
+    "reason": "Planning is the established Dutch scheduling noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.system.checks.database",
+      "text": "Database"
+    },
+    "decision": "intentional",
+    "reason": "Database is an accepted Dutch technical noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.system.checks.mail",
+      "text": "Mail"
+    },
+    "decision": "intentional",
+    "reason": "Mail is the Dutch label for the email subsystem."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.system.checks.webhooks",
+      "text": "Webhooks"
+    },
+    "decision": "intentional",
+    "reason": "Webhooks names the API integration mechanism."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.system.repair.webhooks",
+      "text": "Webhooks"
+    },
+    "decision": "intentional",
+    "reason": "Webhooks names the API integration mechanism."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.system.status.conflict",
+      "text": "Conflict"
+    },
+    "decision": "intentional",
+    "reason": "Conflict is the Dutch noun for a synchronization conflict."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.backups.types.database",
+      "text": "Database"
+    },
+    "decision": "intentional",
+    "reason": "Database is an accepted Dutch technical noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.timeline.presets.planning",
+      "text": "Planning"
+    },
+    "decision": "intentional",
+    "reason": "Planning is the established Dutch scheduling noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.workOrders.types.antifouling",
+      "text": "Antifouling"
+    },
+    "decision": "intentional",
+    "reason": "Antifouling is the international marine-coating service name used in Dutch."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminModules.nav.planning",
+      "text": "Planning"
+    },
+    "decision": "intentional",
+    "reason": "Planning is the established Dutch scheduling noun."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.calendar.fields.label",
+      "text": "Label"
+    },
+    "decision": "intentional",
+    "reason": "Label is the Dutch noun for an identifying caption."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "settingsHub.integrations.google_places",
+      "text": "Google Places"
+    },
+    "decision": "intentional",
+    "reason": "Google Places product name; not translated."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "settingsHub.integrations.signhost",
+      "text": "Signhost"
+    },
+    "decision": "intentional",
+    "reason": "Signhost provider name; not translated."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.audit.entity.system",
+      "text": "System"
+    },
+    "decision": "intentional",
+    "reason": "System is the German noun for the application system."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.audit.title",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is the German technical term for this control log."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.audit.categories.system",
+      "text": "System"
+    },
+    "decision": "intentional",
+    "reason": "System is the German noun for the application system."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminModules.hubs.management.audit",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is the German technical term for this control log."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminModules.hubs.management.systemAdmin",
+      "text": "System"
+    },
+    "decision": "intentional",
+    "reason": "System is the German noun for the application system."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.stalling.type.winter",
+      "text": "Winter"
+    },
+    "decision": "intentional",
+    "reason": "Winter is the German season name."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.invoiceImports.sourceUpload",
+      "text": "Upload"
+    },
+    "decision": "intentional",
+    "reason": "Upload is the German technical label for this import source."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.invoices.source.import",
+      "text": "Import"
+    },
+    "decision": "intentional",
+    "reason": "Import is the German source noun."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.templates.history.version",
+      "text": "Version"
+    },
+    "decision": "intentional",
+    "reason": "Version is the German noun for a revision."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "settingsHub.company.website",
+      "text": "Website"
+    },
+    "decision": "intentional",
+    "reason": "Website is an accepted German noun."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.sync.offline",
+      "text": "Offline"
+    },
+    "decision": "intentional",
+    "reason": "Offline is the German connectivity state."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.sync.online",
+      "text": "Online"
+    },
+    "decision": "intentional",
+    "reason": "Online is the German connectivity state."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.dashboard.brand",
+      "text": "KREKELBERG NAUTIC"
+    },
+    "decision": "intentional",
+    "reason": "Registered company/brand name; spelling is preserved in every locale."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.products.fields.barcode",
+      "text": "Barcode"
+    },
+    "decision": "intentional",
+    "reason": "Barcode is an accepted German technical identifier term."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.reminders.channels.portal",
+      "text": "Portal"
+    },
+    "decision": "intentional",
+    "reason": "Portal is the German noun for the customer portal."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.system.title",
+      "text": "System"
+    },
+    "decision": "intentional",
+    "reason": "System is the German noun for the application system."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.system.checks.webhooks",
+      "text": "Webhooks"
+    },
+    "decision": "intentional",
+    "reason": "Webhooks is the established German technical label for the API integration mechanism."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.system.repair.webhooks",
+      "text": "Webhooks"
+    },
+    "decision": "intentional",
+    "reason": "Webhooks is the established German technical label for the API integration mechanism."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.workOrders.types.antifouling",
+      "text": "Antifouling"
+    },
+    "decision": "intentional",
+    "reason": "Antifouling is the marine-coating service name used in German."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "crane.mode.optional",
+      "text": "Optional"
+    },
+    "decision": "intentional",
+    "reason": "Optional is the German adjective for a non-required setting."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "settingsHub.integrations.google_places",
+      "text": "Google Places"
+    },
+    "decision": "intentional",
+    "reason": "Google Places product name; not translated."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "settingsHub.integrations.signhost",
+      "text": "Signhost"
+    },
+    "decision": "intentional",
+    "reason": "Signhost provider name; not translated."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "quotation.version",
+      "text": "Version"
+    },
+    "decision": "intentional",
+    "reason": "Version is the German noun for a revision."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.credentials.environments.production",
+      "text": "Production"
+    },
+    "decision": "intentional",
+    "reason": "Production is the French name of this deployment environment."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.audit.title",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is also the standard French noun for this control process."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminModules.hubs.management.configuration",
+      "text": "Configuration"
+    },
+    "decision": "intentional",
+    "reason": "Configuration has the same spelling in French."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminModules.hubs.management.audit",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is also the standard French noun for this control process."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminModules.hubs.management.incidents",
+      "text": "Incidents"
+    },
+    "decision": "intentional",
+    "reason": "Incidents is the French plural noun for operational incidents."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.security.status.ok",
+      "text": "OK"
+    },
+    "decision": "intentional",
+    "reason": "OK is the shared concise status indicator."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceDetail.tabs.documents",
+      "text": "Documents"
+    },
+    "decision": "intentional",
+    "reason": "Documents is the French plural noun."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceDetail.tabs.audit",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is also the standard French noun for this control process."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceDetail.source",
+      "text": "Source"
+    },
+    "decision": "intentional",
+    "reason": "Source is the French noun for a record origin."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceImports.reviewScreen.corrections",
+      "text": "Corrections"
+    },
+    "decision": "intentional",
+    "reason": "Corrections is the French plural noun."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceImports.sourcePhoto",
+      "text": "Photos"
+    },
+    "decision": "intentional",
+    "reason": "Photos is the French plural noun for photographs."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceImports.columns.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Date is the French noun for a calendar date."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoices.columns.source",
+      "text": "Source"
+    },
+    "decision": "intentional",
+    "reason": "Source is the French noun for a record origin."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.templates.history.version",
+      "text": "Version"
+    },
+    "decision": "intentional",
+    "reason": "Version has the same spelling in French."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.templates.history.correctionCount",
+      "text": "Corrections"
+    },
+    "decision": "intentional",
+    "reason": "Corrections is the French plural noun."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.incidents.title",
+      "text": "Incidents"
+    },
+    "decision": "intentional",
+    "reason": "Incidents is the French plural noun for operational incidents."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.incidents.count",
+      "text": "{count} incidents"
+    },
+    "decision": "intentional",
+    "reason": "The French counted phrase uses the same plural noun and preserves the count placeholder."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.customerDetail.health.labels.excellent",
+      "text": "Excellent"
+    },
+    "decision": "intentional",
+    "reason": "Excellent is the French health-score adjective."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.dashboard.brand",
+      "text": "KREKELBERG NAUTIC"
+    },
+    "decision": "intentional",
+    "reason": "Registered company/brand name; spelling is preserved in every locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.system.checks.webhooks",
+      "text": "Webhooks"
+    },
+    "decision": "intentional",
+    "reason": "Webhooks is the named technical integration mechanism used by the API."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.system.repair.webhooks",
+      "text": "Webhooks"
+    },
+    "decision": "intentional",
+    "reason": "Webhooks is the named technical integration mechanism used by the API."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.workOrders.types.inspection",
+      "text": "Inspection"
+    },
+    "decision": "intentional",
+    "reason": "Inspection is the French noun for this inspection service/photo category."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.workOrders.detail.photos",
+      "text": "Photos"
+    },
+    "decision": "intentional",
+    "reason": "Photos is the French plural noun for photographs."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.workOrders.photoFolders.inspection",
+      "text": "Inspection"
+    },
+    "decision": "intentional",
+    "reason": "Inspection is the French noun for this inspection service/photo category."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.workOrders.detail.documents",
+      "text": "Documents"
+    },
+    "decision": "intentional",
+    "reason": "Documents is the French plural noun."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.shell.notifications",
+      "text": "Notifications"
+    },
+    "decision": "intentional",
+    "reason": "Notifications is the French plural noun for alerts."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "planning.fieldDate",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Date is the French noun for a calendar date."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.calendar.fields.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Date is the French noun for a calendar date."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "settingsHub.integrations.google_places",
+      "text": "Google Places"
+    },
+    "decision": "intentional",
+    "reason": "Google Places product name; not translated."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "settingsHub.integrations.signhost",
+      "text": "Signhost"
+    },
+    "decision": "intentional",
+    "reason": "Signhost provider name; not translated."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.products.fields.stockQuantity",
+      "text": "Stock"
+    },
+    "decision": "intentional",
+    "reason": "Stock is the French inventory noun."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "quotation.version",
+      "text": "Version"
+    },
+    "decision": "intentional",
+    "reason": "Version has the same spelling in French."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/facturen/templates/editor/page.tsx",
+      "kind": "attribute",
+      "text": "supplier@example.com"
+    },
+    "decision": "intentional",
+    "reason": "Synthetic email-address example; addresses are not translated."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/forms/[id]/page.tsx",
+      "kind": "attribute",
+      "text": "Beschrijf het probleem..."
+    },
+    "decision": "intentional",
+    "reason": "Dutch example explicitly attached to the label_nl content field."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/forms/[id]/page.tsx",
+      "kind": "attribute",
+      "text": "Describe the problem..."
+    },
+    "decision": "intentional",
+    "reason": "English example explicitly attached to the label_en content field."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/forms/[id]/page.tsx",
+      "kind": "attribute",
+      "text": "Beschreiben Sie das Problem..."
+    },
+    "decision": "intentional",
+    "reason": "German example explicitly attached to the label_de content field."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/forms/page.tsx",
+      "kind": "attribute",
+      "text": "Winterstalling checklist"
+    },
+    "decision": "intentional",
+    "reason": "Dutch title example for the name_nl content field."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/forms/page.tsx",
+      "kind": "attribute",
+      "text": "Winter storage checklist"
+    },
+    "decision": "intentional",
+    "reason": "English title example for the name_en content field."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/forms/page.tsx",
+      "kind": "attribute",
+      "text": "Winterlager Checkliste"
+    },
+    "decision": "intentional",
+    "reason": "German title example for the name_de content field."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/instellingen/page.tsx",
+      "kind": "expression",
+      "text": "INV-{YYYY}-{000001}"
+    },
+    "decision": "intentional",
+    "reason": "Invoice-number format example; literal tokens must preserve the numbering syntax."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/instellingen/page.tsx",
+      "kind": "expression",
+      "text": "TEST"
+    },
+    "decision": "intentional",
+    "reason": "Literal payment-provider environment identifier, paired with LIVE."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/instellingen/page.tsx",
+      "kind": "expression",
+      "text": "LIVE"
+    },
+    "decision": "intentional",
+    "reason": "Literal payment-provider environment identifier, paired with TEST."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/kassa/page.tsx",
+      "kind": "attribute",
+      "text": "Mollie QR"
+    },
+    "decision": "intentional",
+    "reason": "Provider product name and internationally recognized QR abbreviation."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/klanten/[id]/page.tsx",
+      "kind": "attribute",
+      "text": "ANONYMIZE"
+    },
+    "decision": "intentional",
+    "reason": "Exact confirmation token required by the anonymization action; translation would invalidate it."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/product-groepen/page.tsx",
+      "kind": "attribute",
+      "text": "BTW21"
+    },
+    "decision": "intentional",
+    "reason": "Example VAT configuration code; identifiers are stored verbatim."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/product-groepen/page.tsx",
+      "kind": "attribute",
+      "text": "WERF"
+    },
+    "decision": "intentional",
+    "reason": "Example product-group code; identifiers are stored verbatim."
+  },
+  {
+    "match": {
+      "file": "src/app/[locale]/admin/product-groepen/page.tsx",
+      "kind": "attribute",
+      "text": "winterstalling"
+    },
+    "decision": "intentional",
+    "reason": "Example URL/service slug; identifiers are stored verbatim."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/AdminShell.tsx",
+      "kind": "attribute",
+      "text": "Krekelberg"
+    },
+    "decision": "intentional",
+    "reason": "Company brand name; spelling is preserved."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/AdminShell.tsx",
+      "kind": "expression",
+      "text": "admin@krekelberg.nl"
+    },
+    "decision": "intentional",
+    "reason": "Fallback example email address; addresses are not translated."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/IntegrationSettingsPanel.tsx",
+      "kind": "expression",
+      "text": "naam@example.nl"
+    },
+    "decision": "intentional",
+    "reason": "Synthetic email-address example; addresses are not translated."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/IntegrationSettingsPanel.tsx",
+      "kind": "expression",
+      "text": "{\"file_id\":\"…\"}"
+    },
+    "decision": "intentional",
+    "reason": "JSON request example; API property names and JSON syntax must be preserved."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/IntegrationSettingsPanel.tsx",
+      "kind": "expression",
+      "text": "{\"import_id\":\"…\",\"expected\":{\"supplier_name\":\"…\"}}"
+    },
+    "decision": "intentional",
+    "reason": "JSON request example; API property names and JSON syntax must be preserved."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/IntegrationSettingsPanel.tsx",
+      "kind": "expression",
+      "text": "{\"contract_id\":\"…\",\"file_id\":\"…\"}"
+    },
+    "decision": "intentional",
+    "reason": "JSON request example; API property names and JSON syntax must be preserved."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/ProductForm.tsx",
+      "kind": "attribute",
+      "text": "https://"
+    },
+    "decision": "intentional",
+    "reason": "Literal URL scheme used as an input example."
+  },
+  {
+    "match": {
+      "file": "src/components/admin/yard/YardCanvas.tsx",
+      "kind": "expression",
+      "text": "Ctrl"
+    },
+    "decision": "intentional",
+    "reason": "Printed keyboard modifier key name, paired with the macOS command symbol."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminCopy.c1c224b03cd9bc7b",
+      "text": "Administrator"
+    },
+    "decision": "intentional",
+    "reason": "Administrator is the German role name."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminCopy.920e413c7d411b61",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Status is the Dutch noun for a state."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminCopy.920e413c7d411b61",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Status is the German noun for a state."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminCopy.a8a06e4a5695553c",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Zone is the Dutch noun for an area."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminCopy.a8a06e4a5695553c",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Zone is the German noun for an area."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminCopy.a8a06e4a5695553c",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Zone is the French noun for an area."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminCopy.9135882d323cd839",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Date is the French noun for a calendar date."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.credentials.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.audit.columns.details",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.audit.openDetails",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.shortcuts.label",
+      "text": "Label"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.payments.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.accounting.payColumns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.customers.details",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.boats.openContract",
+      "text": "Open contract →"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.boats.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.f1d367d8e2ae901c",
+      "text": "RIB"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a52b2dbc30fe11cd",
+      "text": "Trailer"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.calculator.records.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.0f8ca25ca5d43bff",
+      "text": " cm"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.005d3608b04318fd",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.dd98f31381ea9bdd",
+      "text": "/diensten/"
+    },
+    "decision": "intentional",
+    "reason": "Literal website URL path must match the actual route."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.64098ffd02262993",
+      "text": "−website"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.2522f3b30ad13c2b",
+      "text": "Product"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoiceDetail.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.07693c685a0dd7a0",
+      "text": "EUR — Euro"
+    },
+    "decision": "intentional",
+    "reason": "ISO currency code and currency name are shared across these locales."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.9e8d1c1e1c2631bb",
+      "text": "iDEAL"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoices.openAmount",
+      "text": "Open"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.invoices.details",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.25a44b50ab22ccad",
+      "text": "Contract"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.0ae04a7bf15230a0",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.templates.columns.zones",
+      "text": "Zones"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.b4143758bbb983cd",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.2b6146be5ee176f3",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a5dfacda7407229d",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.9605ee38871c8d7e",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.d00496e0580e7d58",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.d1d5540bf692e7ef",
+      "text": "Offline"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.4ac030da7fa52591",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.01a37d2a68f70a2f",
+      "text": "Offline"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.5d70bff28209a618",
+      "text": "Open"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.8821dd3d77119200",
+      "text": "Manager"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.67603e3c12332d4a",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.799b0cc02df909e0",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.aa92ef2843cfc707",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.users.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.aa66c804894288a7",
+      "text": "FR"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.718b2849bf60ef58",
+      "text": "Nederlands (NL)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.954ba9bee72cbee6",
+      "text": "English (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a4d3277d0d70e4bb",
+      "text": "Deutsch (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.5a36182e006d4973",
+      "text": "Français (FR)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.incidents.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.incidents.fields.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a63f6151f559e740",
+      "text": "Mollie · "
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.cef6aaf3d162180c",
+      "text": "Mollie"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "settingsHub.online_methods",
+      "text": "Online (Mollie)"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a0960033ab977465",
+      "text": "iDEAL"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.2d68844a6caaf573",
+      "text": "Bancontact"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.customerDetail.table.boats.type",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.605d0a536696813a",
+      "text": "Nederlands (NL)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.c09c6392461099fa",
+      "text": "English (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.e9ae1cb6e599f52d",
+      "text": "Deutsch (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.eda439d03aed4a41",
+      "text": "Français (FR)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a9fe99ecc8b93744",
+      "text": "RIB"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.b39f87fba6a1b971",
+      "text": "Trailer"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.eccb86bd9646d6b7",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.7415ed937db839cb",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.3c948a29b8f059bd",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.customers.columns.contact",
+      "text": "Contact"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.customers.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.suppliers.columns.contact",
+      "text": "Contact"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.productGroups.columns.code",
+      "text": "Code"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.productGroups.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.ee274ba7efadc863",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "globalUx.pricing.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.products.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.reminders.columns.type",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.reminders.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.scanLogs.columns.barcode",
+      "text": "Barcode"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.scanLogs.columns.product",
+      "text": "Product"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a6b41da974b5abaf",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.929cb82c6f31fdbf",
+      "text": "Open"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.0d211c9ec921f855",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.stalling.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.dc402102d5e2a545",
+      "text": "Link"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.b950bc3f97d801c5",
+      "text": "Mail"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.956a9f1b67efca39",
+      "text": "Open"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.backups.size",
+      "text": "{mb} MB"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.backups.duration",
+      "text": "{seconds}s"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.backups.fields.type",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.tasks.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.brokerage.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.b28ee0cc5c255315",
+      "text": "Urgent"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.e0398a9e55fbea69",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.sales.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.5c20c3c6174178e6",
+      "text": "QR"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.69d60af66b0856ea",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.a970ecaeb882aece",
+      "text": "KN"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.60579e4963cf6200",
+      "text": " min"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.templates.zones",
+      "text": "Zones"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "adminNew.products.fields.scanBarcode",
+      "text": "Scan"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.1d49e6efaad311c2",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.58f5bb7037370572",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.4427e01eeeabce33",
+      "text": "Urgent"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.210dfb67da87e7c2",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.3b41f732b253d8e5",
+      "text": " m · Maximum "
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.59a0a0d9ae890575",
+      "text": "SHA-256: "
+    },
+    "decision": "intentional",
+    "reason": "Exact checksum algorithm label identifies the generated integrity digest."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.1a332859a2edf366",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.978e6dcd67bf36db",
+      "text": "Krekelberg"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "nl",
+      "key": "siteCopy.512ee3fce30af333",
+      "text": "Download "
+    },
+    "decision": "intentional",
+    "reason": "Reviewed Dutch word or phrase has the same spelling as the English label in this context."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.credentials.columns.name",
+      "text": "Name"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.credentials.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.audit.columns.details",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.audit.openDetails",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.payments.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.accounting.payColumns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.customers.details",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.boats.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.f1d367d8e2ae901c",
+      "text": "RIB"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.calculator.records.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.0f8ca25ca5d43bff",
+      "text": " cm"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.005d3608b04318fd",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.dd98f31381ea9bdd",
+      "text": "/diensten/"
+    },
+    "decision": "intentional",
+    "reason": "Literal website URL path must match the actual route."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.2c2e1e9cbe4e95cb",
+      "text": "Website"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.invoiceDetail.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.07693c685a0dd7a0",
+      "text": "EUR — Euro"
+    },
+    "decision": "intentional",
+    "reason": "ISO currency code and currency name are shared across these locales."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.9e8d1c1e1c2631bb",
+      "text": "iDEAL"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.invoices.details",
+      "text": "Details"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.templates.columns.name",
+      "text": "Name"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.0ae04a7bf15230a0",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.2d95b36b09909e6b",
+      "text": "Name NL *"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.48fcb71a27d93f5f",
+      "text": "Name EN"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.e9354d5656be875b",
+      "text": "Name DE"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.2b6146be5ee176f3",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a5dfacda7407229d",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.9605ee38871c8d7e",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.d00496e0580e7d58",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.d1d5540bf692e7ef",
+      "text": "Offline"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.3fce1452bdac254b",
+      "text": "Name"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.4ac030da7fa52591",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.01a37d2a68f70a2f",
+      "text": "Offline"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.53d0abee5d78740b",
+      "text": "Name (NL) *"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.31f7100069f313fd",
+      "text": "Name (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.b2f6d25f6a8b933e",
+      "text": "Name (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.b62572210341d121",
+      "text": "Administrator"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.67603e3c12332d4a",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.799b0cc02df909e0",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.aa92ef2843cfc707",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.users.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.aa66c804894288a7",
+      "text": "FR"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.718b2849bf60ef58",
+      "text": "Nederlands (NL)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.954ba9bee72cbee6",
+      "text": "English (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a4d3277d0d70e4bb",
+      "text": "Deutsch (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.5a36182e006d4973",
+      "text": "Français (FR)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.incidents.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.incidents.fields.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a63f6151f559e740",
+      "text": "Mollie · "
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.cef6aaf3d162180c",
+      "text": "Mollie"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "settingsHub.online_methods",
+      "text": "Online (Mollie)"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a0960033ab977465",
+      "text": "iDEAL"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.2d68844a6caaf573",
+      "text": "Bancontact"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.customerDetail.table.boats.name",
+      "text": "Name"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.605d0a536696813a",
+      "text": "Nederlands (NL)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.c09c6392461099fa",
+      "text": "English (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.e9ae1cb6e599f52d",
+      "text": "Deutsch (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.eda439d03aed4a41",
+      "text": "Français (FR)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a9fe99ecc8b93744",
+      "text": "RIB"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.eccb86bd9646d6b7",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.7415ed937db839cb",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.3c948a29b8f059bd",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.customers.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.productGroups.columns.code",
+      "text": "Code"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.productGroups.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.ee274ba7efadc863",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "globalUx.pricing.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.products.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.reminders.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.scanLogs.columns.barcode",
+      "text": "Barcode"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a6b41da974b5abaf",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.stalling.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.dc402102d5e2a545",
+      "text": "Link"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.backups.size",
+      "text": "{mb} MB"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.backups.duration",
+      "text": "{seconds}s"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.tasks.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.brokerage.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.9fa2b65f041cb0b3",
+      "text": "Normal"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.e0398a9e55fbea69",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "adminNew.sales.columns.status",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.5c20c3c6174178e6",
+      "text": "QR"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.69d60af66b0856ea",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.a970ecaeb882aece",
+      "text": "KN"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.60579e4963cf6200",
+      "text": " min"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.1d49e6efaad311c2",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.58f5bb7037370572",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.47981ebfbb19b0b9",
+      "text": "Normal"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.210dfb67da87e7c2",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.3b41f732b253d8e5",
+      "text": " m · Maximum "
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.59a0a0d9ae890575",
+      "text": "SHA-256: "
+    },
+    "decision": "intentional",
+    "reason": "Exact checksum algorithm label identifies the generated integrity digest."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.1a332859a2edf366",
+      "text": "Status"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "yardPhotos.name",
+      "text": "Name"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "siteCopy.978e6dcd67bf36db",
+      "text": "Krekelberg"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "de",
+      "key": "yardSchedule.name",
+      "text": "Name"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed German noun or status has the same spelling; language markers identify localized input fields."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.credentials.columns.actions",
+      "text": "Actions"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.credentials.fields.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.audit.columns.action",
+      "text": "Action"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.shortcuts.route",
+      "text": "Destination"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.payments.columns.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.bundles.fields.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.calculator.records.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.calculator.records.documents",
+      "text": "Documents"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.calculator.records.total",
+      "text": "Total"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.0f8ca25ca5d43bff",
+      "text": " cm"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.7d3642e4c8aeddfb",
+      "text": "Page"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.dd98f31381ea9bdd",
+      "text": "/diensten/"
+    },
+    "decision": "intentional",
+    "reason": "Literal website URL path must match the actual route."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceDetail.columns.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceDetail.columns.total",
+      "text": "Total"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoices.provenanceLabel",
+      "text": "Source"
+    },
+    "decision": "intentional",
+    "reason": "Source is the French noun for a record origin."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceDetail.reminderModal.message",
+      "text": "Message"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceImports.reviewScreen.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.63cc24f464a02cfc",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceImports.columns.total",
+      "text": "Total"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoiceImports.columns.source",
+      "text": "Source"
+    },
+    "decision": "intentional",
+    "reason": "Source is the French noun for a record origin."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.07693c685a0dd7a0",
+      "text": "EUR — Euro"
+    },
+    "decision": "intentional",
+    "reason": "ISO currency code and currency name are shared across these locales."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.invoices.totalAmount",
+      "text": "Total"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.9e8d1c1e1c2631bb",
+      "text": "iDEAL"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.templates.columns.zones",
+      "text": "Zones"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.3abf7766bae7150a",
+      "text": "Question (NL) *"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.5bac0ce747741e28",
+      "text": "Question (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.d7761ef556b65272",
+      "text": "Question (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.b4143758bbb983cd",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.2c5f77cdddca0de7",
+      "text": "Inspection"
+    },
+    "decision": "intentional",
+    "reason": "Inspection is the French noun for this inspection service/photo category."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.a5dfacda7407229d",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.9605ee38871c8d7e",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.d00496e0580e7d58",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.dccae9ef322b6fac",
+      "text": "Questions"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.67603e3c12332d4a",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.799b0cc02df909e0",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.aa92ef2843cfc707",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.aa66c804894288a7",
+      "text": "FR"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.718b2849bf60ef58",
+      "text": "Nederlands (NL)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.954ba9bee72cbee6",
+      "text": "English (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.a4d3277d0d70e4bb",
+      "text": "Deutsch (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.5a36182e006d4973",
+      "text": "Français (FR)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.incidents.fields.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.a63f6151f559e740",
+      "text": "Mollie · "
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.cef6aaf3d162180c",
+      "text": "Mollie"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.cashClose.columns.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.a0960033ab977465",
+      "text": "iDEAL"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.2d68844a6caaf573",
+      "text": "Bancontact"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.customerDetail.table.boats.type",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.605d0a536696813a",
+      "text": "Nederlands (NL)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.c09c6392461099fa",
+      "text": "English (EN)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.e9ae1cb6e599f52d",
+      "text": "Deutsch (DE)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.eda439d03aed4a41",
+      "text": "Français (FR)"
+    },
+    "decision": "intentional",
+    "reason": "Language selector uses the language endonym with its ISO code."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.eccb86bd9646d6b7",
+      "text": "NL"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.7415ed937db839cb",
+      "text": "EN"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.3c948a29b8f059bd",
+      "text": "DE"
+    },
+    "decision": "intentional",
+    "reason": "ISO language codes identify the language of an input or record; these codes are invariant."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.customers.columns.contact",
+      "text": "Contact"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.09d7258b3929de0e",
+      "text": "France"
+    },
+    "decision": "intentional",
+    "reason": "Country proper name has the same spelling in French."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.d7c909f443594aee",
+      "text": "Luxembourg"
+    },
+    "decision": "intentional",
+    "reason": "Country proper name has the same spelling in French."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.suppliers.columns.contact",
+      "text": "Contact"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.productGroups.columns.code",
+      "text": "Code"
+    },
+    "decision": "intentional",
+    "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.productGroups.fields.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.productGroups.fields.publicSection",
+      "text": "Public"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.auditLog.columns.at",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.reports.vat.total",
+      "text": "Total"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.reminders.columns.type",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.reminders.columns.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.scanLogs.columns.source",
+      "text": "Source"
+    },
+    "decision": "intentional",
+    "reason": "Source is the French noun for a record origin."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.0d211c9ec921f855",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.backups.size",
+      "text": "{mb} MB"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.backups.duration",
+      "text": "{seconds}s"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.backups.fields.type",
+      "text": "Type"
+    },
+    "decision": "intentional",
+    "reason": "This spelling is also a valid localized term or conventional abbreviation in this locale."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.b28ee0cc5c255315",
+      "text": "Urgent"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.9fa2b65f041cb0b3",
+      "text": "Normal"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.e0398a9e55fbea69",
+      "text": "Audit"
+    },
+    "decision": "intentional",
+    "reason": "Audit is also the standard French noun for this control process."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.bd0fd8760f7b95da",
+      "text": "Message"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.sales.columns.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.5c20c3c6174178e6",
+      "text": "QR"
+    },
+    "decision": "intentional",
+    "reason": "International marine or machine-readable identifier acronym retains its established spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.a970ecaeb882aece",
+      "text": "KN"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.appointments.columns.date",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.77dd28617b3c573b",
+      "text": "Photo"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.60579e4963cf6200",
+      "text": " min"
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.04812e1b7324f025",
+      "text": "Page "
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.templates.zones",
+      "text": "Zones"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "journey.page",
+      "text": "Page"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "adminNew.products.fields.description",
+      "text": "Description"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.58f5bb7037370572",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Zone is the French noun for an area."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.6ebab66981e56f0f",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.47981ebfbb19b0b9",
+      "text": "Normal"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.4427e01eeeabce33",
+      "text": "Urgent"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.d00632068482d347",
+      "text": "Rotation °"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.6a443a3f80dd91a5",
+      "text": "Urgent"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.18aef06688df26a1",
+      "text": "Date"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.4460741852a6e865",
+      "text": "Source"
+    },
+    "decision": "intentional",
+    "reason": "Source is the French noun for a record origin."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.35b5ae00fd6b9e4b",
+      "text": "Communication"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.210dfb67da87e7c2",
+      "text": "Zone"
+    },
+    "decision": "intentional",
+    "reason": "Zone is the French noun for an area."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.3b41f732b253d8e5",
+      "text": " m · Maximum "
+    },
+    "decision": "intentional",
+    "reason": "Shared measurement notation preserves SI units, interpolation values, and mathematical bounds."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.59a0a0d9ae890575",
+      "text": "SHA-256: "
+    },
+    "decision": "intentional",
+    "reason": "Exact checksum algorithm label identifies the generated integrity digest."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.d02b0a58132db682",
+      "text": "Rotation"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.978e6dcd67bf36db",
+      "text": "Krekelberg"
+    },
+    "decision": "intentional",
+    "reason": "Provider or company brand/initials retain their official spelling."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.24388726608f0eee",
+      "text": "Photo"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
+  },
+  {
+    "match": {
+      "locale": "fr",
+      "key": "siteCopy.b9db7ea785cc61a0",
+      "text": "Action"
+    },
+    "decision": "intentional",
+    "reason": "Reviewed French word has the same spelling; language markers and units retain their literal meaning."
   }
 ]

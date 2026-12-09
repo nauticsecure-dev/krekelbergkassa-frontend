@@ -1,4 +1,5 @@
 'use client';
+import { useIntl } from '@/i18n/IntlProvider';
 import { TranslatedText } from '@/components/cms/TranslatedText';
 
 import Link from 'next/link';
@@ -26,6 +27,7 @@ const milestoneLabels: Record<string, string> = { started: 'Kraanwerk starten', 
   in_water: 'Boot te water bevestigen', wash_started: 'Wassen registreren', completed: 'Afspraak afronden' };
 
 function FinanceEditor({ card, line, onSaved }: { card: Card; line?: FinanceLine; onSaved: () => void }) {
+  const { t: adminText } = useIntl();
   const [rows, setRows] = useState<Allocation[]>(line?.payments ?? []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -50,7 +52,7 @@ function FinanceEditor({ card, line, onSaved }: { card: Card; line?: FinanceLine
     {rows.map((row, index) => <fieldset key={index} className="grid gap-1 border-t border-slate-700 pt-2" disabled={busy}>
       <label className="grid"><TranslatedText textKey="siteCopy.1ccd972ab34d3289" fallbackText={"ID betaling"} /><input className={control} required value={row.payment_id} onChange={e => setRows(rows.map((item, i) => i === index ? { ...item, payment_id: e.target.value } : item))} /></label>
       {(['paid_cents', 'refunded_cents'] as const).map(field => <label key={field} className="grid">
-        {field === 'paid_cents' ? 'Betaald (cent)' : 'Terugbetaald (cent)'}
+        {field === 'paid_cents' ? adminText('adminCopy.85a0af8e916a860d') : adminText('adminCopy.16fd5f44827ac870')}
         <input className={control} type="number" required min={field === 'paid_cents' ? 1 : 0} value={row[field]} onChange={e => setRows(rows.map((item, i) => i === index ? { ...item, [field]: Number(e.target.value) } : item))} />
       </label>)}
       <button className={control} type="button" onClick={() => setRows(rows.filter((_, i) => i !== index))}><TranslatedText textKey="siteCopy.1d61fba23d34dad0" fallbackText={"Betaling verwijderen"} /></button>
@@ -61,6 +63,7 @@ function FinanceEditor({ card, line, onSaved }: { card: Card; line?: FinanceLine
 }
 
 export function YardServiceBoard({ locale, boatId, taskId, refreshRevision, onChange }: { locale: string; boatId?: string; taskId?: string; refreshRevision: number; onChange: () => void }) {
+  const { t: adminText } = useIntl();
   const [board, setBoard] = useState<Board>();
   const [editing, setEditing] = useState<Config>();
   const [service, setService] = useState('');
@@ -103,12 +106,12 @@ export function YardServiceBoard({ locale, boatId, taskId, refreshRevision, onCh
     } catch (err) { setError(getApiErrorMessage(err)); }
     finally { setBusy(false); }
   }
-  return <section aria-label="Dienstenbord" className="min-w-0 space-y-3">
+  return <section aria-label={adminText('adminCopy.7b11eb4f113447d9')} className="min-w-0 space-y-3">
     <div className="flex flex-wrap gap-2">
-      <select className={control} aria-label="Dienst op bord" value={service} onChange={(e) => { setService(e.target.value); setPage(1); }}>
+      <select className={control} aria-label={adminText('adminCopy.0a59f3461aa668d2')} value={service} onChange={(e) => { setService(e.target.value); setPage(1); }}>
         <option value=""><TranslatedText textKey="siteCopy.afed69743e0e81c6" fallbackText={"Alle diensten"} inline={false} /></option>{board?.services.map((s) => <option key={s.id} value={s.service_code}>{s.name}</option>)}
       </select>
-      <input aria-label="Borddatum" className={control} type="date" value={date} onChange={(e) => { setDate(e.target.value); setPage(1); }} />
+      <input aria-label={adminText('adminCopy.90b79d24cfffccac')} className={control} type="date" value={date} onChange={(e) => { setDate(e.target.value); setPage(1); }} />
       <button className={control} onClick={() => setRevision((n) => n + 1)}><TranslatedText textKey="siteCopy.873656b855d7d198" fallbackText={"Vernieuwen"} /></button>
       {board?.can_configure && <button className={control} onClick={() => setEditing(structuredClone(board.config))}><TranslatedText textKey="siteCopy.b7e52e72e03cb650" fallbackText={"Kolommen beheren"} /></button>}
       {board?.can_configure && <button className={control} onClick={() => setScheduleSettings(open => !open)}><TranslatedText textKey="yardSchedule.resources" inline={false} /></button>}
@@ -161,18 +164,18 @@ export function YardServiceBoard({ locale, boatId, taskId, refreshRevision, onCh
             }}
             onDragEnd={() => setDraggedCard(undefined)}>
             <h4 className={card.entity_type !== 'yard_move' && card.can_execute !== false && board.can_transition !== false ? 'cursor-grab' : undefined}>{card.title}</h4><Link className="text-blue-300 underline" href={`/${locale}/admin/boten/${card.boat_id}`}>{card.boat_name}</Link>
-            <p>{board.services.find((service) => service.service_code === card.service_code)?.name ?? card.service_code ?? 'Algemene taak'} · {priorityLabels[card.priority] ?? card.priority} · {card.assigned_to ?? 'Niet toegewezen'}</p>
+            <p>{board.services.find((service) => service.service_code === card.service_code)?.name ?? card.service_code ?? adminText('adminCopy.87513a595a4e1102')} · {priorityLabels[card.priority] ?? card.priority} · {card.assigned_to ?? adminText('adminCopy.9a1fb53ba810a429')}</p>
             {card.due_at && <time>{new Date(card.due_at).toLocaleString('nl-NL', { timeZone: 'Europe/Amsterdam' })}</time>}
-            <p>{card.status === 'done' ? 'Afgerond' : card.status === 'cancelled' ? 'Geannuleerd' : card.status === 'in_progress' ? 'In uitvoering' : card.ready ? 'Gereed voor uitvoering' : 'Wacht op voorgaande taken of afspraak'}</p>
+            <p>{card.status === 'done' ? adminText('adminCopy.0309b84505cfe285') : card.status === 'cancelled' ? adminText('adminCopy.92c56429b34e441c') : card.status === 'in_progress' ? adminText('adminCopy.77b6fda7b5b59011') : card.ready ? adminText('adminCopy.4791a817c32dde37') : adminText('adminCopy.3cf8c0cf0a6abc2c')}</p>
             {card.appointment_id && <Link className="underline" href={`/${locale}/admin/afspraken?appointment_id=${card.appointment_id}`}><TranslatedText textKey="siteCopy.52313174c41e5ba7" fallbackText={"Gekoppelde afspraak"} /></Link>}
             {card.appointment_id && card.appointment_action && <button className={`${control} block`} disabled={busy}
               onClick={() => void recordMilestone(card)}>{milestoneLabels[card.appointment_action]}</button>}
-            <p><TranslatedText textKey="siteCopy.5582787500bff01d" fallbackText={"Actueel: "} />{card.actual ? `${card.actual.x.toFixed(1)} / ${card.actual.y.toFixed(1)} m` : 'Niet geplaatst'}<br /><TranslatedText textKey="siteCopy.50eb57912e8bf207" fallbackText={"Gepland: "} />{card.planned ? `${card.planned.x.toFixed(1)} / ${card.planned.y.toFixed(1)} m` : 'Geen verplaatsing'}</p>
+            <p><TranslatedText textKey="siteCopy.5582787500bff01d" fallbackText={"Actueel: "} />{card.actual ? `${card.actual.x.toFixed(1)} / ${card.actual.y.toFixed(1)} m` : adminText('adminCopy.261f60bde69e0ea3')}<br /><TranslatedText textKey="siteCopy.50eb57912e8bf207" fallbackText={"Gepland: "} />{card.planned ? `${card.planned.x.toFixed(1)} / ${card.planned.y.toFixed(1)} m` : adminText('adminCopy.5b481dc060d674fd')}</p>
             {card.financial_evidence?.length === 0 && <p className="text-xs text-slate-400"><TranslatedText textKey="siteCopy.606d372e3a33109a" fallbackText={"Betaling per dienst: nog niet toegewezen"} /></p>}
             {card.financial_evidence?.map(line => {
               const amount = (cents: number) => new Intl.NumberFormat(locale, { style: 'currency', currency: line.currency }).format(cents / 100);
               return <div key={line.invoice_line_id} className="space-y-1 border-t border-slate-700 pt-2">
-                <Link className="underline" href={`/${locale}/admin/facturen/${line.invoice_id}`}>{line.invoice_status === 'draft' ? 'Conceptfactuur' : 'Factuur'} · {amount(line.total_cents)}</Link>
+                <Link className="underline" href={`/${locale}/admin/facturen/${line.invoice_id}`}>{line.invoice_status === 'draft' ? adminText('adminCopy.093cf1ec738f1654') : adminText('adminCopy.4e58da1c507e803d')} · {amount(line.total_cents)}</Link>
                 <p><TranslatedText textKey="siteCopy.a10a8ff3ca0ed08a" fallbackText={"Toegewezen betaald "} />{amount(line.paid_cents)} <TranslatedText textKey="siteCopy.fb883d2b31f04e12" fallbackText={" · Openstaand "} />{amount(line.outstanding_cents)}</p>
                 {line.credit_note_ids.map(id => <Link key={id} className="block underline" href={`/${locale}/admin/facturen/${id}`}><TranslatedText textKey="siteCopy.99857a4c2bd59b59" fallbackText={"Creditnota"} /></Link>)}
                 {line.credited_cents > 0 && <p><TranslatedText textKey="siteCopy.67aa04af518cfe11" fallbackText={"Gecrediteerd "} />{amount(line.credited_cents)}</p>}
